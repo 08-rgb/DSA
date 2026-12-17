@@ -13,17 +13,14 @@
 - **Stage 1 (Naive Linear Scan):** Check left-to-right: 8 comparisons to reach `72`, $n$ comparisons in worst case. On $10^9$ records, linear scan takes $10^9$ probes.
 - **Stage 2 (Exploit the Order Invariant):** Ask the learner: *"If you inspect the middle element (`36`) and see `36 < 72`, what can you guarantee about `[4, 12, 19, 25, 36]`?"* Every element to the left is $\le 36 < 72$, so half the search space vanishes in **one comparison**.
 - **Stage 3 (Repeat & Count):** Remaining space `[48, 59, 72, 84, 96]` → midpoint is `72` → found in **2 comparisons**!
-- **Stage 4 (Generalization & Formal Reveal):** After $k$ comparisons, at most $\lfloor n / 2^k 
-floor$ elements remain. Setting $n / 2^k < 1 \implies k = \lfloor \log_2 n 
-floor + 1 = O(\log n)$. For $n = 10^9$, at most **30 comparisons**. Reveal: **Binary Search**.
+- **Stage 4 (Generalization & Formal Reveal):** After $k$ comparisons, at most $\lfloor n / 2^k \rfloor$ elements remain. Setting $n / 2^k < 1 \implies k = \lfloor \log_2 n \rfloor + 1 = O(\log n)$. For $n = 10^9$, at most **30 comparisons**. Reveal: **Binary Search**.
 
 ### 2. Generalization: Binary Search on Monotonic Predicates (`ALG-SEARCH-BINARY-PREDICATE-001`)
 Binary search does not require an array at all — only a **monotonic boolean predicate** $P: [L, R] \to \{\text{False}, \text{True}\}$ where $\text{False} \dots \text{False}, \text{True} \dots \text{True}$. Finding the first `True` (lower bound) powers "Binary Search on the Answer" (minimizing maximum load, shipping capacity, painter's partition).
 
 ### 3. Loop Invariant Proof & Classic Bugs
 - **Half-Open Invariant `[lo, hi)`:** Maintain `lo < hi` such that `P(x) == False` for all $x < lo$ and `P(x) == True` for all $x \ge hi$. Midpoint `mid = lo + (hi - lo) // 2` (prevents 32-bit signed overflow `(lo + hi) / 2` documented in Joshua Bloch's famous 2006 Google Research blog post on Java's `Arrays.binarySearch`).
-- **Termination:** Since `lo < hi`, `lo <= mid < hi`. If `P(mid)` is true, `hi = mid` strictly shrinks `hi - lo`; if false, `lo = mid + 1` strictly shrinks `hi - lo`. Thus termination is guaranteed in $\lceil \log_2(R - L + 1) 
-ceil$ steps.
+- **Termination:** Since `lo < hi`, `lo <= mid < hi`. If `P(mid)` is true, `hi = mid` strictly shrinks `hi - lo`; if false, `lo = mid + 1` strictly shrinks `hi - lo`. Thus termination is guaranteed in $\lceil \log_2(R - L + 1) \rceil$ steps.
 
 ### 4. Reference Implementation (Reviewed / Unexecuted)
 ```python

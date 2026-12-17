@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 240" role="img" aria-label="DSA Universe Knowledge Graph showing prerequisite edges from Foundations to LLM Infrastructure">
+  <title>DSA Universe Knowledge Graph Preview</title>
+  <rect width="760" height="240" rx="12" fill="#FAF9F6" stroke="#E5E7EB"/>
+  <text x="28" y="34" font-family="Georgia, serif" font-size="18" font-weight="700" fill="#111827">DSA Universe Knowledge Graph (Typed Prerequisite &amp; Application Edges)</text>
+  <g stroke="#94A3B8" stroke-width="1.8">
+    <line x1="115" y1="120" x2="250" y2="80"/><line x1="115" y1="120" x2="250" y2="165"/>
+    <line x1="250" y1="80" x2="410" y2="80"/><line x1="250" y1="165" x2="410" y2="165"/>
+    <line x1="410" y1="80" x2="610" y2="80"/><line x1="410" y1="165" x2="610" y2="165"/>
+    <line x1="250" y1="80" x2="610" y2="165" stroke-dasharray="4 3"/>
+  </g>
+  <g font-family="sans-serif" font-size="12" font-weight="600" text-anchor="middle">
+    <rect x="35" y="98" width="140" height="44" rx="22" fill="#F1F5F9" stroke="#334155" stroke-width="2"/><text x="105" y="124" fill="#0F172A">Memory Hierarchy</text>
+    <rect x="200" y="58" width="120" height="44" rx="22" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/><text x="260" y="84" fill="#1E40AF">Arrays</text>
+    <rect x="200" y="143" width="120" height="44" rx="22" fill="#F0FDFA" stroke="#0D9488" stroke-width="2"/><text x="260" y="169" fill="#115E59">Linked Lists</text>
+    <rect x="360" y="58" width="130" height="44" rx="22" fill="#F5F3FF" stroke="#7C3AED" stroke-width="2"/><text x="425" y="84" fill="#5B21B6">Binary Search</text>
+    <rect x="360" y="143" width="130" height="44" rx="22" fill="#ECFDF5" stroke="#059669" stroke-width="2"/><text x="425" y="169" fill="#065F46">Skip Lists &amp; Graphs</text>
+    <rect x="545" y="58" width="175" height="44" rx="22" fill="#EEF2FF" stroke="#4F46E5" stroke-width="2"/><text x="632" y="84" fill="#3730A3">FlashAttention (SRAM)</text>
+    <rect x="545" y="143" width="175" height="44" rx="22" fill="#EEF2FF" stroke="#4F46E5" stroke-width="2"/><text x="632" y="169" fill="#3730A3">HNSW Vector Search</text>
+  </g>
+</svg>

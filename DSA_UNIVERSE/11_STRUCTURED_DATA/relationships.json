@@ -1,0 +1,552 @@
+{
+  "_meta": {
+    "project": "DSA Universe",
+    "schema_version": "1.0.0",
+    "generated_date": "2026-12-16",
+    "implementation_freedom_policy": "00_START_HERE/MASTER_PROJECT_SPECIFICATION.md#creative-and-implementation-freedom",
+    "license_note": "Original structured metadata; external URLs point to verified primary sources.",
+    "version": "v6-audit-continuation"
+  },
+  "relationships": [
+    {
+      "source": "ALG-SEARCH-BINARY-001",
+      "relation": "operates-on",
+      "target": "DS-ARRAY-001"
+    },
+    {
+      "source": "DS-ARRAY-001",
+      "relation": "compared-with",
+      "target": "DS-LINKED-LIST-001"
+    },
+    {
+      "source": "DS-LINKED-LIST-001",
+      "relation": "alternative-to",
+      "target": "DS-ARRAY-001"
+    },
+    {
+      "source": "ALG-LL-FLOYD-001",
+      "relation": "operates-on",
+      "target": "DS-LINKED-LIST-001"
+    },
+    {
+      "source": "ALG-GRAPH-DIJKSTRA-001",
+      "relation": "uses",
+      "target": "DS-HEAP-BINARY-001"
+    },
+    {
+      "source": "ALG-GRAPH-DIJKSTRA-001",
+      "relation": "introduced-in",
+      "target": "SRC-PAPER-DIJKSTRA-1959"
+    },
+    {
+      "source": "ALG-GRAPH-DIJKSTRA-001",
+      "relation": "discovered-by",
+      "target": "PPL-DIJKSTRA-001"
+    },
+    {
+      "source": "ALG-SORT-QUICKSORT-001",
+      "relation": "introduced-in",
+      "target": "SRC-PAPER-HOARE-1962"
+    },
+    {
+      "source": "ALG-SORT-QUICKSORT-001",
+      "relation": "discovered-by",
+      "target": "PPL-HOARE-001"
+    },
+    {
+      "source": "ALG-SORT-TIMSORT-001",
+      "relation": "discovered-by",
+      "target": "PPL-PETERS-001"
+    },
+    {
+      "source": "ALG-SORT-TIMSORT-001",
+      "relation": "documented-in",
+      "target": "SRC-REPO-CPYTHON-SORT"
+    },
+    {
+      "source": "DS-LINKED-LIST-001",
+      "relation": "used-in",
+      "target": "ORG-REDIS-001"
+    },
+    {
+      "source": "DS-ARRAY-001",
+      "relation": "used-in",
+      "target": "ORG-CPYTHON-001"
+    },
+    {
+      "source": "DS-ARRAY-001",
+      "relation": "visualized-by",
+      "target": "VIZ-ARRAY-MEMORY-001"
+    },
+    {
+      "source": "DS-LINKED-LIST-001",
+      "relation": "visualized-by",
+      "target": "VIZ-LL-POINTER-001"
+    },
+    {
+      "source": "ALG-SEARCH-BINARY-001",
+      "relation": "visualized-by",
+      "target": "VIZ-BSEARCH-DISCOVERY-001"
+    },
+    {
+      "source": "ALG-GRAPH-DIJKSTRA-001",
+      "relation": "visualized-by",
+      "target": "VIZ-GRAPH-DIJKSTRA-001"
+    },
+    {
+      "source": "PARADIGM-DP-001",
+      "relation": "visualized-by",
+      "target": "VIZ-DP-TABLE-001"
+    },
+    {
+      "source": "DS-TREE-SEGMENT-001",
+      "relation": "visualized-by",
+      "target": "VIZ-SEGTREE-001"
+    },
+    {
+      "source": "AI-VEC-HNSW-001",
+      "relation": "introduced-in",
+      "target": "SRC-PAPER-HNSW-2018"
+    },
+    {
+      "source": "AI-VEC-HNSW-001",
+      "relation": "visualized-by",
+      "target": "VIZ-AI-HNSW-001"
+    },
+    {
+      "source": "AI-ATTN-FLASH-001",
+      "relation": "introduced-in",
+      "target": "SRC-PAPER-FLASHATTN-2022"
+    },
+    {
+      "source": "AI-ATTN-FLASH-001",
+      "relation": "discovered-by",
+      "target": "PPL-DAO-001"
+    },
+    {
+      "source": "AI-ATTN-FLASH-001",
+      "relation": "visualized-by",
+      "target": "VIZ-AI-FLASH-001"
+    },
+    {
+      "source": "AI-LLM-PAGEDATTN-001",
+      "relation": "introduced-in",
+      "target": "SRC-PAPER-PAGEDATTN-2023"
+    },
+    {
+      "source": "AI-LLM-PAGEDATTN-001",
+      "relation": "used-in",
+      "target": "ORG-VLLM-001"
+    },
+    {
+      "source": "DS-ARRAY-001",
+      "relation": "solves",
+      "target": "PROB-LC-0042"
+    },
+    {
+      "source": "DS-STACK-001",
+      "relation": "solves",
+      "target": "PROB-LC-0042"
+    },
+    {
+      "source": "ALG-SEARCH-BINARY-001",
+      "relation": "solves",
+      "target": "PROB-LC-0004"
+    },
+    {
+      "source": "DS-TREE-FENWICK-001",
+      "relation": "solves",
+      "target": "PROB-CSES-2169"
+    },
+    {
+      "source": "MATH-CONGRUENCE-001",
+      "relation": "visualized-by",
+      "target": "VIZ-RESEARCH-CONGRUENCE-001"
+    },
+    {
+      "source": "MATH-CONGRUENCE-001",
+      "relation": "documented-in",
+      "target": "SRC-PY-POW-313"
+    },
+    {
+      "source": "MATH-CONGRUENCE-001",
+      "relation": "documented-in",
+      "target": "SRC-SYMPY-CRT-113"
+    },
+    {
+      "source": "MATH-CONGRUENCE-001",
+      "relation": "explained-by",
+      "target": "ALG-GENERALIZED-CRT-MERGE-001"
+    },
+    {
+      "source": "MATH-CONVOLUTION-001",
+      "relation": "visualized-by",
+      "target": "VIZ-RESEARCH-CONVOLUTION-001"
+    },
+    {
+      "source": "MATH-CONVOLUTION-001",
+      "relation": "documented-in",
+      "target": "SRC-NUMPY-FFT-22"
+    },
+    {
+      "source": "MATH-CONVOLUTION-001",
+      "relation": "explained-by",
+      "target": "ALG-RADIX-TWO-NTT-001"
+    },
+    {
+      "source": "MATH-ORIENTATION-001",
+      "relation": "visualized-by",
+      "target": "VIZ-RESEARCH-TURN-001"
+    },
+    {
+      "source": "MATH-ORIENTATION-001",
+      "relation": "documented-in",
+      "target": "SRC-CGAL-EPICK-60"
+    },
+    {
+      "source": "MATH-ORIENTATION-001",
+      "relation": "documented-in",
+      "target": "SRC-CSES-2189"
+    },
+    {
+      "source": "MATH-ORIENTATION-001",
+      "relation": "explained-by",
+      "target": "ALG-ANDREW-MONOTONE-CHAIN-001"
+    },
+    {
+      "source": "MATH-BISECTION-ROOT-001",
+      "relation": "visualized-by",
+      "target": "VIZ-RESEARCH-NUMERIC-BRACKET-001"
+    },
+    {
+      "source": "MATH-BISECTION-ROOT-001",
+      "relation": "documented-in",
+      "target": "SRC-SCIPY-CG-115"
+    },
+    {
+      "source": "MATH-BISECTION-ROOT-001",
+      "relation": "explained-by",
+      "target": "ALG-NUMERIC-ROOT-BISECTION-001"
+    },
+    {
+      "source": "MATH-REDUCTION-DIRECTION-001",
+      "relation": "visualized-by",
+      "target": "VIZ-RESEARCH-REDUCTION-DIRECTION-001"
+    },
+    {
+      "source": "SYS-CACHE-CLOCK-001",
+      "relation": "visualized-by",
+      "target": "VIZ-RESEARCH-CLOCK-001"
+    },
+    {
+      "source": "SYS-CACHE-CLOCK-001",
+      "relation": "documented-in",
+      "target": "SRC-LINUX-EEVDF-612"
+    },
+    {
+      "source": "SYS-CACHE-CLOCK-001",
+      "relation": "explained-by",
+      "target": "ALG-CLOCK-PAGE-REPLACEMENT-001"
+    },
+    {
+      "source": "SYS-QUERY-SUBSETS-001",
+      "relation": "visualized-by",
+      "target": "VIZ-RESEARCH-JOIN-ORDER-001"
+    },
+    {
+      "source": "SYS-QUERY-SUBSETS-001",
+      "relation": "documented-in",
+      "target": "SRC-SQLITE-NGQP"
+    },
+    {
+      "source": "SYS-SSA-MERGE-001",
+      "relation": "visualized-by",
+      "target": "VIZ-RESEARCH-SSA-MERGE-001"
+    },
+    {
+      "source": "SYS-SSA-MERGE-001",
+      "relation": "documented-in",
+      "target": "SRC-LLVM-PHI-191"
+    },
+    {
+      "source": "AI-SEARCH-ASTAR-001",
+      "relation": "visualized-by",
+      "target": "VIZ-RESEARCH-INFORMED-SEARCH-001"
+    },
+    {
+      "source": "AI-SEARCH-ASTAR-001",
+      "relation": "documented-in",
+      "target": "SRC-CMU-SEARCH-15281"
+    },
+    {
+      "source": "AI-SEARCH-ASTAR-001",
+      "relation": "explained-by",
+      "target": "ALG-ASTAR-REOPENING-001"
+    },
+    {
+      "source": "AI-VEC-EXACT-TOPK-001",
+      "relation": "visualized-by",
+      "target": "VIZ-RESEARCH-RETRIEVAL-001"
+    },
+    {
+      "source": "AI-VEC-EXACT-TOPK-001",
+      "relation": "documented-in",
+      "target": "SRC-FAISS-FLAT-190"
+    },
+    {
+      "source": "AI-GPU-TREE-REDUCTION-001",
+      "relation": "visualized-by",
+      "target": "VIZ-RESEARCH-TREE-REDUCTION-001"
+    },
+    {
+      "source": "AI-GPU-TREE-REDUCTION-001",
+      "relation": "documented-in",
+      "target": "SRC-NVIDIA-REDUCTION-HARRIS"
+    },
+    {
+      "source": "AI-GPU-TREE-REDUCTION-001",
+      "relation": "explained-by",
+      "target": "ALG-ORDERED-PAIRWISE-REDUCTION-001"
+    },
+    {
+      "source": "AI-ATTN-GROUPS-001",
+      "relation": "visualized-by",
+      "target": "VIZ-RESEARCH-ATTENTION-GROUPS-001"
+    },
+    {
+      "source": "AI-ATTN-GROUPS-001",
+      "relation": "documented-in",
+      "target": "SRC-TORCH-SDPA-26"
+    },
+    {
+      "source": "SPEC-ALIGN-LOCAL-001",
+      "relation": "visualized-by",
+      "target": "VIZ-RESEARCH-LOCAL-ALIGNMENT-001"
+    },
+    {
+      "source": "SPEC-ALIGN-LOCAL-001",
+      "relation": "documented-in",
+      "target": "SRC-BIOPYTHON-PAIRWISE-185"
+    },
+    {
+      "source": "SPEC-ALIGN-LOCAL-001",
+      "relation": "explained-by",
+      "target": "ALG-SMITH-WATERMAN-LINEAR-SCORE-001"
+    },
+    {
+      "source": "SPEC-BVH-SAH-001",
+      "relation": "visualized-by",
+      "target": "VIZ-RESEARCH-HIERARCHY-001"
+    },
+    {
+      "source": "SPEC-BVH-SAH-001",
+      "relation": "documented-in",
+      "target": "SRC-PBRT4-BVH"
+    },
+    {
+      "source": "MATH-PRIME-SIEVE-001",
+      "relation": "visualized-by",
+      "target": "VIZ-V6-PRIME-WINDOW"
+    },
+    {
+      "source": "MATH-PRIME-U64-001",
+      "relation": "documented-in",
+      "target": "SRC-V6-PRIMALITY"
+    },
+    {
+      "source": "MATH-FIELD-ROOT-001",
+      "relation": "documented-in",
+      "target": "SRC-V6-SAGE-ROOTS"
+    },
+    {
+      "source": "MATH-FIELD-ROOT-001",
+      "relation": "visualized-by",
+      "target": "VIZ-V6-MODULAR-ROOT"
+    },
+    {
+      "source": "MATH-COMPLEX-FFT-001",
+      "relation": "documented-in",
+      "target": "SRC-NUMPY-FFT-22"
+    },
+    {
+      "source": "MATH-COMPLEX-FFT-001",
+      "relation": "visualized-by",
+      "target": "VIZ-V6-COMPLEX-FFT"
+    },
+    {
+      "source": "MATH-SUBSET-ZETA-001",
+      "relation": "visualized-by",
+      "target": "VIZ-V6-SUBSET-TRANSFORM"
+    },
+    {
+      "source": "MATH-SPD-CG-001",
+      "relation": "documented-in",
+      "target": "SRC-V6-SCIPY-CG"
+    },
+    {
+      "source": "MATH-SEGMENT-PREDICATE-001",
+      "relation": "documented-in",
+      "target": "SRC-CGAL-EPICK-60"
+    },
+    {
+      "source": "MATH-SEGMENT-PREDICATE-001",
+      "relation": "visualized-by",
+      "target": "VIZ-V6-CROSSING-SEGMENTS"
+    },
+    {
+      "source": "MATH-DUAL-CERTIFICATE-001",
+      "relation": "visualized-by",
+      "target": "VIZ-V6-DUAL-CERTIFICATE"
+    },
+    {
+      "source": "AI-LOGISTIC-LOSS-001",
+      "relation": "visualized-by",
+      "target": "VIZ-V6-STABLE-LOGISTIC"
+    },
+    {
+      "source": "SYS-QUERY-SUBSETS-001",
+      "relation": "documented-in",
+      "target": "SRC-V6-PG-JOIN"
+    },
+    {
+      "source": "SYS-QUERY-SUBSETS-001",
+      "relation": "visualized-by",
+      "target": "VIZ-V6-JOIN-ORDER"
+    },
+    {
+      "source": "SYS-SSA-MERGE-001",
+      "relation": "documented-in",
+      "target": "SRC-V6-LLVM-PHI"
+    },
+    {
+      "source": "SYS-SSA-MERGE-001",
+      "relation": "visualized-by",
+      "target": "VIZ-V6-PHI-LIVENESS"
+    },
+    {
+      "source": "AI-VEC-EXACT-TOPK-001",
+      "relation": "documented-in",
+      "target": "SRC-V6-HNSW"
+    },
+    {
+      "source": "AI-VEC-EXACT-TOPK-001",
+      "relation": "visualized-by",
+      "target": "VIZ-V6-FILTERED-TOP-K"
+    },
+    {
+      "source": "AI-ATTN-GROUPS-001",
+      "relation": "documented-in",
+      "target": "SRC-PAPER-FLASHATTN-2022"
+    },
+    {
+      "source": "AI-ATTN-GROUPS-001",
+      "relation": "documented-in",
+      "target": "SRC-PAPER-PAGEDATTN-2023"
+    },
+    {
+      "source": "AI-ATTN-GROUPS-001",
+      "relation": "documented-in",
+      "target": "SRC-V6-CUDA"
+    },
+    {
+      "source": "AI-ATTN-GROUPS-001",
+      "relation": "visualized-by",
+      "target": "VIZ-V6-GROUPED-ATTENTION"
+    },
+    {
+      "source": "SPEC-ALIGN-LOCAL-001",
+      "relation": "visualized-by",
+      "target": "VIZ-V6-AFFINE-TRACEBACK"
+    },
+    {
+      "source": "SPEC-BVH-SAH-001",
+      "relation": "visualized-by",
+      "target": "VIZ-V6-BOX-HIERARCHY"
+    },
+    {
+      "source": "MATH-PRIME-SIEVE-001",
+      "relation": "explained-by",
+      "target": "ALG-LINEAR-SIEVE-001"
+    },
+    {
+      "source": "MATH-PRIME-SIEVE-001",
+      "relation": "explained-by",
+      "target": "ALG-SEGMENTED-SIEVE-001"
+    },
+    {
+      "source": "MATH-PRIME-U64-001",
+      "relation": "explained-by",
+      "target": "ALG-MILLER-RABIN-U64-001"
+    },
+    {
+      "source": "MATH-FIELD-ROOT-001",
+      "relation": "explained-by",
+      "target": "ALG-TONELLI-SHANKS-001"
+    },
+    {
+      "source": "MATH-COMPLEX-FFT-001",
+      "relation": "explained-by",
+      "target": "ALG-RADIX2-FFT-001"
+    },
+    {
+      "source": "MATH-SUBSET-ZETA-001",
+      "relation": "explained-by",
+      "target": "ALG-SUBSET-ZETA-001"
+    },
+    {
+      "source": "MATH-SEGMENT-PREDICATE-001",
+      "relation": "explained-by",
+      "target": "ALG-SEGMENT-INTERSECT-001"
+    },
+    {
+      "source": "SYS-QUERY-SUBSETS-001",
+      "relation": "explained-by",
+      "target": "ALG-LEFT-DEEP-JOIN-001"
+    },
+    {
+      "source": "SYS-SSA-MERGE-001",
+      "relation": "explained-by",
+      "target": "ALG-PHI-LIVENESS-001"
+    },
+    {
+      "source": "AI-VEC-EXACT-TOPK-001",
+      "relation": "explained-by",
+      "target": "ALG-EXACT-FILTERED-TOPK-001"
+    },
+    {
+      "source": "AI-ATTN-GROUPS-001",
+      "relation": "explained-by",
+      "target": "ALG-GROUPED-ATTENTION-001"
+    },
+    {
+      "source": "AI-LOGISTIC-LOSS-001",
+      "relation": "explained-by",
+      "target": "ALG-STABLE-LOGISTIC-001"
+    },
+    {
+      "source": "SPEC-ALIGN-LOCAL-001",
+      "relation": "explained-by",
+      "target": "ALG-AFFINE-LOCAL-TRACE-001"
+    },
+    {
+      "source": "SPEC-BVH-SAH-001",
+      "relation": "explained-by",
+      "target": "ALG-BOX-BVH-001"
+    },
+    {
+      "source": "SPEC-BWT-REFERENCE-001",
+      "relation": "documented-in",
+      "target": "SRC-V6-BWT"
+    },
+    {
+      "source": "SPEC-BWT-REFERENCE-001",
+      "relation": "explained-by",
+      "target": "ALG-BWT-LF-REFERENCE-001"
+    },
+    {
+      "source": "SPEC-BWT-REFERENCE-001",
+      "relation": "visualized-by",
+      "target": "VIZ-V6-COMPRESSION-NEIGHBORHOOD"
+    }
+  ]
+}

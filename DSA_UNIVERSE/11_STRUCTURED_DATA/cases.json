@@ -1,0 +1,187 @@
+{
+  "cases": [
+    {
+      "id": "CASE-REDIS-QUICKLIST-001",
+      "title": "Redis Quicklist (`src/quicklist.c`)",
+      "evidence_status": "inherited",
+      "content_path": "06_ENGINEERING_ENCYCLOPEDIA/CASE_STUDIES/VERIFIED_CASE_STUDIES.md"
+    },
+    {
+      "id": "CASE-CPYTHON-LIST-001",
+      "title": "CPython `list` (`Objects/listobject.c`)",
+      "evidence_status": "inherited",
+      "content_path": "06_ENGINEERING_ENCYCLOPEDIA/CASE_STUDIES/VERIFIED_CASE_STUDIES.md"
+    },
+    {
+      "id": "CASE-TIMSORT-001",
+      "title": "CPython & OpenJDK TimSort (`Objects/listsort.txt`)",
+      "evidence_status": "inherited",
+      "content_path": "06_ENGINEERING_ENCYCLOPEDIA/CASE_STUDIES/VERIFIED_CASE_STUDIES.md"
+    },
+    {
+      "id": "CASE-OPENJDK-SORT-001",
+      "title": "OpenJDK `Arrays.sort`",
+      "evidence_status": "inherited",
+      "content_path": "06_ENGINEERING_ENCYCLOPEDIA/CASE_STUDIES/VERIFIED_CASE_STUDIES.md"
+    },
+    {
+      "id": "CASE-PG-NBTREE-001",
+      "title": "PostgreSQL Concurrent B-Link Tree (`nbtree`)",
+      "evidence_status": "inherited",
+      "content_path": "06_ENGINEERING_ENCYCLOPEDIA/CASE_STUDIES/VERIFIED_CASE_STUDIES.md"
+    },
+    {
+      "id": "CASE-GIT-MYERS-001",
+      "title": "Git Diff (`xdiff/xdiffi.c`)",
+      "evidence_status": "inherited",
+      "content_path": "06_ENGINEERING_ENCYCLOPEDIA/CASE_STUDIES/VERIFIED_CASE_STUDIES.md"
+    },
+    {
+      "id": "CASE-FLASHATTN-001",
+      "title": "FlashAttention (Dao et al., 2022)",
+      "evidence_status": "inherited",
+      "content_path": "06_ENGINEERING_ENCYCLOPEDIA/CASE_STUDIES/VERIFIED_CASE_STUDIES.md"
+    },
+    {
+      "id": "CASE-VLLM-PAGED-001",
+      "title": "vLLM PagedAttention (Kwon et al., 2023)",
+      "evidence_status": "inherited",
+      "content_path": "06_ENGINEERING_ENCYCLOPEDIA/CASE_STUDIES/VERIFIED_CASE_STUDIES.md"
+    },
+    {
+      "id": "CASE-SYMPY-CRT-001",
+      "title": "SymPy CRT",
+      "evidence_status": "verified_implementation",
+      "source_ids": [
+        "SRC-SYMPY-CRT-113"
+      ],
+      "content_path": "06_ENGINEERING_ENCYCLOPEDIA/CASE_STUDIES/CONTINUATION_CASES.md"
+    },
+    {
+      "id": "CASE-SQLITE-NGQP-001",
+      "title": "SQLite join ordering",
+      "evidence_status": "documented_decision",
+      "source_ids": [
+        "SRC-SQLITE-NGQP"
+      ],
+      "content_path": "06_ENGINEERING_ENCYCLOPEDIA/CASE_STUDIES/CONTINUATION_CASES.md"
+    },
+    {
+      "id": "CASE-LLVM-PHI-001",
+      "title": "LLVM φ",
+      "evidence_status": "documented_decision",
+      "source_ids": [
+        "SRC-LLVM-PHI-191"
+      ],
+      "content_path": "06_ENGINEERING_ENCYCLOPEDIA/CASE_STUDIES/CONTINUATION_CASES.md"
+    },
+    {
+      "id": "CASE-FAISS-FLAT-001",
+      "title": "Faiss flat search",
+      "evidence_status": "verified_implementation",
+      "source_ids": [
+        "SRC-FAISS-FLAT-190"
+      ],
+      "content_path": "06_ENGINEERING_ENCYCLOPEDIA/CASE_STUDIES/CONTINUATION_CASES.md"
+    },
+    {
+      "id": "CASE-TORCH-GQA-001",
+      "title": "PyTorch SDPA GQA",
+      "evidence_status": "documented_decision",
+      "source_ids": [
+        "SRC-TORCH-SDPA-26"
+      ],
+      "content_path": "06_ENGINEERING_ENCYCLOPEDIA/CASE_STUDIES/CONTINUATION_CASES.md"
+    },
+    {
+      "id": "CASE-BIOPYTHON-LOCAL-001",
+      "title": "Biopython local alignment",
+      "evidence_status": "documented_decision",
+      "source_ids": [
+        "SRC-BIOPYTHON-PAIRWISE-185"
+      ],
+      "content_path": "06_ENGINEERING_ENCYCLOPEDIA/CASE_STUDIES/CONTINUATION_CASES.md"
+    },
+    {
+      "id": "CASE-PBRT-BVH-001",
+      "title": "PBRT BVH",
+      "evidence_status": "verified_implementation",
+      "source_ids": [
+        "SRC-PBRT4-BVH"
+      ],
+      "content_path": "06_ENGINEERING_ENCYCLOPEDIA/CASE_STUDIES/CONTINUATION_CASES.md"
+    },
+    {
+      "id": "CASE-V6-SAGE-ROOTS",
+      "title": "SageMath modular root branch choice",
+      "evidence_status": "verified_implementation",
+      "source_ids": [
+        "SRC-V6-SAGE-ROOTS"
+      ],
+      "content_path": "06_ENGINEERING_ENCYCLOPEDIA/CASE_STUDIES/V6_CONTINUATION_EVIDENCE.md"
+    },
+    {
+      "id": "CASE-V6-PG-JOIN",
+      "title": "PostgreSQL join search levels",
+      "evidence_status": "verified_implementation",
+      "source_ids": [
+        "SRC-V6-PG-JOIN"
+      ],
+      "content_path": "06_ENGINEERING_ENCYCLOPEDIA/CASE_STUDIES/V6_CONTINUATION_EVIDENCE.md"
+    },
+    {
+      "id": "CASE-V6-RAFT-VOTE",
+      "title": "Raft election restriction",
+      "evidence_status": "documented_decision",
+      "source_ids": [
+        "SRC-V6-RAFT"
+      ],
+      "content_path": "06_ENGINEERING_ENCYCLOPEDIA/CASE_STUDIES/V6_CONTINUATION_EVIDENCE.md"
+    },
+    {
+      "id": "CASE-V6-PAXOS-BALLOT",
+      "title": "Paxos ballot selection",
+      "evidence_status": "documented_decision",
+      "source_ids": [
+        "SRC-V6-PAXOS"
+      ],
+      "content_path": "06_ENGINEERING_ENCYCLOPEDIA/CASE_STUDIES/V6_CONTINUATION_EVIDENCE.md"
+    },
+    {
+      "id": "CASE-V6-PG-WAL",
+      "title": "PostgreSQL log-before-data ordering",
+      "evidence_status": "documented_decision",
+      "source_ids": [
+        "SRC-V6-PG-WAL"
+      ],
+      "content_path": "06_ENGINEERING_ENCYCLOPEDIA/CASE_STUDIES/V6_CONTINUATION_EVIDENCE.md"
+    },
+    {
+      "id": "CASE-V6-HNSW-SEARCH",
+      "title": "HNSW graph hierarchy",
+      "evidence_status": "documented_decision",
+      "source_ids": [
+        "SRC-V6-HNSW"
+      ],
+      "content_path": "06_ENGINEERING_ENCYCLOPEDIA/CASE_STUDIES/V6_CONTINUATION_EVIDENCE.md"
+    },
+    {
+      "id": "CASE-V6-CUDA-SIMT",
+      "title": "CUDA warp memory model",
+      "evidence_status": "documented_decision",
+      "source_ids": [
+        "SRC-V6-CUDA"
+      ],
+      "content_path": "06_ENGINEERING_ENCYCLOPEDIA/CASE_STUDIES/V6_CONTINUATION_EVIDENCE.md"
+    },
+    {
+      "id": "CASE-V6-BWT-BLOCK",
+      "title": "BWT block-sorting transform",
+      "evidence_status": "documented_decision",
+      "source_ids": [
+        "SRC-V6-BWT"
+      ],
+      "content_path": "06_ENGINEERING_ENCYCLOPEDIA/CASE_STUDIES/V6_CONTINUATION_EVIDENCE.md"
+    }
+  ]
+}

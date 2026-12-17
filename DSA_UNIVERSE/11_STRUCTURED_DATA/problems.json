@@ -1,0 +1,594 @@
+{
+  "_meta": {
+    "project": "DSA Universe",
+    "schema_version": "1.0.0",
+    "generated_date": "2026-12-16",
+    "implementation_freedom_policy": "00_START_HERE/MASTER_PROJECT_SPECIFICATION.md#creative-and-implementation-freedom",
+    "license_note": "Original structured metadata; external URLs point to verified primary sources.",
+    "version": "10.0",
+    "updated": "2026-12-16"
+  },
+  "problems": [
+    {
+      "id": "PROB-LC-0042",
+      "title": "Trapping Rain Water",
+      "platform": "LeetCode",
+      "platform_id": "42",
+      "url": "https://leetcode.com/problems/trapping-rain-water/",
+      "difficulty_axes": {
+        "insight": 4,
+        "math": 2,
+        "implementation": 3,
+        "breadth": 3
+      },
+      "topics": [
+        "DS-ARRAY-001",
+        "DS-STACK-001"
+      ],
+      "solution_approaches": [
+        "Brute Force O(n^2)",
+        "Prefix/Suffix Max O(n)/O(n)",
+        "Monotonic Stack O(n)/O(n)",
+        "Two Pointers O(n)/O(1)"
+      ]
+    },
+    {
+      "id": "PROB-LC-0004",
+      "title": "Median of Two Sorted Arrays",
+      "platform": "LeetCode",
+      "platform_id": "4",
+      "url": "https://leetcode.com/problems/median-of-two-sorted-arrays/",
+      "difficulty_axes": {
+        "insight": 5,
+        "math": 4,
+        "implementation": 4,
+        "breadth": 2
+      },
+      "topics": [
+        "ALG-SEARCH-BINARY-001",
+        "DS-ARRAY-001"
+      ],
+      "solution_approaches": [
+        "Merge O(m+n)",
+        "Binary Search on Partition O(log min(m,n))"
+      ]
+    },
+    {
+      "id": "PROB-LC-0041",
+      "title": "First Missing Positive",
+      "platform": "LeetCode",
+      "platform_id": "41",
+      "url": "https://leetcode.com/problems/first-missing-positive/",
+      "difficulty_axes": {
+        "insight": 4,
+        "math": 2,
+        "implementation": 3,
+        "breadth": 2
+      },
+      "topics": [
+        "DS-ARRAY-001"
+      ],
+      "solution_approaches": [
+        "Hash Set O(n)/O(n)",
+        "In-Place Cyclic Placement O(n)/O(1)"
+      ]
+    },
+    {
+      "id": "PROB-LC-0053",
+      "title": "Maximum Subarray",
+      "platform": "LeetCode",
+      "platform_id": "53",
+      "url": "https://leetcode.com/problems/maximum-subarray/",
+      "difficulty_axes": {
+        "insight": 3,
+        "math": 2,
+        "implementation": 2,
+        "breadth": 2
+      },
+      "topics": [
+        "DS-ARRAY-001",
+        "PARADIGM-DP-001"
+      ],
+      "solution_approaches": [
+        "Kadane O(n)/O(1)",
+        "Divide & Conquer O(n log n)"
+      ]
+    },
+    {
+      "id": "PROB-LC-0084",
+      "title": "Largest Rectangle in Histogram",
+      "platform": "LeetCode",
+      "platform_id": "84",
+      "url": "https://leetcode.com/problems/largest-rectangle-in-histogram/",
+      "difficulty_axes": {
+        "insight": 4,
+        "math": 2,
+        "implementation": 3,
+        "breadth": 2
+      },
+      "topics": [
+        "DS-STACK-001",
+        "DS-ARRAY-001"
+      ],
+      "solution_approaches": [
+        "Monotonic Increasing Stack O(n)"
+      ]
+    },
+    {
+      "id": "PROB-LC-0239",
+      "title": "Sliding Window Maximum",
+      "platform": "LeetCode",
+      "platform_id": "239",
+      "url": "https://leetcode.com/problems/sliding-window-maximum/",
+      "difficulty_axes": {
+        "insight": 4,
+        "math": 2,
+        "implementation": 3,
+        "breadth": 2
+      },
+      "topics": [
+        "DS-QUEUE-001",
+        "DS-ARRAY-001"
+      ],
+      "solution_approaches": [
+        "Max-Heap O(n log n)",
+        "Monotonic Deque O(n)"
+      ]
+    },
+    {
+      "id": "PROB-LC-0560",
+      "title": "Subarray Sum Equals K",
+      "platform": "LeetCode",
+      "platform_id": "560",
+      "url": "https://leetcode.com/problems/subarray-sum-equals-k/",
+      "difficulty_axes": {
+        "insight": 3,
+        "math": 2,
+        "implementation": 2,
+        "breadth": 2
+      },
+      "topics": [
+        "DS-ARRAY-001",
+        "DS-HASH-TABLE-001"
+      ],
+      "solution_approaches": [
+        "Prefix Sum Frequency Map O(n)"
+      ]
+    },
+    {
+      "id": "PROB-CF-0276C",
+      "title": "Little Girl and Maximum Sum",
+      "platform": "Codeforces",
+      "platform_id": "276C",
+      "url": "https://codeforces.com/problemset/problem/276/C",
+      "difficulty_axes": {
+        "insight": 3,
+        "math": 3,
+        "implementation": 2,
+        "breadth": 2
+      },
+      "topics": [
+        "DS-ARRAY-001"
+      ],
+      "solution_approaches": [
+        "Difference Array + Greedy Sort O(n log n + q)"
+      ]
+    },
+    {
+      "id": "PROB-CSES-2169",
+      "title": "Nested Ranges Count",
+      "platform": "CSES",
+      "platform_id": "2169",
+      "url": "https://cses.fi/problemset/task/2169",
+      "difficulty_axes": {
+        "insight": 4,
+        "math": 3,
+        "implementation": 4,
+        "breadth": 3
+      },
+      "topics": [
+        "DS-TREE-FENWICK-001"
+      ],
+      "solution_approaches": [
+        "Sweep Line + Coordinate Compression + Fenwick Tree O(n log n)"
+      ]
+    },
+    {
+      "id": "PROB-LCK-DYNCON",
+      "title": "Dynamic Graph Vertex Add Component Sum",
+      "platform": "Library Checker",
+      "platform_id": "dynamic_graph_vertex_add_component_sum",
+      "url": "https://judge.yosupo.jp/",
+      "difficulty_axes": {
+        "insight": 5,
+        "math": 3,
+        "implementation": 5,
+        "breadth": 4
+      },
+      "topics": [
+        "DS-TREE-SEGMENT-001",
+        "DS-GRAPH-001"
+      ],
+      "solution_approaches": [
+        "Offline Segment Tree over Time + Rollback DSU"
+      ]
+    },
+    {
+      "id": "PROB-ORIG-KV-PAGE",
+      "title": "Paged KV-Cache Block Allocator",
+      "platform": "DSA Universe Original",
+      "platform_id": "ORIG-KV-01",
+      "url": "/problems/paged-kv-allocator",
+      "difficulty_axes": {
+        "insight": 4,
+        "math": 2,
+        "implementation": 4,
+        "breadth": 3
+      },
+      "topics": [
+        "AI-LLM-PAGEDATTN-001",
+        "TOP-OS-PAGING-001"
+      ],
+      "solution_approaches": [
+        "Virtual Block Table + Copy-on-Write Refcounts"
+      ]
+    },
+    {
+      "id": "PROB-ATCODER-ABC193-E",
+      "title": "Oversleeping",
+      "platform": "AtCoder",
+      "platform_id": "ABC193 E",
+      "url": "https://atcoder.jp/contests/abc193/tasks/abc193_e?lang=en",
+      "topics": [
+        "MATH-CONGRUENCE-001"
+      ],
+      "source_ids": [
+        "SRC-ATCODER-ABC193-E"
+      ],
+      "code_ids": [
+        "PY-OVERSLEEP-001"
+      ],
+      "solution_path": "05_PROBLEM_ENCYCLOPEDIA/RESEARCH_WORKED_PROBLEMS.md",
+      "code_verification_status": "verified_executed",
+      "judge_status": "not_submitted"
+    },
+    {
+      "id": "PROB-CSES-2189",
+      "title": "Point Location Test",
+      "platform": "CSES",
+      "platform_id": "2189",
+      "url": "https://cses.fi/problemset/task/2189",
+      "topics": [
+        "MATH-ORIENTATION-001"
+      ],
+      "source_ids": [
+        "SRC-CSES-2189"
+      ],
+      "code_ids": [
+        "CPP-TURN-001"
+      ],
+      "solution_path": "05_PROBLEM_ENCYCLOPEDIA/RESEARCH_WORKED_PROBLEMS.md",
+      "code_verification_status": "verified_executed",
+      "judge_status": "not_submitted"
+    },
+    {
+      "id": "PROB-ORIG-CLOCK-001",
+      "title": "A frequently read file",
+      "platform": "Original",
+      "platform_id": "DU-CLOCK-001",
+      "url": null,
+      "topics": [
+        "SYS-CACHE-CLOCK-001"
+      ],
+      "source_ids": [],
+      "code_ids": [
+        "PY-CLOCK-001"
+      ],
+      "solution_path": "05_PROBLEM_ENCYCLOPEDIA/RESEARCH_WORKED_PROBLEMS.md",
+      "code_verification_status": "verified_executed",
+      "judge_status": "not_submitted"
+    },
+    {
+      "id": "PROB-ORIG-ASTAR-001",
+      "title": "When a heuristic reopens a node",
+      "platform": "Original",
+      "platform_id": "DU-ASTAR-001",
+      "url": null,
+      "topics": [
+        "AI-SEARCH-ASTAR-001"
+      ],
+      "source_ids": [],
+      "code_ids": [
+        "PY-ASTAR-001"
+      ],
+      "solution_path": "05_PROBLEM_ENCYCLOPEDIA/RESEARCH_WORKED_PROBLEMS.md",
+      "code_verification_status": "verified_executed",
+      "judge_status": "not_submitted"
+    },
+    {
+      "id": "PROB-ORIG-REDUCE-001",
+      "title": "Split the power meter",
+      "platform": "Original",
+      "platform_id": "DU-REDUCE-001",
+      "url": null,
+      "topics": [
+        "AI-GPU-TREE-REDUCTION-001"
+      ],
+      "source_ids": [],
+      "code_ids": [
+        "PY-REDUCE-001"
+      ],
+      "solution_path": "05_PROBLEM_ENCYCLOPEDIA/RESEARCH_WORKED_PROBLEMS.md",
+      "code_verification_status": "verified_executed",
+      "judge_status": "not_submitted"
+    },
+    {
+      "id": "PROB-ORIG-ALIGN-001",
+      "title": "The shared label",
+      "platform": "Original",
+      "platform_id": "DU-ALIGN-001",
+      "url": null,
+      "topics": [
+        "SPEC-ALIGN-LOCAL-001"
+      ],
+      "source_ids": [],
+      "code_ids": [
+        "PY-LOCAL-ALIGN-001"
+      ],
+      "solution_path": "05_PROBLEM_ENCYCLOPEDIA/RESEARCH_WORKED_PROBLEMS.md",
+      "code_verification_status": "verified_executed",
+      "judge_status": "not_submitted"
+    },
+    {
+      "id": "PROB-KATTIS-PRIMESIEVE",
+      "title": "Prime Sieve",
+      "platform": "Kattis",
+      "platform_id": "primesieve",
+      "url": "https://open.kattis.com/problems/primesieve",
+      "topics": [
+        "MATH-PRIME-SIEVE-001"
+      ],
+      "source_ids": [
+        "SRC-V6-KATTIS-PRIME"
+      ],
+      "code_ids": [
+        "CPP-KATTIS-PRIME-001"
+      ],
+      "solution_path": "05_PROBLEM_ENCYCLOPEDIA/V6_WORKED_PROBLEMS.md",
+      "code_verification_status": "verified_executed",
+      "judge_status": "not_submitted"
+    },
+    {
+      "id": "PROB-ATCODER-PRACTICE2-F",
+      "title": "Convolution",
+      "platform": "AtCoder",
+      "platform_id": "practice2_f",
+      "url": "https://atcoder.jp/contests/practice2/tasks/practice2_f?lang=en",
+      "topics": [
+        "MATH-CONVOLUTION-001"
+      ],
+      "source_ids": [
+        "SRC-V6-ATCODER-NTT"
+      ],
+      "code_ids": [
+        "PY-NTT-001"
+      ],
+      "solution_path": "05_PROBLEM_ENCYCLOPEDIA/V6_WORKED_PROBLEMS.md",
+      "code_verification_status": "verified_executed",
+      "judge_status": "not_submitted"
+    },
+    {
+      "id": "PROB-CSES-1639",
+      "title": "Edit Distance",
+      "platform": "CSES",
+      "platform_id": "1639",
+      "url": "https://cses.fi/problemset/task/1639",
+      "topics": [
+        "SPEC-ALIGN-LOCAL-001"
+      ],
+      "source_ids": [
+        "SRC-V6-CSES-EDIT"
+      ],
+      "code_ids": [
+        "GO-CSES-EDIT-001"
+      ],
+      "solution_path": "05_PROBLEM_ENCYCLOPEDIA/V6_WORKED_PROBLEMS.md",
+      "code_verification_status": "verified_executed",
+      "judge_status": "not_submitted"
+    },
+    {
+      "id": "PROB-ORIG-FILTERED-TOPK-001",
+      "title": "Two pottery exhibits",
+      "platform": "Original",
+      "platform_id": "DU-FILTERED-TOPK-001",
+      "url": null,
+      "topics": [
+        "AI-VEC-EXACT-TOPK-001"
+      ],
+      "source_ids": [],
+      "code_ids": [
+        "PY-EXACT-FILTERED-TOPK-001"
+      ],
+      "solution_path": "05_PROBLEM_ENCYCLOPEDIA/V6_WORKED_PROBLEMS.md",
+      "code_verification_status": "verified_executed",
+      "judge_status": "not_submitted"
+    },
+    {
+      "id": "PROB-ORIG-LEFT-DEEP-001",
+      "title": "Two planners, one query",
+      "platform": "Original",
+      "platform_id": "DU-LEFT-DEEP-001",
+      "url": null,
+      "topics": [
+        "SYS-QUERY-SUBSETS-001"
+      ],
+      "source_ids": [],
+      "code_ids": [
+        "PY-LEFT-DEEP-JOIN-001"
+      ],
+      "solution_path": "05_PROBLEM_ENCYCLOPEDIA/V6_WORKED_PROBLEMS.md",
+      "code_verification_status": "verified_executed",
+      "judge_status": "not_submitted"
+    },
+    {
+      "id": "PROB-V7-G01",
+      "title": "Polynomial Convolution mod 998244353 (NTT)",
+      "source_platform": "Library Checker",
+      "canonical_topic_id": "MATH-NT-FFT-NTT-001",
+      "file": "05_PROBLEM_ENCYCLOPEDIA/V7_TO_V9_COMPREHENSIVE_SOLVED_PROBLEMS.md",
+      "code_verification_status": "verified_executed",
+      "test_case": "test_v7_01_number_theory_crt_and_fft_ntt",
+      "external_judge_verdict": "unverified_locally_tested_only"
+    },
+    {
+      "id": "PROB-V7-G02",
+      "title": "System of Coprime Congruences (CRT)",
+      "source_platform": "Original DSA Universe",
+      "canonical_topic_id": "MATH-NT-FFT-NTT-001",
+      "file": "05_PROBLEM_ENCYCLOPEDIA/V7_TO_V9_COMPREHENSIVE_SOLVED_PROBLEMS.md",
+      "code_verification_status": "verified_executed",
+      "test_case": "test_v7_01_number_theory_crt_and_fft_ntt",
+      "external_judge_verdict": "unverified_locally_tested_only"
+    },
+    {
+      "id": "PROB-V7-G03",
+      "title": "Convex Hull & Rotating Calipers Diameter",
+      "source_platform": "CSES 2195",
+      "canonical_topic_id": "ALG-COMP-GEOM-001",
+      "file": "05_PROBLEM_ENCYCLOPEDIA/V7_TO_V9_COMPREHENSIVE_SOLVED_PROBLEMS.md",
+      "code_verification_status": "verified_executed",
+      "test_case": "test_v7_02_computational_geometry_suite",
+      "external_judge_verdict": "unverified_locally_tested_only"
+    },
+    {
+      "id": "PROB-V7-G04",
+      "title": "Closest Pair of Points (Divide & Conquer)",
+      "source_platform": "CSES 2194",
+      "canonical_topic_id": "ALG-COMP-GEOM-001",
+      "file": "05_PROBLEM_ENCYCLOPEDIA/V7_TO_V9_COMPREHENSIVE_SOLVED_PROBLEMS.md",
+      "code_verification_status": "verified_executed",
+      "test_case": "test_v7_02_computational_geometry_suite",
+      "external_judge_verdict": "unverified_locally_tested_only"
+    },
+    {
+      "id": "PROB-V7-G05",
+      "title": "Sparse SPD Linear Solver (Conjugate Gradient)",
+      "source_platform": "Original DSA Universe",
+      "canonical_topic_id": "SCI-NUM-LINALG-OPT-001",
+      "file": "05_PROBLEM_ENCYCLOPEDIA/V7_TO_V9_COMPREHENSIVE_SOLVED_PROBLEMS.md",
+      "code_verification_status": "verified_executed",
+      "test_case": "test_v7_03_numerical_linalg_cg_lu_kahan",
+      "external_judge_verdict": "unverified_locally_tested_only"
+    },
+    {
+      "id": "PROB-V7-G06",
+      "title": "2-SAT Satisfiability via Implication SCC",
+      "source_platform": "CSES 1684",
+      "canonical_topic_id": "MATH-COMPLEXITY-THEORY-001",
+      "file": "05_PROBLEM_ENCYCLOPEDIA/V7_TO_V9_COMPREHENSIVE_SOLVED_PROBLEMS.md",
+      "code_verification_status": "verified_executed",
+      "test_case": "test_v7_04_sat_reduction_and_2sat_implication",
+      "external_judge_verdict": "unverified_locally_tested_only"
+    },
+    {
+      "id": "PROB-V8-H01",
+      "title": "Buddy Memory Allocator XOR Coalescing",
+      "source_platform": "Original DSA Universe",
+      "canonical_topic_id": "SYS-HW-ALLOC-IO-001",
+      "file": "05_PROBLEM_ENCYCLOPEDIA/V7_TO_V9_COMPREHENSIVE_SOLVED_PROBLEMS.md",
+      "code_verification_status": "verified_executed",
+      "test_case": "test_v8_01_buddy_allocator_and_belady_anomaly",
+      "external_judge_verdict": "unverified_locally_tested_only"
+    },
+    {
+      "id": "PROB-V8-H02",
+      "title": "Belady's Anomaly Verification (FIFO vs LRU)",
+      "source_platform": "Original DSA Universe",
+      "canonical_topic_id": "SYS-HW-ALLOC-IO-001",
+      "file": "05_PROBLEM_ENCYCLOPEDIA/V7_TO_V9_COMPREHENSIVE_SOLVED_PROBLEMS.md",
+      "code_verification_status": "verified_executed",
+      "test_case": "test_v8_01_buddy_allocator_and_belady_anomaly",
+      "external_judge_verdict": "unverified_locally_tested_only"
+    },
+    {
+      "id": "PROB-V8-H03",
+      "title": "System R Optimal Left-Deep Join Ordering DP",
+      "source_platform": "Original DSA Universe",
+      "canonical_topic_id": "DB-OPT-MVCC-ARIES-001",
+      "file": "05_PROBLEM_ENCYCLOPEDIA/V7_TO_V9_COMPREHENSIVE_SOLVED_PROBLEMS.md",
+      "code_verification_status": "verified_executed",
+      "test_case": "test_v8_02_system_r_join_dp_and_hash_join",
+      "external_judge_verdict": "unverified_locally_tested_only"
+    },
+    {
+      "id": "PROB-V8-H04",
+      "title": "Compiler Liveness & Graph-Coloring Register Allocation",
+      "source_platform": "Original DSA Universe",
+      "canonical_topic_id": "COMP-SSA-REGALLOC-001",
+      "file": "05_PROBLEM_ENCYCLOPEDIA/V7_TO_V9_COMPREHENSIVE_SOLVED_PROBLEMS.md",
+      "code_verification_status": "verified_executed",
+      "test_case": "test_v8_03_compiler_liveness_and_regalloc",
+      "external_judge_verdict": "unverified_locally_tested_only"
+    },
+    {
+      "id": "PROB-V8-H05",
+      "title": "Vector Clocks & G-Counter CRDT Convergence",
+      "source_platform": "Original DSA Universe",
+      "canonical_topic_id": "DIST-LOCKFREE-CRDT-001",
+      "file": "05_PROBLEM_ENCYCLOPEDIA/V7_TO_V9_COMPREHENSIVE_SOLVED_PROBLEMS.md",
+      "code_verification_status": "verified_executed",
+      "test_case": "test_v8_04_vector_clocks_consistent_hashing_crdt",
+      "external_judge_verdict": "unverified_locally_tested_only"
+    },
+    {
+      "id": "PROB-V8-H06",
+      "title": "IPv4 Longest Prefix Match Trie & Token Bucket",
+      "source_platform": "Original DSA Universe",
+      "canonical_topic_id": "NET-WEB-ALG-001",
+      "file": "05_PROBLEM_ENCYCLOPEDIA/V7_TO_V9_COMPREHENSIVE_SOLVED_PROBLEMS.md",
+      "code_verification_status": "verified_executed",
+      "test_case": "test_v8_05_lpm_trie_and_token_bucket",
+      "external_judge_verdict": "unverified_locally_tested_only"
+    },
+    {
+      "id": "PROB-V8-I01",
+      "title": "RoPE Relative-Position Invariance & Blelloch Scan",
+      "source_platform": "Original DSA Universe",
+      "canonical_topic_id": "AI-ROPE-GQA-GPU-VEC-001",
+      "file": "05_PROBLEM_ENCYCLOPEDIA/V7_TO_V9_COMPREHENSIVE_SOLVED_PROBLEMS.md",
+      "code_verification_status": "verified_executed",
+      "test_case": "test_v8_06_rope_relative_invariance_gqa_and_blelloch_scan",
+      "external_judge_verdict": "unverified_locally_tested_only"
+    },
+    {
+      "id": "PROB-V9-J01",
+      "title": "Lossless BWT LF-Mapping & Toy LWE Recovery",
+      "source_platform": "Original DSA Universe",
+      "canonical_topic_id": "FRONTIER-CRYPTO-COMP-001",
+      "file": "05_PROBLEM_ENCYCLOPEDIA/V7_TO_V9_COMPREHENSIVE_SOLVED_PROBLEMS.md",
+      "code_verification_status": "verified_executed",
+      "test_case": "test_v9_01_lz77_bwt_and_toy_lwe",
+      "external_judge_verdict": "unverified_locally_tested_only"
+    },
+    {
+      "id": "PROB-V9-J02",
+      "title": "Smith-Waterman Local DNA Alignment",
+      "source_platform": "Original DSA Universe",
+      "canonical_topic_id": "FRONTIER-GRAPHICS-ROBOTICS-BIO-QUANTUM-001",
+      "file": "05_PROBLEM_ENCYCLOPEDIA/V7_TO_V9_COMPREHENSIVE_SOLVED_PROBLEMS.md",
+      "code_verification_status": "verified_executed",
+      "test_case": "test_v9_02_bvh_kalman_smith_waterman_fmindex_grover",
+      "external_judge_verdict": "unverified_locally_tested_only"
+    },
+    {
+      "id": "PROB-V9-J03",
+      "title": "4-Qubit Grover Amplitude Amplification & Ray-Triangle Hit",
+      "source_platform": "Original DSA Universe",
+      "canonical_topic_id": "FRONTIER-GRAPHICS-ROBOTICS-BIO-QUANTUM-001",
+      "file": "05_PROBLEM_ENCYCLOPEDIA/V7_TO_V9_COMPREHENSIVE_SOLVED_PROBLEMS.md",
+      "code_verification_status": "verified_executed",
+      "test_case": "test_v9_02_bvh_kalman_smith_waterman_fmindex_grover",
+      "external_judge_verdict": "unverified_locally_tested_only"
+    }
+  ]
+}

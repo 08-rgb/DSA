@@ -1,0 +1,57 @@
+{
+  "_meta": {
+    "project": "DSA Universe",
+    "schema_version": "1.0.0",
+    "generated_date": "2026-12-16",
+    "implementation_freedom_policy": "00_START_HERE/MASTER_PROJECT_SPECIFICATION.md#creative-and-implementation-freedom",
+    "license_note": "Original structured metadata; external URLs point to verified primary sources."
+  },
+  "organizations": [
+    {
+      "id": "ORG-REDIS-001",
+      "name": "Redis",
+      "type": "open_source_project",
+      "repo_url": "https://github.com/redis/redis",
+      "featured_cases": [
+        "CASE-REDIS-QUICKLIST-001"
+      ]
+    },
+    {
+      "id": "ORG-CPYTHON-001",
+      "name": "Python Software Foundation (CPython)",
+      "type": "open_source_project",
+      "repo_url": "https://github.com/python/cpython",
+      "featured_cases": [
+        "CASE-CPYTHON-LIST-001",
+        "CASE-TIMSORT-001"
+      ]
+    },
+    {
+      "id": "ORG-POSTGRES-001",
+      "name": "PostgreSQL Global Development Group",
+      "type": "open_source_project",
+      "repo_url": "https://github.com/postgres/postgres",
+      "featured_cases": [
+        "CASE-PG-NBTREE-001"
+      ]
+    },
+    {
+      "id": "ORG-GIT-001",
+      "name": "Git",
+      "type": "open_source_project",
+      "repo_url": "https://github.com/git/git",
+      "featured_cases": [
+        "CASE-GIT-MYERS-001"
+      ]
+    },
+    {
+      "id": "ORG-VLLM-001",
+      "name": "vLLM Project (UC Berkeley Sky Lab)",
+      "type": "research_open_source",
+      "repo_url": "https://docs.vllm.ai/",
+      "featured_cases": [
+        "CASE-VLLM-PAGED-001"
+      ]
+    }
+  ]
+}

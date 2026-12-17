@@ -1,0 +1,24 @@
+test_01_dynamic_array (__main__.TestDSAUniverseImplementations.test_01_dynamic_array) ... ok
+test_02_floyd_cycle_detection (__main__.TestDSAUniverseImplementations.test_02_floyd_cycle_detection) ... ok
+test_03_binary_search_and_predicate (__main__.TestDSAUniverseImplementations.test_03_binary_search_and_predicate) ... ok
+test_04_hanoi_recursion (__main__.TestDSAUniverseImplementations.test_04_hanoi_recursion) ... ok
+test_05_dijkstra_and_negative_guard (__main__.TestDSAUniverseImplementations.test_05_dijkstra_and_negative_guard) ... ok
+test_06_dp_coin_change_and_knapsack (__main__.TestDSAUniverseImplementations.test_06_dp_coin_change_and_knapsack) ... ok
+test_07_segment_trees (__main__.TestDSAUniverseImplementations.test_07_segment_trees) ... ok
+test_08_fenwick_tree (__main__.TestDSAUniverseImplementations.test_08_fenwick_tree) ... ok
+test_09_binary_min_heap (__main__.TestDSAUniverseImplementations.test_09_binary_min_heap) ... ok
+test_10_kmp_string_matching (__main__.TestDSAUniverseImplementations.test_10_kmp_string_matching) ... ok
+test_11_sorting_suite (__main__.TestDSAUniverseImplementations.test_11_sorting_suite) ... ok
+test_12_bloom_filter (__main__.TestDSAUniverseImplementations.test_12_bloom_filter) ... ok
+test_13_skip_list (__main__.TestDSAUniverseImplementations.test_13_skip_list) ... ok
+test_14_lru_cache (__main__.TestDSAUniverseImplementations.test_14_lru_cache) ... ok
+test_15_trapping_rain_water_4_approaches (__main__.TestDSAUniverseImplementations.test_15_trapping_rain_water_4_approaches) ... ok
+test_16_reverse_mode_autodiff (__main__.TestDSAUniverseImplementations.test_16_reverse_mode_autodiff) ... ok
+test_17_tiled_online_attention_equivalence (__main__.TestDSAUniverseImplementations.test_17_tiled_online_attention_equivalence) ... ok
+test_18_dsu_and_kruskal_mst (__main__.TestDSAUniverseImplementations.test_18_dsu_and_kruskal_mst) ... ok
+
+----------------------------------------------------------------------
+Ran 18 tests in 0.021s
+
+OK
+Python version: 3.11.2

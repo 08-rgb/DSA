@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 200" role="img" aria-label="DSA Universe Static-First System Architecture Diagram">
+  <title>DSA Universe System Architecture</title>
+  <rect width="760" height="200" rx="12" fill="#FAF9F6" stroke="#E5E7EB"/>
+  <text x="28" y="34" font-family="Georgia, serif" font-size="18" font-weight="700" fill="#111827">DSA Universe Static-First Architecture &amp; Build Pipeline</text>
+  <g font-family="sans-serif" font-size="12" font-weight="600" text-anchor="middle">
+    <rect x="28" y="64" width="150" height="86" rx="8" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+    <text x="103" y="96" fill="#1E40AF">Canonical Sources</text>
+    <text x="103" y="116" font-size="10" font-weight="400" fill="#3B82F6">MDX + 10 JSON Registries</text>
+    <text x="103" y="132" font-size="10" font-weight="400" fill="#3B82F6">design-tokens.json</text>
+
+    <line x1="178" y1="107" x2="216" y2="107" stroke="#64748B" stroke-width="2"/>
+
+    <rect x="216" y="64" width="150" height="86" rx="8" fill="#F0FDFA" stroke="#0D9488" stroke-width="2"/>
+    <text x="291" y="96" fill="#115E59">Build &amp; DAG Validator</text>
+    <text x="291" y="116" font-size="10" font-weight="400" fill="#0F766E">ID &amp; Link Integrity</text>
+    <text x="291" y="132" font-size="10" font-weight="400" fill="#0F766E">Kahn DAG + Search Index</text>
+
+    <line x1="366" y1="107" x2="404" y2="107" stroke="#64748B" stroke-width="2"/>
+
+    <rect x="404" y="64" width="150" height="86" rx="8" fill="#F5F3FF" stroke="#7C3AED" stroke-width="2"/>
+    <text x="479" y="96" fill="#5B21B6">Static SSG + Edge CDN</text>
+    <text x="479" y="116" font-size="10" font-weight="400" fill="#6D28D9">Astro/Next + KaTeX + Shiki</text>
+    <text x="479" y="132" font-size="10" font-weight="400" fill="#6D28D9">LCP &lt; 1.8s, Zero Server DB</text>
+
+    <line x1="554" y1="107" x2="592" y2="107" stroke="#64748B" stroke-width="2"/>
+
+    <rect x="592" y="64" width="140" height="86" rx="8" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+    <text x="662" y="96" fill="#065F46">Browser Islands</text>
+    <text x="662" y="116" font-size="10" font-weight="400" fill="#047857">7 Viz Engines + Graph</text>
+    <text x="662" y="132" font-size="10" font-weight="400" fill="#047857">IndexedDB Mastery</text>
+  </g>
+</svg>

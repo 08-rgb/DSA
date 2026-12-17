@@ -1,0 +1,490 @@
+{
+  "_meta": {
+    "project": "DSA Universe",
+    "schema_version": "1.0.0",
+    "generated_date": "2026-12-16",
+    "implementation_freedom_policy": "00_START_HERE/MASTER_PROJECT_SPECIFICATION.md#creative-and-implementation-freedom",
+    "license_note": "Original structured metadata; external URLs point to verified primary sources.",
+    "version": "v6-audit-continuation"
+  },
+  "algorithms": [
+    {
+      "id": "ALG-SEARCH-BINARY-001",
+      "slug": "binary-search",
+      "title": "Binary Search",
+      "aliases": [
+        "Bisection",
+        "Lower Bound"
+      ],
+      "family": "Searching",
+      "time_worst": "O(log n)",
+      "space_aux": "O(1)",
+      "assumptions": [
+        "Sorted order or monotonic predicate",
+        "O(1) random access"
+      ],
+      "status": "fully_authored_showcase",
+      "content_path": "03_EDUCATIONAL_CONTENT/ALGORITHMS/BINARY_SEARCH/BINARY_SEARCH_COMPLETE_UNIT.md"
+    },
+    {
+      "id": "ALG-GRAPH-DIJKSTRA-001",
+      "slug": "dijkstra",
+      "title": "Dijkstra's Shortest Path Algorithm",
+      "aliases": [
+        "SSSP Non-Negative"
+      ],
+      "family": "Graphs",
+      "time_worst": "O((V + E) log V) with binary heap",
+      "space_aux": "O(V + E)",
+      "assumptions": [
+        "Non-negative edge weights"
+      ],
+      "status": "fully_authored_showcase",
+      "content_path": "03_EDUCATIONAL_CONTENT/ALGORITHMS/GRAPHS/DIJKSTRA_COMPLETE_UNIT.md"
+    },
+    {
+      "id": "ALG-GRAPH-ASTAR-001",
+      "slug": "a-star",
+      "title": "A* Heuristic Search",
+      "aliases": [
+        "Best-First Heuristic Search"
+      ],
+      "family": "Graphs / AI Search",
+      "time_worst": "O(b^d) worst; optimal expansions with consistent heuristic",
+      "space_aux": "O(V)",
+      "assumptions": [
+        "Admissible heuristic h(n) <= h*(n)"
+      ],
+      "status": "comprehensive_overview",
+      "content_path": "03_EDUCATIONAL_CONTENT/ARTIFICIAL_INTELLIGENCE/AI_SEARCH_AND_PLANNING.md"
+    },
+    {
+      "id": "ALG-SORT-QUICKSORT-001",
+      "slug": "quicksort",
+      "title": "Quicksort & Dual-Pivot Quicksort",
+      "aliases": [
+        "Hoare Quicksort",
+        "IntroSort"
+      ],
+      "family": "Sorting",
+      "time_worst": "O(n^2) worst / O(n log n) expected",
+      "space_aux": "O(log n) stack",
+      "assumptions": [
+        "Comparison model"
+      ],
+      "status": "comprehensive_overview",
+      "content_path": "03_EDUCATIONAL_CONTENT/ALGORITHMS/SORTING_AND_STRINGS/SORTING_AND_STRING_ALGORITHMS.md"
+    },
+    {
+      "id": "ALG-SORT-TIMSORT-001",
+      "slug": "timsort",
+      "title": "TimSort (with Powersort Merge Policy)",
+      "aliases": [
+        "Python list.sort",
+        "Java Object[] sort"
+      ],
+      "family": "Sorting",
+      "time_worst": "O(n log n) worst / O(n) nearly sorted",
+      "space_aux": "O(n)",
+      "assumptions": [
+        "Stable natural-run sorting"
+      ],
+      "status": "comprehensive_overview",
+      "content_path": "03_EDUCATIONAL_CONTENT/ALGORITHMS/SORTING_AND_STRINGS/SORTING_AND_STRING_ALGORITHMS.md"
+    },
+    {
+      "id": "ALG-STR-KMP-001",
+      "slug": "kmp",
+      "title": "Knuth–Morris–Pratt String Matching",
+      "aliases": [
+        "Prefix Function",
+        "Failure Table"
+      ],
+      "family": "Strings",
+      "time_worst": "O(n + m)",
+      "space_aux": "O(m)",
+      "assumptions": [
+        "Exact substring matching"
+      ],
+      "status": "comprehensive_overview",
+      "content_path": "03_EDUCATIONAL_CONTENT/ALGORITHMS/SORTING_AND_STRINGS/SORTING_AND_STRING_ALGORITHMS.md"
+    },
+    {
+      "id": "ALG-SEQ-KADANE-001",
+      "slug": "kadane",
+      "title": "Kadane's Maximum Subarray Algorithm",
+      "aliases": [
+        "Maximum Contiguous Subarray"
+      ],
+      "family": "Sequences / DP",
+      "time_worst": "O(n)",
+      "space_aux": "O(1)",
+      "assumptions": [
+        "1D numeric array"
+      ],
+      "status": "comprehensive_overview",
+      "content_path": "03_EDUCATIONAL_CONTENT/DATA_STRUCTURES/ARRAYS/ARRAY_ALGORITHM_MAPPING.md"
+    },
+    {
+      "id": "ALG-LL-FLOYD-001",
+      "slug": "floyd-cycle-detection",
+      "title": "Floyd's Cycle Detection (Tortoise and Hare)",
+      "aliases": [
+        "Two-Speed Pointer Cycle"
+      ],
+      "family": "Linked Lists / Functional Graphs",
+      "time_worst": "O(n)",
+      "space_aux": "O(1)",
+      "assumptions": [
+        "Functional next pointer"
+      ],
+      "status": "fully_authored_showcase",
+      "content_path": "03_EDUCATIONAL_CONTENT/DATA_STRUCTURES/LINKED_LISTS/LINKED_LISTS_COMPLETE_UNIT.md"
+    },
+    {
+      "id": "ALG-GENERALIZED-CRT-MERGE-001",
+      "slug": "generalized-crt-merge",
+      "title": "Generalized CRT merge",
+      "aliases": [],
+      "family": "Number theory",
+      "time_worst": "Logarithmic division count",
+      "space_aux": "Constant integer registers",
+      "status": "partially_authored",
+      "content_path": "03_EDUCATIONAL_CONTENT/RESEARCH_CONTINUATION/NUMBER_THEORY.md",
+      "code_ids": [
+        "PY-CRT-001"
+      ],
+      "topic_id": "MATH-CONGRUENCE-001"
+    },
+    {
+      "id": "ALG-RADIX-TWO-NTT-001",
+      "slug": "radix-two-ntt",
+      "title": "Radix-2 number-theoretic transform",
+      "aliases": [],
+      "family": "Transforms",
+      "time_worst": "O(n log n) field operations",
+      "space_aux": "O(n)",
+      "status": "partially_authored",
+      "content_path": "03_EDUCATIONAL_CONTENT/RESEARCH_CONTINUATION/POLYNOMIALS_AND_GEOMETRY.md",
+      "code_ids": [
+        "PY-NTT-001"
+      ],
+      "topic_id": "MATH-CONVOLUTION-001"
+    },
+    {
+      "id": "ALG-ANDREW-MONOTONE-CHAIN-001",
+      "slug": "andrew-monotone-chain",
+      "title": "Andrew monotone chain convex hull",
+      "aliases": [],
+      "family": "Geometry",
+      "time_worst": "O(n log n) comparisons",
+      "space_aux": "O(n)",
+      "status": "partially_authored",
+      "content_path": "03_EDUCATIONAL_CONTENT/RESEARCH_CONTINUATION/POLYNOMIALS_AND_GEOMETRY.md",
+      "code_ids": [
+        "PY-HULL-001"
+      ],
+      "topic_id": "MATH-ORIENTATION-001"
+    },
+    {
+      "id": "ALG-NUMERIC-ROOT-BISECTION-001",
+      "slug": "numeric-root-bisection",
+      "title": "Bracketed root bisection",
+      "aliases": [],
+      "family": "Numerics",
+      "time_worst": "O(t) function evaluations",
+      "space_aux": "O(1)",
+      "status": "partially_authored",
+      "content_path": "03_EDUCATIONAL_CONTENT/RESEARCH_CONTINUATION/NUMERICS_AND_COMPLEXITY.md",
+      "code_ids": [
+        "PY-BRACKET-001"
+      ],
+      "topic_id": "MATH-BISECTION-ROOT-001"
+    },
+    {
+      "id": "ALG-CLOCK-PAGE-REPLACEMENT-001",
+      "slug": "clock-page-replacement",
+      "title": "CLOCK page replacement",
+      "aliases": [],
+      "family": "Operating systems",
+      "time_worst": "O(n) expected amortized over stream",
+      "space_aux": "O(C)",
+      "status": "partially_authored",
+      "content_path": "03_EDUCATIONAL_CONTENT/RESEARCH_CONTINUATION/SYSTEMS_STATE.md",
+      "code_ids": [
+        "PY-CLOCK-001"
+      ],
+      "topic_id": "SYS-CACHE-CLOCK-001"
+    },
+    {
+      "id": "ALG-ASTAR-REOPENING-001",
+      "slug": "astar-reopening",
+      "title": "A* with reopening",
+      "aliases": [],
+      "family": "Graph search",
+      "time_worst": "O((V+E) log(2+E)) for consistent h",
+      "space_aux": "O(V+E)",
+      "status": "partially_authored",
+      "content_path": "03_EDUCATIONAL_CONTENT/RESEARCH_CONTINUATION/AI_INDEXING_AND_SEARCH.md",
+      "code_ids": [
+        "PY-ASTAR-001"
+      ],
+      "topic_id": "AI-SEARCH-ASTAR-001"
+    },
+    {
+      "id": "ALG-ORDERED-PAIRWISE-REDUCTION-001",
+      "slug": "ordered-pairwise-reduction",
+      "title": "Pairwise tree reduction",
+      "aliases": [],
+      "family": "Parallel algorithms",
+      "time_worst": "O(n) work and O(log n) ideal span",
+      "space_aux": "O(n)",
+      "status": "partially_authored",
+      "content_path": "03_EDUCATIONAL_CONTENT/RESEARCH_CONTINUATION/AI_COMPUTE.md",
+      "code_ids": [
+        "PY-REDUCE-001"
+      ],
+      "topic_id": "AI-GPU-TREE-REDUCTION-001"
+    },
+    {
+      "id": "ALG-SMITH-WATERMAN-LINEAR-SCORE-001",
+      "slug": "smith-waterman-linear-score",
+      "title": "Smith–Waterman linear-gap score",
+      "aliases": [],
+      "family": "Dynamic programming",
+      "time_worst": "O(mn)",
+      "space_aux": "O(min(m,n)+1)",
+      "status": "partially_authored",
+      "content_path": "03_EDUCATIONAL_CONTENT/RESEARCH_CONTINUATION/SPECIALIZED_ALGORITHMS.md",
+      "code_ids": [
+        "PY-LOCAL-ALIGN-001"
+      ],
+      "topic_id": "SPEC-ALIGN-LOCAL-001"
+    },
+    {
+      "id": "ALG-LINEAR-SIEVE-001",
+      "slug": "linear-sieve",
+      "title": "Linear smallest-prime-factor sieve",
+      "aliases": [],
+      "family": "Number theory",
+      "time_worst": "O(n) arithmetic operations",
+      "space_aux": "O(n)",
+      "status": "partially_authored",
+      "content_path": "03_EDUCATIONAL_CONTENT/RESEARCH_CONTINUATION/PRIMES_AND_FINITE_FIELDS.md",
+      "code_ids": [
+        "PY-LINEAR-SIEVE-001"
+      ],
+      "topic_id": "MATH-PRIME-SIEVE-001"
+    },
+    {
+      "id": "ALG-SEGMENTED-SIEVE-001",
+      "slug": "segmented-sieve",
+      "title": "Segmented prime sieve",
+      "aliases": [],
+      "family": "Number theory",
+      "time_worst": "O(sqrt(R)+W log log R) arithmetic operations",
+      "space_aux": "O(sqrt(R)+W)",
+      "status": "partially_authored",
+      "content_path": "03_EDUCATIONAL_CONTENT/RESEARCH_CONTINUATION/PRIMES_AND_FINITE_FIELDS.md",
+      "code_ids": [
+        "PY-SEGMENTED-SIEVE-001"
+      ],
+      "topic_id": "MATH-PRIME-SIEVE-001"
+    },
+    {
+      "id": "ALG-MILLER-RABIN-U64-001",
+      "slug": "miller-rabin-u64",
+      "title": "Miller–Rabin for unsigned 64-bit integers",
+      "aliases": [],
+      "family": "Number theory",
+      "time_worst": "O(log n) modular multiplications for a constant number of bases",
+      "space_aux": "O(1) integers",
+      "status": "partially_authored",
+      "content_path": "03_EDUCATIONAL_CONTENT/RESEARCH_CONTINUATION/PRIMES_AND_FINITE_FIELDS.md",
+      "code_ids": [
+        "PY-MILLER-RABIN-U64-001"
+      ],
+      "topic_id": "MATH-PRIME-U64-001"
+    },
+    {
+      "id": "ALG-TONELLI-SHANKS-001",
+      "slug": "tonelli-shanks",
+      "title": "Tonelli–Shanks",
+      "aliases": [],
+      "family": "Number theory",
+      "time_worst": "O(s²) modular multiplications after initializing subgroup state",
+      "space_aux": "O(1) integers",
+      "status": "partially_authored",
+      "content_path": "03_EDUCATIONAL_CONTENT/RESEARCH_CONTINUATION/PRIMES_AND_FINITE_FIELDS.md",
+      "code_ids": [
+        "PY-TONELLI-SHANKS-001"
+      ],
+      "topic_id": "MATH-FIELD-ROOT-001"
+    },
+    {
+      "id": "ALG-RADIX2-FFT-001",
+      "slug": "radix2-fft",
+      "title": "Radix-2 complex FFT",
+      "aliases": [],
+      "family": "Transforms",
+      "time_worst": "O(n log n)",
+      "space_aux": "O(n)",
+      "status": "partially_authored",
+      "content_path": "03_EDUCATIONAL_CONTENT/RESEARCH_CONTINUATION/TRANSFORMS_AND_LINEAR_SYSTEMS.md",
+      "code_ids": [
+        "PY-RADIX2-FFT-001"
+      ],
+      "topic_id": "MATH-COMPLEX-FFT-001"
+    },
+    {
+      "id": "ALG-SUBSET-ZETA-001",
+      "slug": "subset-zeta",
+      "title": "Subset zeta and Möbius transforms",
+      "aliases": [],
+      "family": "Transforms",
+      "time_worst": "O(b·2^b)",
+      "space_aux": "O(2^b)",
+      "status": "partially_authored",
+      "content_path": "03_EDUCATIONAL_CONTENT/RESEARCH_CONTINUATION/TRANSFORMS_AND_LINEAR_SYSTEMS.md",
+      "code_ids": [
+        "PY-SUBSET-ZETA-001"
+      ],
+      "topic_id": "MATH-SUBSET-ZETA-001"
+    },
+    {
+      "id": "ALG-SEGMENT-INTERSECT-001",
+      "slug": "segment-intersect",
+      "title": "Closed segment intersection",
+      "aliases": [],
+      "family": "Geometry",
+      "time_worst": "O(1) arithmetic operations",
+      "space_aux": "O(1) integers",
+      "status": "partially_authored",
+      "content_path": "03_EDUCATIONAL_CONTENT/RESEARCH_CONTINUATION/GEOMETRY_OPTIMIZATION_AND_CERTIFICATES.md",
+      "code_ids": [
+        "PY-SEGMENT-INTERSECTION-001"
+      ],
+      "topic_id": "MATH-SEGMENT-PREDICATE-001"
+    },
+    {
+      "id": "ALG-LEFT-DEEP-JOIN-001",
+      "slug": "left-deep-join",
+      "title": "Left-deep join subset DP",
+      "aliases": [],
+      "family": "Databases",
+      "time_worst": "O(n·2^n)",
+      "space_aux": "O(2^n)",
+      "status": "partially_authored",
+      "content_path": "03_EDUCATIONAL_CONTENT/RESEARCH_CONTINUATION/PLANS_AND_LIVENESS.md",
+      "code_ids": [
+        "PY-LEFT-DEEP-JOIN-001"
+      ],
+      "topic_id": "SYS-QUERY-SUBSETS-001"
+    },
+    {
+      "id": "ALG-PHI-LIVENESS-001",
+      "slug": "phi-liveness",
+      "title": "Edge-sensitive φ liveness",
+      "aliases": [],
+      "family": "Compilers",
+      "time_worst": "O(B+E) set operations per round",
+      "space_aux": "O(B·V) facts",
+      "status": "partially_authored",
+      "content_path": "03_EDUCATIONAL_CONTENT/RESEARCH_CONTINUATION/PLANS_AND_LIVENESS.md",
+      "code_ids": [
+        "PY-PHI-LIVENESS-001"
+      ],
+      "topic_id": "SYS-SSA-MERGE-001"
+    },
+    {
+      "id": "ALG-EXACT-FILTERED-TOPK-001",
+      "slug": "exact-filtered-topk",
+      "title": "Exact filtered top-k heap",
+      "aliases": [],
+      "family": "Retrieval",
+      "time_worst": "O(N+Md+M log(1+k)) before sorting retained rows",
+      "space_aux": "O(k+d)",
+      "status": "partially_authored",
+      "content_path": "03_EDUCATIONAL_CONTENT/RESEARCH_CONTINUATION/RETRIEVAL_AND_ATTENTION_ORACLES.md",
+      "code_ids": [
+        "PY-EXACT-FILTERED-TOPK-001"
+      ],
+      "topic_id": "AI-VEC-EXACT-TOPK-001"
+    },
+    {
+      "id": "ALG-GROUPED-ATTENTION-001",
+      "slug": "grouped-attention",
+      "title": "Grouped query attention reference",
+      "aliases": [],
+      "family": "AI",
+      "time_worst": "O(Hq·Q·K·(d+dv))",
+      "space_aux": "O(K+dv), excluding output",
+      "status": "partially_authored",
+      "content_path": "03_EDUCATIONAL_CONTENT/RESEARCH_CONTINUATION/RETRIEVAL_AND_ATTENTION_ORACLES.md",
+      "code_ids": [
+        "PY-GROUPED-ATTENTION-001"
+      ],
+      "topic_id": "AI-ATTN-GROUPS-001"
+    },
+    {
+      "id": "ALG-STABLE-LOGISTIC-001",
+      "slug": "stable-logistic",
+      "title": "Stable binary logistic loss and derivative",
+      "aliases": [],
+      "family": "AI",
+      "time_worst": "O(1) fixed precision",
+      "space_aux": "O(1)",
+      "status": "partially_authored",
+      "content_path": "03_EDUCATIONAL_CONTENT/RESEARCH_CONTINUATION/LEARNING_AND_DECISIONS.md",
+      "code_ids": [
+        "PY-STABLE-LOGISTIC-001"
+      ],
+      "topic_id": "AI-LOGISTIC-LOSS-001"
+    },
+    {
+      "id": "ALG-AFFINE-LOCAL-TRACE-001",
+      "slug": "affine-local-trace",
+      "title": "Affine-gap local traceback",
+      "aliases": [],
+      "family": "Alignment",
+      "time_worst": "O(nm)",
+      "space_aux": "O(nm)",
+      "status": "partially_authored",
+      "content_path": "03_EDUCATIONAL_CONTENT/RESEARCH_CONTINUATION/TRACEBACK_AND_BOUNDING_VOLUMES.md",
+      "code_ids": [
+        "PY-AFFINE-LOCAL-TRACE-001"
+      ],
+      "topic_id": "SPEC-ALIGN-LOCAL-001"
+    },
+    {
+      "id": "ALG-BOX-BVH-001",
+      "slug": "box-bvh",
+      "title": "Median BVH for box primitives",
+      "aliases": [],
+      "family": "Graphics",
+      "time_worst": "O(n log² n) build, O(n) worst-case traversal",
+      "space_aux": "O(n) tree",
+      "status": "partially_authored",
+      "content_path": "03_EDUCATIONAL_CONTENT/RESEARCH_CONTINUATION/TRACEBACK_AND_BOUNDING_VOLUMES.md",
+      "code_ids": [
+        "PY-BOX-BVH-001"
+      ],
+      "topic_id": "SPEC-BVH-SAH-001"
+    },
+    {
+      "id": "ALG-BWT-LF-REFERENCE-001",
+      "slug": "bwt-lf-reference",
+      "title": "BWT reference and LF inversion",
+      "aliases": [],
+      "family": "Text compression",
+      "time_worst": "O(n² log n) reference encode; O(n+σ log σ) decode under average hash operations",
+      "space_aux": "O(n²) encode; O(n+σ) decode",
+      "status": "partially_authored",
+      "content_path": "03_EDUCATIONAL_CONTENT/RESEARCH_CONTINUATION/COMPRESSION_AND_STATE_ESTIMATION.md",
+      "code_ids": [
+        "PY-BWT-REFERENCE-001"
+      ],
+      "topic_id": "SPEC-BWT-REFERENCE-001"
+    }
+  ]
+}

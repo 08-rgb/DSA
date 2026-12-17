@@ -1,0 +1,1577 @@
+{
+  "_meta": {
+    "project": "DSA Universe",
+    "schema_version": "1.0.0",
+    "generated_date": "2026-12-16",
+    "implementation_freedom_policy": "00_START_HERE/MASTER_PROJECT_SPECIFICATION.md#creative-and-implementation-freedom",
+    "license_note": "Original structured metadata; external URLs point to verified primary sources.",
+    "version": "10.0",
+    "maturity_rubric": "0:Discovered, 1:Classified, 2:Sources, 3:Researched, 4:Partial, 5:Authored, 6:Reviewed, 7:Specs, 8:Implementation-Ready",
+    "updated": "2026-12-16"
+  },
+  "topics": [
+    {
+      "id": "TOP-MEMORY-HIERARCHY-001",
+      "type": "topic",
+      "slug": "foundations",
+      "title": "CPU, Memory Hierarchy & Computational Models",
+      "aliases": [
+        "RAM Model",
+        "Cache Locality",
+        "Memory Layout"
+      ],
+      "domain": "Foundations",
+      "status": "comprehensive_overview",
+      "accent_token": "--accent-foundations",
+      "content_path": "03_EDUCATIONAL_CONTENT/FOUNDATIONS/COMPUTATIONAL_FOUNDATIONS.md",
+      "maturity_level": 4,
+      "code_verification_status": "verification_pending",
+      "inherited_v3_maturity_level": 5,
+      "inherited_v3_code_status": "reviewed_unexecuted",
+      "maturity_note": "Authored material exists; full canonical-unit compliance remains under audit."
+    },
+    {
+      "id": "MATH-ASYMPTOTIC-001",
+      "type": "math",
+      "slug": "asymptotic-analysis",
+      "title": "Asymptotic & Amortized Analysis",
+      "aliases": [
+        "Big-O",
+        "Potential Method",
+        "Theta Notation"
+      ],
+      "domain": "Mathematics",
+      "status": "comprehensive_overview",
+      "accent_token": "--accent-math",
+      "content_path": "03_EDUCATIONAL_CONTENT/FOUNDATIONS/COMPUTATIONAL_FOUNDATIONS.md",
+      "maturity_level": 4,
+      "code_verification_status": "verification_pending",
+      "inherited_v3_maturity_level": 7,
+      "inherited_v3_code_status": "reviewed_unexecuted",
+      "maturity_note": "Authored material exists; full canonical-unit compliance remains under audit."
+    },
+    {
+      "id": "MATH-INDUCTION-001",
+      "type": "math",
+      "slug": "induction-and-recurrences",
+      "title": "Mathematical Induction, Invariants & Recurrences",
+      "aliases": [
+        "Master Theorem",
+        "Loop Invariant"
+      ],
+      "domain": "Mathematics",
+      "status": "comprehensive_overview",
+      "accent_token": "--accent-math",
+      "content_path": "03_EDUCATIONAL_CONTENT/MATHEMATICS/MATHEMATICAL_FOUNDATIONS.md",
+      "maturity_level": 4,
+      "code_verification_status": "verification_pending",
+      "inherited_v3_maturity_level": 7,
+      "inherited_v3_code_status": "reviewed_unexecuted",
+      "maturity_note": "Authored material exists; full canonical-unit compliance remains under audit."
+    },
+    {
+      "id": "MATH-LOGARITHM-001",
+      "type": "math",
+      "slug": "logarithms",
+      "title": "Logarithms & Halving Bounds",
+      "aliases": [
+        "Binary Log",
+        "Information Lower Bound"
+      ],
+      "domain": "Mathematics",
+      "status": "comprehensive_overview",
+      "accent_token": "--accent-math",
+      "content_path": "03_EDUCATIONAL_CONTENT/MATHEMATICS/MATHEMATICAL_FOUNDATIONS.md",
+      "maturity_level": 4,
+      "code_verification_status": "verification_pending",
+      "inherited_v3_maturity_level": 5,
+      "inherited_v3_code_status": "reviewed_unexecuted",
+      "maturity_note": "Authored material exists; full canonical-unit compliance remains under audit."
+    },
+    {
+      "id": "MATH-LINALG-001",
+      "type": "math",
+      "slug": "linear-algebra-for-computing",
+      "title": "Linear Algebra, Tensors & Softmax",
+      "aliases": [
+        "Matrix Multiplication",
+        "Dot Product",
+        "SVD"
+      ],
+      "domain": "Mathematics",
+      "status": "comprehensive_overview",
+      "accent_token": "--accent-math",
+      "content_path": "03_EDUCATIONAL_CONTENT/MATHEMATICS/MATHEMATICAL_FOUNDATIONS.md",
+      "maturity_level": 4,
+      "code_verification_status": "verification_pending",
+      "inherited_v3_maturity_level": 5,
+      "inherited_v3_code_status": "reviewed_unexecuted",
+      "maturity_note": "Authored material exists; full canonical-unit compliance remains under audit."
+    },
+    {
+      "id": "DS-ARRAY-001",
+      "type": "data_structure",
+      "slug": "arrays",
+      "title": "Arrays (Static, Dynamic, Multidimensional & Circular)",
+      "aliases": [
+        "Dynamic Array",
+        "Vector",
+        "ArrayList",
+        "Python list"
+      ],
+      "domain": "Data Structures",
+      "status": "fully_authored_showcase",
+      "accent_token": "--accent-arrays",
+      "content_path": "03_EDUCATIONAL_CONTENT/DATA_STRUCTURES/ARRAYS/ARRAY_MASTER_CONTENT.md",
+      "maturity_level": 4,
+      "code_verification_status": "partially_verified",
+      "inherited_v3_maturity_level": 8,
+      "inherited_v3_code_status": "verified_executed",
+      "maturity_note": "Authored material exists; full canonical-unit compliance remains under audit.",
+      "code_verification_note": "Inherited tests reran; exact advertised snippet equivalence has not been established for this whole record."
+    },
+    {
+      "id": "DS-LINKED-LIST-001",
+      "type": "data_structure",
+      "slug": "linked-lists",
+      "title": "Linked Lists (Singly, Doubly, Circular & Unrolled)",
+      "aliases": [
+        "Singly Linked List",
+        "Doubly Linked List",
+        "Quicklist"
+      ],
+      "domain": "Data Structures",
+      "status": "fully_authored_showcase",
+      "accent_token": "--accent-linked-lists",
+      "content_path": "03_EDUCATIONAL_CONTENT/DATA_STRUCTURES/LINKED_LISTS/LINKED_LISTS_COMPLETE_UNIT.md",
+      "maturity_level": 4,
+      "code_verification_status": "partially_verified",
+      "inherited_v3_maturity_level": 8,
+      "inherited_v3_code_status": "verified_executed",
+      "maturity_note": "Authored material exists; full canonical-unit compliance remains under audit.",
+      "code_verification_note": "Inherited tests reran; exact advertised snippet equivalence has not been established for this whole record."
+    },
+    {
+      "id": "DS-STACK-001",
+      "type": "data_structure",
+      "slug": "stacks",
+      "title": "Stacks & Monotonic Stacks",
+      "aliases": [
+        "LIFO",
+        "Call Stack",
+        "Monotonic Stack"
+      ],
+      "domain": "Data Structures",
+      "status": "comprehensive_overview",
+      "accent_token": "--accent-arrays",
+      "content_path": "03_EDUCATIONAL_CONTENT/DATA_STRUCTURES/STACKS_QUEUES_HASHING/CORE_LINEAR_AND_HASH_STRUCTURES.md",
+      "maturity_level": 4,
+      "code_verification_status": "verification_pending",
+      "inherited_v3_maturity_level": 5,
+      "inherited_v3_code_status": "reviewed_unexecuted",
+      "maturity_note": "Authored material exists; full canonical-unit compliance remains under audit."
+    },
+    {
+      "id": "DS-QUEUE-001",
+      "type": "data_structure",
+      "slug": "queues",
+      "title": "Queues, Circular Buffers & Monotonic Deques",
+      "aliases": [
+        "FIFO",
+        "Deque",
+        "Ring Buffer"
+      ],
+      "domain": "Data Structures",
+      "status": "comprehensive_overview",
+      "accent_token": "--accent-arrays",
+      "content_path": "03_EDUCATIONAL_CONTENT/DATA_STRUCTURES/STACKS_QUEUES_HASHING/CORE_LINEAR_AND_HASH_STRUCTURES.md",
+      "maturity_level": 4,
+      "code_verification_status": "verification_pending",
+      "inherited_v3_maturity_level": 5,
+      "inherited_v3_code_status": "reviewed_unexecuted",
+      "maturity_note": "Authored material exists; full canonical-unit compliance remains under audit."
+    },
+    {
+      "id": "DS-HEAP-BINARY-001",
+      "type": "data_structure",
+      "slug": "binary-heaps",
+      "title": "Binary & d-ary Heaps (Priority Queues)",
+      "aliases": [
+        "Priority Queue",
+        "Min-Heap",
+        "Max-Heap"
+      ],
+      "domain": "Data Structures",
+      "status": "comprehensive_overview",
+      "accent_token": "--accent-arrays",
+      "content_path": "03_EDUCATIONAL_CONTENT/DATA_STRUCTURES/STACKS_QUEUES_HASHING/CORE_LINEAR_AND_HASH_STRUCTURES.md",
+      "maturity_level": 4,
+      "code_verification_status": "partially_verified",
+      "inherited_v3_maturity_level": 8,
+      "inherited_v3_code_status": "verified_executed",
+      "maturity_note": "Authored material exists; full canonical-unit compliance remains under audit.",
+      "code_verification_note": "Inherited tests reran; exact advertised snippet equivalence has not been established for this whole record."
+    },
+    {
+      "id": "DS-HASH-TABLE-001",
+      "type": "data_structure",
+      "slug": "hash-tables",
+      "title": "Hash Tables (Chaining, Open Addressing & SwissTable)",
+      "aliases": [
+        "Hash Map",
+        "Dictionary",
+        "Cuckoo Hashing"
+      ],
+      "domain": "Data Structures",
+      "status": "comprehensive_overview",
+      "accent_token": "--accent-arrays",
+      "content_path": "03_EDUCATIONAL_CONTENT/DATA_STRUCTURES/STACKS_QUEUES_HASHING/CORE_LINEAR_AND_HASH_STRUCTURES.md",
+      "maturity_level": 4,
+      "code_verification_status": "partially_verified",
+      "inherited_v3_maturity_level": 8,
+      "inherited_v3_code_status": "verified_executed",
+      "maturity_note": "Authored material exists; full canonical-unit compliance remains under audit.",
+      "code_verification_note": "Inherited tests reran; exact advertised snippet equivalence has not been established for this whole record."
+    },
+    {
+      "id": "DS-TREE-BINARY-001",
+      "type": "data_structure",
+      "slug": "binary-trees",
+      "title": "Binary Trees, BSTs & Self-Balancing Trees (AVL, Red-Black, B-Tree)",
+      "aliases": [
+        "BST",
+        "AVL",
+        "Red-Black Tree",
+        "B-Tree"
+      ],
+      "domain": "Trees",
+      "status": "comprehensive_overview",
+      "accent_token": "--accent-trees",
+      "content_path": "03_EDUCATIONAL_CONTENT/DATA_STRUCTURES/TREES/TREES_AND_HIERARCHICAL_STRUCTURES.md",
+      "maturity_level": 4,
+      "code_verification_status": "verification_pending",
+      "inherited_v3_maturity_level": 5,
+      "inherited_v3_code_status": "reviewed_unexecuted",
+      "maturity_note": "Authored material exists; full canonical-unit compliance remains under audit."
+    },
+    {
+      "id": "DS-TREE-SEGMENT-001",
+      "type": "data_structure",
+      "slug": "segment-trees",
+      "title": "Segment Trees & Lazy Propagation",
+      "aliases": [
+        "SegTree",
+        "Range Query Tree"
+      ],
+      "domain": "Trees",
+      "status": "fully_authored_showcase",
+      "accent_token": "--accent-trees",
+      "content_path": "03_EDUCATIONAL_CONTENT/DATA_STRUCTURES/TREES/SEGMENT_TREE_COMPLETE_UNIT.md",
+      "maturity_level": 4,
+      "code_verification_status": "partially_verified",
+      "inherited_v3_maturity_level": 8,
+      "inherited_v3_code_status": "verified_executed",
+      "maturity_note": "Authored material exists; full canonical-unit compliance remains under audit.",
+      "code_verification_note": "Inherited tests reran; exact advertised snippet equivalence has not been established for this whole record."
+    },
+    {
+      "id": "DS-TREE-FENWICK-001",
+      "type": "data_structure",
+      "slug": "fenwick-trees",
+      "title": "Fenwick Trees (Binary Indexed Trees)",
+      "aliases": [
+        "BIT",
+        "Binary Indexed Tree"
+      ],
+      "domain": "Trees",
+      "status": "comprehensive_overview",
+      "accent_token": "--accent-trees",
+      "content_path": "03_EDUCATIONAL_CONTENT/DATA_STRUCTURES/TREES/TREES_AND_HIERARCHICAL_STRUCTURES.md",
+      "maturity_level": 4,
+      "code_verification_status": "partially_verified",
+      "inherited_v3_maturity_level": 8,
+      "inherited_v3_code_status": "verified_executed",
+      "maturity_note": "Authored material exists; full canonical-unit compliance remains under audit.",
+      "code_verification_note": "Inherited tests reran; exact advertised snippet equivalence has not been established for this whole record."
+    },
+    {
+      "id": "DS-GRAPH-001",
+      "type": "data_structure",
+      "slug": "graphs",
+      "title": "Graphs, Representations & Traversals",
+      "aliases": [
+        "Adjacency List",
+        "CSR",
+        "BFS",
+        "DFS"
+      ],
+      "domain": "Graphs",
+      "status": "comprehensive_overview",
+      "accent_token": "--accent-graphs",
+      "content_path": "03_EDUCATIONAL_CONTENT/ALGORITHMS/GRAPHS/GRAPH_ALGORITHMS_OVERVIEW.md",
+      "maturity_level": 4,
+      "code_verification_status": "partially_verified",
+      "inherited_v3_maturity_level": 8,
+      "inherited_v3_code_status": "verified_executed",
+      "maturity_note": "Authored material exists; full canonical-unit compliance remains under audit.",
+      "code_verification_note": "Inherited tests reran; exact advertised snippet equivalence has not been established for this whole record."
+    },
+    {
+      "id": "DS-SKIPLIST-001",
+      "type": "data_structure",
+      "slug": "skip-lists",
+      "title": "Skip Lists",
+      "aliases": [
+        "Probabilistic Search List",
+        "zskiplist"
+      ],
+      "domain": "Advanced Data Structures",
+      "status": "comprehensive_overview",
+      "accent_token": "--accent-advanced",
+      "content_path": "03_EDUCATIONAL_CONTENT/ADVANCED_DATA_STRUCTURES/ADVANCED_STRUCTURES_CATALOG.md",
+      "maturity_level": 4,
+      "code_verification_status": "partially_verified",
+      "inherited_v3_maturity_level": 8,
+      "inherited_v3_code_status": "verified_executed",
+      "maturity_note": "Authored material exists; full canonical-unit compliance remains under audit.",
+      "code_verification_note": "Inherited tests reran; exact advertised snippet equivalence has not been established for this whole record."
+    },
+    {
+      "id": "DS-BLOOM-001",
+      "type": "data_structure",
+      "slug": "bloom-filters",
+      "title": "Bloom Filters & Probabilistic Sketches",
+      "aliases": [
+        "Cuckoo Filter",
+        "Count-Min Sketch",
+        "HyperLogLog"
+      ],
+      "domain": "Advanced Data Structures",
+      "status": "comprehensive_overview",
+      "accent_token": "--accent-advanced",
+      "content_path": "03_EDUCATIONAL_CONTENT/ADVANCED_DATA_STRUCTURES/ADVANCED_STRUCTURES_CATALOG.md",
+      "maturity_level": 4,
+      "code_verification_status": "partially_verified",
+      "inherited_v3_maturity_level": 8,
+      "inherited_v3_code_status": "verified_executed",
+      "maturity_note": "Authored material exists; full canonical-unit compliance remains under audit.",
+      "code_verification_note": "Inherited tests reran; exact advertised snippet equivalence has not been established for this whole record."
+    },
+    {
+      "id": "PARADIGM-RECURSION-001",
+      "type": "paradigm",
+      "slug": "recursion",
+      "title": "Recursion, Call Stacks & Divide-and-Conquer",
+      "aliases": [
+        "Recursive Leap of Faith",
+        "Tail Recursion"
+      ],
+      "domain": "Design Paradigms",
+      "status": "fully_authored_showcase",
+      "accent_token": "--accent-recursion",
+      "content_path": "03_EDUCATIONAL_CONTENT/ALGORITHMS/RECURSION/RECURSION_COMPLETE_UNIT.md",
+      "maturity_level": 4,
+      "code_verification_status": "partially_verified",
+      "inherited_v3_maturity_level": 8,
+      "inherited_v3_code_status": "verified_executed",
+      "maturity_note": "Authored material exists; full canonical-unit compliance remains under audit.",
+      "code_verification_note": "Inherited tests reran; exact advertised snippet equivalence has not been established for this whole record."
+    },
+    {
+      "id": "PARADIGM-DP-001",
+      "type": "paradigm",
+      "slug": "dynamic-programming",
+      "title": "Dynamic Programming (Memoization, Tabulation & Optimization)",
+      "aliases": [
+        "DP",
+        "Optimal Substructure",
+        "Knapsack"
+      ],
+      "domain": "Design Paradigms",
+      "status": "fully_authored_showcase",
+      "accent_token": "--accent-dp",
+      "content_path": "03_EDUCATIONAL_CONTENT/ALGORITHMS/DYNAMIC_PROGRAMMING/DYNAMIC_PROGRAMMING_COMPLETE_UNIT.md",
+      "maturity_level": 4,
+      "code_verification_status": "partially_verified",
+      "inherited_v3_maturity_level": 8,
+      "inherited_v3_code_status": "verified_executed",
+      "maturity_note": "Authored material exists; full canonical-unit compliance remains under audit.",
+      "code_verification_note": "Inherited tests reran; exact advertised snippet equivalence has not been established for this whole record."
+    },
+    {
+      "id": "TOP-OS-PAGING-001",
+      "type": "systems",
+      "slug": "operating-systems",
+      "title": "Operating Systems: Scheduling & Virtual Memory Paging",
+      "aliases": [
+        "LRU",
+        "Belady Anomaly",
+        "Page Table"
+      ],
+      "domain": "Operating Systems",
+      "status": "comprehensive_overview",
+      "accent_token": "--accent-systems",
+      "content_path": "03_EDUCATIONAL_CONTENT/OPERATING_SYSTEMS/OS_ALGORITHMS.md",
+      "maturity_level": 4,
+      "code_verification_status": "verification_pending",
+      "inherited_v3_maturity_level": 5,
+      "inherited_v3_code_status": "reviewed_unexecuted",
+      "maturity_note": "Authored material exists; full canonical-unit compliance remains under audit."
+    },
+    {
+      "id": "TOP-DB-INDEXING-001",
+      "type": "systems",
+      "slug": "databases",
+      "title": "Database Internals: B-Link Trees & LSM-Trees",
+      "aliases": [
+        "nbtree",
+        "SSTable",
+        "RocksDB"
+      ],
+      "domain": "Databases",
+      "status": "comprehensive_overview",
+      "accent_token": "--accent-systems",
+      "content_path": "03_EDUCATIONAL_CONTENT/DATABASES/DATABASE_INTERNALS_ALGORITHMS.md",
+      "maturity_level": 4,
+      "code_verification_status": "verification_pending",
+      "inherited_v3_maturity_level": 7,
+      "inherited_v3_code_status": "reviewed_unexecuted",
+      "maturity_note": "Authored material exists; full canonical-unit compliance remains under audit."
+    },
+    {
+      "id": "AI-VEC-HNSW-001",
+      "type": "ai_infrastructure",
+      "slug": "hnsw-vector-search",
+      "title": "HNSW Vector Search & Approximate Nearest Neighbors",
+      "aliases": [
+        "ANN",
+        "FAISS",
+        "Vector Database"
+      ],
+      "domain": "Large Language Models",
+      "status": "fully_authored_showcase",
+      "accent_token": "--accent-ai",
+      "content_path": "03_EDUCATIONAL_CONTENT/LARGE_LANGUAGE_MODELS/LLM_ALGORITHMS_AND_INFRASTRUCTURE.md",
+      "maturity_level": 4,
+      "code_verification_status": "verification_pending",
+      "inherited_v3_maturity_level": 7,
+      "inherited_v3_code_status": "reviewed_unexecuted",
+      "maturity_note": "Authored material exists; full canonical-unit compliance remains under audit."
+    },
+    {
+      "id": "AI-ATTN-FLASH-001",
+      "type": "ai_infrastructure",
+      "slug": "flash-attention",
+      "title": "FlashAttention: IO-Aware Exact Attention with SRAM Tiling",
+      "aliases": [
+        "Online Softmax",
+        "IO-Aware Attention"
+      ],
+      "domain": "Large Language Models",
+      "status": "fully_authored_showcase",
+      "accent_token": "--accent-ai",
+      "content_path": "03_EDUCATIONAL_CONTENT/LARGE_LANGUAGE_MODELS/LLM_ALGORITHMS_AND_INFRASTRUCTURE.md",
+      "maturity_level": 4,
+      "code_verification_status": "partially_verified",
+      "inherited_v3_maturity_level": 8,
+      "inherited_v3_code_status": "verified_executed",
+      "maturity_note": "Authored material exists; full canonical-unit compliance remains under audit.",
+      "code_verification_note": "Inherited tests reran; exact advertised snippet equivalence has not been established for this whole record."
+    },
+    {
+      "id": "AI-LLM-PAGEDATTN-001",
+      "type": "ai_infrastructure",
+      "slug": "paged-attention",
+      "title": "PagedAttention & Virtual-Memory KV Caching (vLLM)",
+      "aliases": [
+        "KV Cache",
+        "vLLM",
+        "Prefix Caching"
+      ],
+      "domain": "Large Language Models",
+      "status": "fully_authored_showcase",
+      "accent_token": "--accent-ai",
+      "content_path": "03_EDUCATIONAL_CONTENT/LARGE_LANGUAGE_MODELS/LLM_ALGORITHMS_AND_INFRASTRUCTURE.md",
+      "maturity_level": 4,
+      "code_verification_status": "verification_pending",
+      "inherited_v3_maturity_level": 7,
+      "inherited_v3_code_status": "reviewed_unexecuted",
+      "maturity_note": "Authored material exists; full canonical-unit compliance remains under audit."
+    },
+    {
+      "id": "TOP-QUANTUM-001",
+      "type": "frontier",
+      "slug": "quantum-algorithms",
+      "title": "Quantum Algorithms (Grover, Shor & BQP)",
+      "aliases": [
+        "Grover Search",
+        "Shor Factoring"
+      ],
+      "domain": "Quantum Computing",
+      "status": "comprehensive_overview",
+      "accent_token": "--accent-frontier",
+      "content_path": "03_EDUCATIONAL_CONTENT/QUANTUM_COMPUTING/QUANTUM_ALGORITHMS.md",
+      "maturity_level": 4,
+      "code_verification_status": "verification_pending",
+      "inherited_v3_maturity_level": 7,
+      "inherited_v3_code_status": "reviewed_unexecuted",
+      "maturity_note": "Authored material exists; full canonical-unit compliance remains under audit."
+    },
+    {
+      "id": "ALG-MERGE-SORT-001",
+      "title": "Merge Sort & External k-Way Merge",
+      "domain": "Algorithms",
+      "maturity_level": 4,
+      "code_verification_status": "partially_verified",
+      "file": "03_EDUCATIONAL_CONTENT/ALGORITHMS/SORTING_AND_STRINGS/MERGE_SORT_UNIT.md",
+      "inherited_v3_maturity_level": 8,
+      "inherited_v3_code_status": "verified_executed",
+      "maturity_note": "Authored material exists; full canonical-unit compliance remains under audit.",
+      "code_verification_note": "Inherited tests reran; exact advertised snippet equivalence has not been established for this whole record."
+    },
+    {
+      "id": "ALG-QUICKSORT-001",
+      "title": "QuickSort, 3-Way Partition & Introsort",
+      "domain": "Algorithms",
+      "maturity_level": 4,
+      "code_verification_status": "partially_verified",
+      "file": "03_EDUCATIONAL_CONTENT/ALGORITHMS/SORTING_AND_STRINGS/QUICKSORT_UNIT.md",
+      "inherited_v3_maturity_level": 8,
+      "inherited_v3_code_status": "verified_executed",
+      "maturity_note": "Authored material exists; full canonical-unit compliance remains under audit.",
+      "code_verification_note": "Inherited tests reran; exact advertised snippet equivalence has not been established for this whole record."
+    },
+    {
+      "id": "ALG-HEAPSORT-001",
+      "title": "HeapSort (Williams 1964)",
+      "domain": "Algorithms",
+      "maturity_level": 4,
+      "code_verification_status": "partially_verified",
+      "file": "03_EDUCATIONAL_CONTENT/ALGORITHMS/SORTING_AND_STRINGS/HEAPSORT_AND_LINEAR_SORTS_UNIT.md",
+      "inherited_v3_maturity_level": 8,
+      "inherited_v3_code_status": "verified_executed",
+      "maturity_note": "Authored material exists; full canonical-unit compliance remains under audit.",
+      "code_verification_note": "Inherited tests reran; exact advertised snippet equivalence has not been established for this whole record."
+    },
+    {
+      "id": "ALG-RADIX-SORT-001",
+      "title": "Counting Sort & LSD Radix Sort",
+      "domain": "Algorithms",
+      "maturity_level": 4,
+      "code_verification_status": "partially_verified",
+      "file": "03_EDUCATIONAL_CONTENT/ALGORITHMS/SORTING_AND_STRINGS/HEAPSORT_AND_LINEAR_SORTS_UNIT.md",
+      "inherited_v3_maturity_level": 8,
+      "inherited_v3_code_status": "verified_executed",
+      "maturity_note": "Authored material exists; full canonical-unit compliance remains under audit.",
+      "code_verification_note": "Inherited tests reran; exact advertised snippet equivalence has not been established for this whole record."
+    },
+    {
+      "id": "ALG-TIMSORT-001",
+      "title": "TimSort & Powersort",
+      "domain": "Algorithms",
+      "maturity_level": 4,
+      "code_verification_status": "verification_pending",
+      "file": "03_EDUCATIONAL_CONTENT/ALGORITHMS/SORTING_AND_STRINGS/TIMSORT_AND_POWERSORT_UNIT.md",
+      "inherited_v3_maturity_level": 7,
+      "inherited_v3_code_status": "reviewed_unexecuted",
+      "maturity_note": "Authored material exists; full canonical-unit compliance remains under audit."
+    },
+    {
+      "id": "ALG-KMP-001",
+      "title": "KMP Prefix Function & String Indexing",
+      "domain": "Algorithms",
+      "maturity_level": 4,
+      "code_verification_status": "partially_verified",
+      "file": "03_EDUCATIONAL_CONTENT/ALGORITHMS/SORTING_AND_STRINGS/KMP_AND_STRING_INDEXING_UNIT.md",
+      "inherited_v3_maturity_level": 8,
+      "inherited_v3_code_status": "verified_executed",
+      "maturity_note": "Authored material exists; full canonical-unit compliance remains under audit.",
+      "code_verification_note": "Inherited tests reran; exact advertised snippet equivalence has not been established for this whole record."
+    },
+    {
+      "id": "DS-TREE-RBTREE-001",
+      "title": "AVL & Red-Black Trees",
+      "domain": "Data Structures",
+      "maturity_level": 4,
+      "code_verification_status": "verification_pending",
+      "file": "03_EDUCATIONAL_CONTENT/DATA_STRUCTURES/TREES/BALANCED_AND_DISK_TREES_UNIT.md",
+      "inherited_v3_maturity_level": 7,
+      "inherited_v3_code_status": "reviewed_unexecuted",
+      "maturity_note": "Authored material exists; full canonical-unit compliance remains under audit."
+    },
+    {
+      "id": "DS-TREE-BPLUS-001",
+      "title": "B-Trees & B+ Trees (Disk/Page Indexes)",
+      "domain": "Databases",
+      "maturity_level": 4,
+      "code_verification_status": "verification_pending",
+      "file": "03_EDUCATIONAL_CONTENT/DATA_STRUCTURES/TREES/BALANCED_AND_DISK_TREES_UNIT.md",
+      "inherited_v3_maturity_level": 7,
+      "inherited_v3_code_status": "reviewed_unexecuted",
+      "maturity_note": "Authored material exists; full canonical-unit compliance remains under audit."
+    },
+    {
+      "id": "ALG-TARJAN-SCC-001",
+      "title": "Tarjan's Strongly Connected Components",
+      "domain": "Algorithms",
+      "maturity_level": 4,
+      "code_verification_status": "verification_pending",
+      "file": "03_EDUCATIONAL_CONTENT/ALGORITHMS/GRAPHS/ADVANCED_GRAPHS_COMPLETE_UNIT.md",
+      "inherited_v3_maturity_level": 7,
+      "inherited_v3_code_status": "reviewed_unexecuted",
+      "maturity_note": "Authored material exists; full canonical-unit compliance remains under audit."
+    },
+    {
+      "id": "ALG-DINIC-FLOW-001",
+      "title": "Dinic's Maximum Flow Algorithm",
+      "domain": "Algorithms",
+      "maturity_level": 4,
+      "code_verification_status": "verification_pending",
+      "file": "03_EDUCATIONAL_CONTENT/ALGORITHMS/GRAPHS/ADVANCED_GRAPHS_COMPLETE_UNIT.md",
+      "inherited_v3_maturity_level": 7,
+      "inherited_v3_code_status": "reviewed_unexecuted",
+      "maturity_note": "Authored material exists; full canonical-unit compliance remains under audit."
+    },
+    {
+      "id": "DS-DSU-KRUSKAL-001",
+      "title": "Disjoint Set Union & Kruskal MST",
+      "domain": "Data Structures",
+      "maturity_level": 4,
+      "code_verification_status": "partially_verified",
+      "file": "03_EDUCATIONAL_CONTENT/ALGORITHMS/GRAPHS/ADVANCED_GRAPHS_COMPLETE_UNIT.md",
+      "inherited_v3_maturity_level": 8,
+      "inherited_v3_code_status": "verified_executed",
+      "maturity_note": "Authored material exists; full canonical-unit compliance remains under audit.",
+      "code_verification_note": "Inherited tests reran; exact advertised snippet equivalence has not been established for this whole record."
+    },
+    {
+      "id": "DS-HYPERLOGLOG-001",
+      "title": "HyperLogLog Cardinality Estimation",
+      "domain": "Advanced Data Structures",
+      "maturity_level": 4,
+      "code_verification_status": "verification_pending",
+      "file": "03_EDUCATIONAL_CONTENT/ADVANCED_DATA_STRUCTURES/PROBABILISTIC_AND_STREAMING_STRUCTURES.md",
+      "inherited_v3_maturity_level": 7,
+      "inherited_v3_code_status": "reviewed_unexecuted",
+      "maturity_note": "Authored material exists; full canonical-unit compliance remains under audit."
+    },
+    {
+      "id": "DS-COUNTMIN-001",
+      "title": "Count-Min Sketch Streaming Frequency",
+      "domain": "Advanced Data Structures",
+      "maturity_level": 4,
+      "code_verification_status": "verification_pending",
+      "file": "03_EDUCATIONAL_CONTENT/ADVANCED_DATA_STRUCTURES/PROBABILISTIC_AND_STREAMING_STRUCTURES.md",
+      "inherited_v3_maturity_level": 7,
+      "inherited_v3_code_status": "reviewed_unexecuted",
+      "maturity_note": "Authored material exists; full canonical-unit compliance remains under audit."
+    },
+    {
+      "id": "AI-LLM-SPECDEC-001",
+      "title": "Speculative Decoding (Leviathan et al. 2023)",
+      "domain": "Large Language Models",
+      "maturity_level": 4,
+      "code_verification_status": "verification_pending",
+      "file": "03_EDUCATIONAL_CONTENT/LARGE_LANGUAGE_MODELS/LLM_SYSTEMS_DEEP_EXPANSION.md",
+      "inherited_v3_maturity_level": 7,
+      "inherited_v3_code_status": "reviewed_unexecuted",
+      "maturity_note": "Authored material exists; full canonical-unit compliance remains under audit."
+    },
+    {
+      "id": "AI-AUTODIFF-001",
+      "title": "Reverse-Mode Automatic Differentiation",
+      "domain": "Deep Learning",
+      "maturity_level": 4,
+      "code_verification_status": "partially_verified",
+      "file": "03_EDUCATIONAL_CONTENT/LARGE_LANGUAGE_MODELS/LLM_SYSTEMS_DEEP_EXPANSION.md",
+      "inherited_v3_maturity_level": 8,
+      "inherited_v3_code_status": "verified_executed",
+      "maturity_note": "Authored material exists; full canonical-unit compliance remains under audit.",
+      "code_verification_note": "Inherited tests reran; exact advertised snippet equivalence has not been established for this whole record."
+    },
+    {
+      "id": "SYS-LSM-ROCKSDB-001",
+      "title": "LSM-Trees & RocksDB Leveled Compaction",
+      "domain": "Databases",
+      "maturity_level": 4,
+      "code_verification_status": "verification_pending",
+      "file": "06_ENGINEERING_ENCYCLOPEDIA/CASE_STUDIES/V2_VERIFIED_SYSTEMS_CASES.md",
+      "inherited_v3_maturity_level": 7,
+      "inherited_v3_code_status": "reviewed_unexecuted",
+      "maturity_note": "Authored material exists; full canonical-unit compliance remains under audit."
+    },
+    {
+      "id": "SYS-RAFT-001",
+      "title": "Raft Distributed Consensus",
+      "domain": "Distributed Computing",
+      "maturity_level": 4,
+      "code_verification_status": "verification_pending",
+      "file": "06_ENGINEERING_ENCYCLOPEDIA/CASE_STUDIES/V2_VERIFIED_SYSTEMS_CASES.md",
+      "inherited_v3_maturity_level": 7,
+      "inherited_v3_code_status": "reviewed_unexecuted",
+      "maturity_note": "Authored material exists; full canonical-unit compliance remains under audit."
+    },
+    {
+      "id": "SYS-LINUX-EEVDF-001",
+      "title": "Linux Kernel EEVDF Scheduler (rbtree)",
+      "domain": "Operating Systems",
+      "maturity_level": 4,
+      "code_verification_status": "verification_pending",
+      "file": "06_ENGINEERING_ENCYCLOPEDIA/CASE_STUDIES/V2_VERIFIED_SYSTEMS_CASES.md",
+      "inherited_v3_maturity_level": 7,
+      "inherited_v3_code_status": "reviewed_unexecuted",
+      "maturity_note": "Authored material exists; full canonical-unit compliance remains under audit."
+    },
+    {
+      "id": "MATH-DISCRETE-001",
+      "title": "Discrete Math, Logic, Sets, Combinatorics & Probability",
+      "domain": "Mathematics",
+      "phase": "A",
+      "maturity_level": 4,
+      "code_verification_status": "partially_verified",
+      "file": "03_EDUCATIONAL_CONTENT/MATHEMATICS/DISCRETE_MATH_LOGIC_COMBINATORICS_PROBABILITY.md",
+      "inherited_v3_maturity_level": 8,
+      "inherited_v3_code_status": "verified_executed",
+      "maturity_note": "Authored material exists; full canonical-unit compliance remains under audit.",
+      "code_verification_note": "Inherited tests reran; exact advertised snippet equivalence has not been established for this whole record."
+    },
+    {
+      "id": "MATH-RECURRENCE-ARCH-001",
+      "title": "Recurrences, Master/Akra-Bazzi, Bit Manipulation & CPU Architecture",
+      "domain": "Mathematics",
+      "phase": "A",
+      "maturity_level": 4,
+      "code_verification_status": "partially_verified",
+      "file": "03_EDUCATIONAL_CONTENT/MATHEMATICS/RECURRENCES_LOGARITHMS_AND_MODELS.md",
+      "inherited_v3_maturity_level": 8,
+      "inherited_v3_code_status": "verified_executed",
+      "maturity_note": "Authored material exists; full canonical-unit compliance remains under audit.",
+      "code_verification_note": "Inherited tests reran; exact advertised snippet equivalence has not been established for this whole record."
+    },
+    {
+      "id": "DS-ARRAY-SPECIAL-001",
+      "title": "Multidimensional, Jagged, Sparse (CSR), Circular Arrays & Strings",
+      "domain": "Data Structures",
+      "phase": "B",
+      "maturity_level": 4,
+      "code_verification_status": "partially_verified",
+      "file": "03_EDUCATIONAL_CONTENT/DATA_STRUCTURES/ARRAYS/SPECIALIZED_ARRAYS_AND_STRINGS_UNIT.md",
+      "inherited_v3_maturity_level": 8,
+      "inherited_v3_code_status": "verified_executed",
+      "maturity_note": "Authored material exists; full canonical-unit compliance remains under audit.",
+      "code_verification_note": "Inherited tests reran; exact advertised snippet equivalence has not been established for this whole record."
+    },
+    {
+      "id": "DS-STACK-QUEUE-MONO-001",
+      "title": "Stacks, Queues, Deques, Monotonic Stacks & Monotonic Queues",
+      "domain": "Data Structures",
+      "phase": "B",
+      "maturity_level": 4,
+      "code_verification_status": "partially_verified",
+      "file": "03_EDUCATIONAL_CONTENT/DATA_STRUCTURES/STACKS_QUEUES_HASHING/STACKS_QUEUES_DEQUES_MONOTONIC_UNIT.md",
+      "inherited_v3_maturity_level": 8,
+      "inherited_v3_code_status": "verified_executed",
+      "maturity_note": "Authored material exists; full canonical-unit compliance remains under audit.",
+      "code_verification_note": "Inherited tests reran; exact advertised snippet equivalence has not been established for this whole record."
+    },
+    {
+      "id": "DS-HEAP-BITSET-001",
+      "title": "Priority Queues, d-ary Heaps, Bitsets & Language Collections",
+      "domain": "Data Structures",
+      "phase": "B",
+      "maturity_level": 4,
+      "code_verification_status": "partially_verified",
+      "file": "03_EDUCATIONAL_CONTENT/DATA_STRUCTURES/STACKS_QUEUES_HASHING/PRIORITY_QUEUES_HEAPS_BITSETS_UNIT.md",
+      "inherited_v3_maturity_level": 8,
+      "inherited_v3_code_status": "verified_executed",
+      "maturity_note": "Authored material exists; full canonical-unit compliance remains under audit.",
+      "code_verification_note": "Inherited tests reran; exact advertised snippet equivalence has not been established for this whole record."
+    },
+    {
+      "id": "ALG-SEARCH-FAMILY-001",
+      "title": "Searching Family (Linear, Jump, Exponential, Interpolation, Fibonacci, Answer)",
+      "domain": "Algorithms",
+      "phase": "C",
+      "maturity_level": 4,
+      "code_verification_status": "partially_verified",
+      "file": "03_EDUCATIONAL_CONTENT/ALGORITHMS/SEARCHING/SEARCHING_FAMILY_COMPLETE_UNIT.md",
+      "inherited_v3_maturity_level": 8,
+      "inherited_v3_code_status": "verified_executed",
+      "maturity_note": "Authored material exists; full canonical-unit compliance remains under audit.",
+      "code_verification_note": "Inherited tests reran; exact advertised snippet equivalence has not been established for this whole record."
+    },
+    {
+      "id": "ALG-SORT-EXTENDED-001",
+      "title": "Elementary Sorts, Shell Sort, Bucket Sort & Bitonic Sorting Networks",
+      "domain": "Algorithms",
+      "phase": "C",
+      "maturity_level": 4,
+      "code_verification_status": "partially_verified",
+      "file": "03_EDUCATIONAL_CONTENT/ALGORITHMS/SORTING_AND_STRINGS/ELEMENTARY_SHELL_BUCKET_NETWORK_SORTS.md",
+      "inherited_v3_maturity_level": 8,
+      "inherited_v3_code_status": "verified_executed",
+      "maturity_note": "Authored material exists; full canonical-unit compliance remains under audit.",
+      "code_verification_note": "Inherited tests reran; exact advertised snippet equivalence has not been established for this whole record."
+    },
+    {
+      "id": "ALG-SEQUENCE-PATTERNS-001",
+      "title": "Quickselect, Median-of-Medians, Sliding Window, Kadane, Boyer-Moore & Next Perm",
+      "domain": "Algorithms",
+      "phase": "C",
+      "maturity_level": 4,
+      "code_verification_status": "partially_verified",
+      "file": "03_EDUCATIONAL_CONTENT/ALGORITHMS/SEQUENCE_PATTERNS/SEQUENCE_AND_ORDER_STATISTICS_UNIT.md",
+      "inherited_v3_maturity_level": 8,
+      "inherited_v3_code_status": "verified_executed",
+      "maturity_note": "Authored material exists; full canonical-unit compliance remains under audit.",
+      "code_verification_note": "Inherited tests reran; exact advertised snippet equivalence has not been established for this whole record."
+    },
+    {
+      "id": "ALG-STRINGS-ADV-001",
+      "title": "Rabin-Karp Rolling Hash, Z-Algorithm & Manacher Palindrome",
+      "domain": "Algorithms",
+      "phase": "C",
+      "maturity_level": 4,
+      "code_verification_status": "partially_verified",
+      "file": "03_EDUCATIONAL_CONTENT/ALGORITHMS/SORTING_AND_STRINGS/RABIN_KARP_Z_MANACHER_UNIT.md",
+      "inherited_v3_maturity_level": 8,
+      "inherited_v3_code_status": "verified_executed",
+      "maturity_note": "Authored material exists; full canonical-unit compliance remains under audit.",
+      "code_verification_note": "Inherited tests reran; exact advertised snippet equivalence has not been established for this whole record."
+    },
+    {
+      "id": "PARADIGM-SEARCH-MITM-001",
+      "title": "Backtracking, Branch-and-Bound & Meet-in-the-Middle",
+      "domain": "Algorithms",
+      "phase": "D",
+      "maturity_level": 4,
+      "code_verification_status": "partially_verified",
+      "file": "03_EDUCATIONAL_CONTENT/ALGORITHMS/PARADIGMS/BACKTRACKING_BRANCH_BOUND_MITM_UNIT.md",
+      "inherited_v3_maturity_level": 8,
+      "inherited_v3_code_status": "verified_executed",
+      "maturity_note": "Authored material exists; full canonical-unit compliance remains under audit.",
+      "code_verification_note": "Inherited tests reran; exact advertised snippet equivalence has not been established for this whole record."
+    },
+    {
+      "id": "PARADIGM-GREEDY-DP-ADV-001",
+      "title": "Greedy Matroids, Huffman, Bitmask/Tree/Interval/Digit DP & CHT",
+      "domain": "Algorithms",
+      "phase": "D",
+      "maturity_level": 4,
+      "code_verification_status": "partially_verified",
+      "file": "03_EDUCATIONAL_CONTENT/ALGORITHMS/PARADIGMS/GREEDY_MATROIDS_AND_DP_OPTIMIZATIONS.md",
+      "inherited_v3_maturity_level": 8,
+      "inherited_v3_code_status": "verified_executed",
+      "maturity_note": "Authored material exists; full canonical-unit compliance remains under audit.",
+      "code_verification_note": "Inherited tests reran; exact advertised snippet equivalence has not been established for this whole record."
+    },
+    {
+      "id": "PARADIGM-RAND-APPROX-ONLINE-001",
+      "title": "Randomized, Approximation, Online Competitive & Streaming Algorithms",
+      "domain": "Algorithms",
+      "phase": "D",
+      "maturity_level": 4,
+      "code_verification_status": "partially_verified",
+      "file": "03_EDUCATIONAL_CONTENT/ALGORITHMS/PARADIGMS/RANDOMIZED_APPROXIMATION_ONLINE_STREAMING_UNIT.md",
+      "inherited_v3_maturity_level": 8,
+      "inherited_v3_code_status": "verified_executed",
+      "maturity_note": "Authored material exists; full canonical-unit compliance remains under audit.",
+      "code_verification_note": "Inherited tests reran; exact advertised snippet equivalence has not been established for this whole record."
+    },
+    {
+      "id": "DS-TREAP-SPLAY-HEAPS-001",
+      "title": "Splay Trees, Treaps & Mergeable Heaps (Binomial/Fibonacci/Pairing)",
+      "domain": "Data Structures",
+      "phase": "E",
+      "maturity_level": 4,
+      "code_verification_status": "partially_verified",
+      "file": "03_EDUCATIONAL_CONTENT/DATA_STRUCTURES/TREES/SPLAY_TREES_TREAPS_AND_MERGEABLE_HEAPS.md",
+      "inherited_v3_maturity_level": 8,
+      "inherited_v3_code_status": "verified_executed",
+      "maturity_note": "Authored material exists; full canonical-unit compliance remains under audit.",
+      "code_verification_note": "Inherited tests reran; exact advertised snippet equivalence has not been established for this whole record."
+    },
+    {
+      "id": "DS-TRIE-SUFFIX-001",
+      "title": "Tries, Radix Trees, Suffix Arrays/LCP & Suffix Automata",
+      "domain": "Advanced Data Structures",
+      "phase": "E",
+      "maturity_level": 4,
+      "code_verification_status": "partially_verified",
+      "file": "03_EDUCATIONAL_CONTENT/ADVANCED_DATA_STRUCTURES/TRIES_RADIX_SUFFIX_STRUCTURES_UNIT.md",
+      "inherited_v3_maturity_level": 8,
+      "inherited_v3_code_status": "verified_executed",
+      "maturity_note": "Authored material exists; full canonical-unit compliance remains under audit.",
+      "code_verification_note": "Inherited tests reran; exact advertised snippet equivalence has not been established for this whole record."
+    },
+    {
+      "id": "DS-SPARSE-PERSIST-WAVELET-001",
+      "title": "Sparse Tables, Persistent Segment Trees, Wavelet Trees & Cuckoo Filters",
+      "domain": "Advanced Data Structures",
+      "phase": "E",
+      "maturity_level": 4,
+      "code_verification_status": "partially_verified",
+      "file": "03_EDUCATIONAL_CONTENT/ADVANCED_DATA_STRUCTURES/SPARSE_TABLES_PERSISTENT_AND_WAVELET_TREES.md",
+      "inherited_v3_maturity_level": 8,
+      "inherited_v3_code_status": "verified_executed",
+      "maturity_note": "Authored material exists; full canonical-unit compliance remains under audit.",
+      "code_verification_note": "Inherited tests reran; exact advertised snippet equivalence has not been established for this whole record."
+    },
+    {
+      "id": "DS-SPATIAL-TREES-001",
+      "title": "Interval Trees, KD-Trees, Quadtrees, Octrees & R-Trees",
+      "domain": "Advanced Data Structures",
+      "phase": "E",
+      "maturity_level": 4,
+      "code_verification_status": "partially_verified",
+      "file": "03_EDUCATIONAL_CONTENT/ADVANCED_DATA_STRUCTURES/SPATIAL_AND_GEOMETRIC_TREES_UNIT.md",
+      "inherited_v3_maturity_level": 8,
+      "inherited_v3_code_status": "verified_executed",
+      "maturity_note": "Authored material exists; full canonical-unit compliance remains under audit.",
+      "code_verification_note": "Inherited tests reran; exact advertised snippet equivalence has not been established for this whole record."
+    },
+    {
+      "id": "ALG-GRAPH-CORE-001",
+      "title": "Graph Representations, BFS/0-1 BFS, DFS, Kahn Topo Sort & Bipartite",
+      "domain": "Algorithms",
+      "phase": "F",
+      "maturity_level": 4,
+      "code_verification_status": "partially_verified",
+      "file": "03_EDUCATIONAL_CONTENT/ALGORITHMS/GRAPHS/TRAVERSALS_TOPOLOGY_BIPARTITE_UNIT.md",
+      "inherited_v3_maturity_level": 8,
+      "inherited_v3_code_status": "verified_executed",
+      "maturity_note": "Authored material exists; full canonical-unit compliance remains under audit.",
+      "code_verification_note": "Inherited tests reran; exact advertised snippet equivalence has not been established for this whole record."
+    },
+    {
+      "id": "ALG-GRAPH-APSP-FLOW-001",
+      "title": "Floyd-Warshall, Johnson, Prim/Boruvka MST, Push-Relabel & Hopcroft-Karp",
+      "domain": "Algorithms",
+      "phase": "F",
+      "maturity_level": 4,
+      "code_verification_status": "partially_verified",
+      "file": "03_EDUCATIONAL_CONTENT/ALGORITHMS/GRAPHS/ALL_PAIRS_MST_AND_MATCHING_UNIT.md",
+      "inherited_v3_maturity_level": 8,
+      "inherited_v3_code_status": "verified_executed",
+      "maturity_note": "Authored material exists; full canonical-unit compliance remains under audit.",
+      "code_verification_note": "Inherited tests reran; exact advertised snippet equivalence has not been established for this whole record."
+    },
+    {
+      "id": "ALG-GRAPH-STRUCT-PR-001",
+      "title": "Tarjan Bridges/Articulation Points, Eulerian Hierholzer & PageRank",
+      "domain": "Algorithms",
+      "phase": "F",
+      "maturity_level": 4,
+      "code_verification_status": "partially_verified",
+      "file": "03_EDUCATIONAL_CONTENT/ALGORITHMS/GRAPHS/STRUCTURAL_GRAPHS_AND_PAGERANK_UNIT.md",
+      "inherited_v3_maturity_level": 8,
+      "inherited_v3_code_status": "verified_executed",
+      "maturity_note": "Authored material exists; full canonical-unit compliance remains under audit.",
+      "code_verification_note": "Inherited tests reran; exact advertised snippet equivalence has not been established for this whole record."
+    },
+    {
+      "id": "ALG-TREE-ADV-001",
+      "title": "Binary Lifting LCA, Heavy-Light Decomposition & Centroid Decomposition",
+      "domain": "Algorithms",
+      "phase": "F",
+      "maturity_level": 4,
+      "code_verification_status": "partially_verified",
+      "file": "03_EDUCATIONAL_CONTENT/ALGORITHMS/GRAPHS/TREE_ALGORITHMS_LCA_HLD_CENTROID_UNIT.md",
+      "inherited_v3_maturity_level": 8,
+      "inherited_v3_code_status": "verified_executed",
+      "maturity_note": "Authored material exists; full canonical-unit compliance remains under audit.",
+      "code_verification_note": "Inherited tests reran; exact advertised snippet equivalence has not been established for this whole record."
+    },
+    {
+      "id": "MATH-CONGRUENCE-001",
+      "type": "topic",
+      "slug": "congruence",
+      "title": "Euclid and congruence merging",
+      "aliases": [],
+      "domain": "Mathematics",
+      "status": "partially_authored",
+      "maturity_level": 4,
+      "content_path": "03_EDUCATIONAL_CONTENT/RESEARCH_CONTINUATION/NUMBER_THEORY.md",
+      "code_verification_status": "verified_executed",
+      "code_ids": [
+        "PY-CRT-001"
+      ],
+      "source_ids": [
+        "SRC-PY-POW-313",
+        "SRC-SYMPY-CRT-113"
+      ],
+      "presentation_path": "08_INTERACTIVE_EXPERIENCES/RESEARCH_LABS.md"
+    },
+    {
+      "id": "MATH-CONVOLUTION-001",
+      "type": "topic",
+      "slug": "convolution",
+      "title": "Polynomial convolution and NTT",
+      "aliases": [],
+      "domain": "Mathematics",
+      "status": "partially_authored",
+      "maturity_level": 4,
+      "content_path": "03_EDUCATIONAL_CONTENT/RESEARCH_CONTINUATION/POLYNOMIALS_AND_GEOMETRY.md",
+      "code_verification_status": "verified_executed",
+      "code_ids": [
+        "PY-NTT-001"
+      ],
+      "source_ids": [
+        "SRC-NUMPY-FFT-22"
+      ],
+      "presentation_path": "08_INTERACTIVE_EXPERIENCES/RESEARCH_LABS.md"
+    },
+    {
+      "id": "MATH-ORIENTATION-001",
+      "type": "topic",
+      "slug": "turn",
+      "title": "Orientation and monotone chain hull",
+      "aliases": [],
+      "domain": "Mathematics",
+      "status": "partially_authored",
+      "maturity_level": 4,
+      "content_path": "03_EDUCATIONAL_CONTENT/RESEARCH_CONTINUATION/POLYNOMIALS_AND_GEOMETRY.md",
+      "code_verification_status": "verified_executed",
+      "code_ids": [
+        "PY-HULL-001"
+      ],
+      "source_ids": [
+        "SRC-CGAL-EPICK-60",
+        "SRC-CSES-2189"
+      ],
+      "presentation_path": "08_INTERACTIVE_EXPERIENCES/RESEARCH_LABS.md"
+    },
+    {
+      "id": "MATH-BISECTION-ROOT-001",
+      "type": "topic",
+      "slug": "numeric-bracket",
+      "title": "Numerical bisection and stability",
+      "aliases": [],
+      "domain": "Mathematics",
+      "status": "partially_authored",
+      "maturity_level": 4,
+      "content_path": "03_EDUCATIONAL_CONTENT/RESEARCH_CONTINUATION/NUMERICS_AND_COMPLEXITY.md",
+      "code_verification_status": "verified_executed",
+      "code_ids": [
+        "PY-BRACKET-001"
+      ],
+      "source_ids": [
+        "SRC-SCIPY-CG-115"
+      ],
+      "presentation_path": "08_INTERACTIVE_EXPERIENCES/RESEARCH_LABS.md"
+    },
+    {
+      "id": "MATH-REDUCTION-DIRECTION-001",
+      "type": "topic",
+      "slug": "reduction-direction",
+      "title": "Reductions and certificates",
+      "aliases": [],
+      "domain": "Mathematics",
+      "status": "partially_authored",
+      "maturity_level": 4,
+      "content_path": "03_EDUCATIONAL_CONTENT/RESEARCH_CONTINUATION/NUMERICS_AND_COMPLEXITY.md",
+      "code_verification_status": "verification_pending",
+      "code_ids": [],
+      "source_ids": [],
+      "presentation_path": "08_INTERACTIVE_EXPERIENCES/RESEARCH_LABS.md"
+    },
+    {
+      "id": "SYS-CACHE-CLOCK-001",
+      "type": "topic",
+      "slug": "clock",
+      "title": "CLOCK and page replacement",
+      "aliases": [],
+      "domain": "Systems",
+      "status": "partially_authored",
+      "maturity_level": 4,
+      "content_path": "03_EDUCATIONAL_CONTENT/RESEARCH_CONTINUATION/SYSTEMS_STATE.md",
+      "code_verification_status": "verified_executed",
+      "code_ids": [
+        "PY-CLOCK-001"
+      ],
+      "source_ids": [
+        "SRC-LINUX-EEVDF-612"
+      ],
+      "presentation_path": "08_INTERACTIVE_EXPERIENCES/RESEARCH_LABS.md"
+    },
+    {
+      "id": "SYS-QUERY-SUBSETS-001",
+      "type": "topic",
+      "slug": "join-order",
+      "title": "Join ordering with physical properties",
+      "aliases": [],
+      "domain": "Systems",
+      "status": "partially_authored",
+      "maturity_level": 4,
+      "content_path": "03_EDUCATIONAL_CONTENT/RESEARCH_CONTINUATION/SYSTEMS_STATE.md",
+      "code_verification_status": "verified_executed",
+      "code_ids": [
+        "PY-LEFT-DEEP-JOIN-001"
+      ],
+      "source_ids": [
+        "SRC-SQLITE-NGQP",
+        "SRC-V6-PG-JOIN"
+      ],
+      "presentation_path": "08_INTERACTIVE_EXPERIENCES/RESEARCH_LABS.md",
+      "followup_content_path": "03_EDUCATIONAL_CONTENT/RESEARCH_CONTINUATION/PLANS_AND_LIVENESS.md"
+    },
+    {
+      "id": "SYS-SSA-MERGE-001",
+      "type": "topic",
+      "slug": "ssa-merge",
+      "title": "SSA merge and liveness",
+      "aliases": [],
+      "domain": "Systems",
+      "status": "partially_authored",
+      "maturity_level": 4,
+      "content_path": "03_EDUCATIONAL_CONTENT/RESEARCH_CONTINUATION/SYSTEMS_STATE.md",
+      "code_verification_status": "verified_executed",
+      "code_ids": [
+        "PY-PHI-LIVENESS-001"
+      ],
+      "source_ids": [
+        "SRC-LLVM-PHI-191",
+        "SRC-V6-LLVM-PHI"
+      ],
+      "presentation_path": "08_INTERACTIVE_EXPERIENCES/RESEARCH_LABS.md",
+      "followup_content_path": "03_EDUCATIONAL_CONTENT/RESEARCH_CONTINUATION/PLANS_AND_LIVENESS.md"
+    },
+    {
+      "id": "AI-SEARCH-ASTAR-001",
+      "type": "topic",
+      "slug": "informed-search",
+      "title": "A* search with reopening",
+      "aliases": [],
+      "domain": "AI",
+      "status": "partially_authored",
+      "maturity_level": 4,
+      "content_path": "03_EDUCATIONAL_CONTENT/RESEARCH_CONTINUATION/AI_INDEXING_AND_SEARCH.md",
+      "code_verification_status": "verified_executed",
+      "code_ids": [
+        "PY-ASTAR-001"
+      ],
+      "source_ids": [
+        "SRC-CMU-SEARCH-15281"
+      ],
+      "presentation_path": "08_INTERACTIVE_EXPERIENCES/RESEARCH_LABS.md"
+    },
+    {
+      "id": "AI-VEC-EXACT-TOPK-001",
+      "type": "topic",
+      "slug": "retrieval",
+      "title": "Exact vector search and metric choice",
+      "aliases": [],
+      "domain": "AI",
+      "status": "partially_authored",
+      "maturity_level": 4,
+      "content_path": "03_EDUCATIONAL_CONTENT/RESEARCH_CONTINUATION/AI_INDEXING_AND_SEARCH.md",
+      "code_verification_status": "verified_executed",
+      "code_ids": [
+        "PY-EXACT-FILTERED-TOPK-001"
+      ],
+      "source_ids": [
+        "SRC-FAISS-FLAT-190",
+        "SRC-V6-HNSW"
+      ],
+      "presentation_path": "08_INTERACTIVE_EXPERIENCES/RESEARCH_LABS.md",
+      "followup_content_path": "03_EDUCATIONAL_CONTENT/RESEARCH_CONTINUATION/RETRIEVAL_AND_ATTENTION_ORACLES.md"
+    },
+    {
+      "id": "AI-GPU-TREE-REDUCTION-001",
+      "type": "topic",
+      "slug": "tree-reduction",
+      "title": "Pairwise reduction and GPU work/span",
+      "aliases": [],
+      "domain": "AI",
+      "status": "partially_authored",
+      "maturity_level": 4,
+      "content_path": "03_EDUCATIONAL_CONTENT/RESEARCH_CONTINUATION/AI_COMPUTE.md",
+      "code_verification_status": "verified_executed",
+      "code_ids": [
+        "PY-REDUCE-001"
+      ],
+      "source_ids": [
+        "SRC-NVIDIA-REDUCTION-HARRIS"
+      ],
+      "presentation_path": "08_INTERACTIVE_EXPERIENCES/RESEARCH_LABS.md"
+    },
+    {
+      "id": "AI-ATTN-GROUPS-001",
+      "type": "topic",
+      "slug": "attention-groups",
+      "title": "Grouped attention and shared KV",
+      "aliases": [],
+      "domain": "AI",
+      "status": "partially_authored",
+      "maturity_level": 4,
+      "content_path": "03_EDUCATIONAL_CONTENT/RESEARCH_CONTINUATION/AI_COMPUTE.md",
+      "code_verification_status": "verified_executed",
+      "code_ids": [
+        "PY-GROUPED-ATTENTION-001"
+      ],
+      "source_ids": [
+        "SRC-TORCH-SDPA-26",
+        "SRC-PAPER-FLASHATTN-2022",
+        "SRC-PAPER-PAGEDATTN-2023",
+        "SRC-V6-CUDA"
+      ],
+      "presentation_path": "08_INTERACTIVE_EXPERIENCES/RESEARCH_LABS.md",
+      "followup_content_path": "03_EDUCATIONAL_CONTENT/RESEARCH_CONTINUATION/RETRIEVAL_AND_ATTENTION_ORACLES.md"
+    },
+    {
+      "id": "SPEC-ALIGN-LOCAL-001",
+      "type": "topic",
+      "slug": "local-alignment",
+      "title": "Local alignment score",
+      "aliases": [],
+      "domain": "Specialized",
+      "status": "partially_authored",
+      "maturity_level": 4,
+      "content_path": "03_EDUCATIONAL_CONTENT/RESEARCH_CONTINUATION/SPECIALIZED_ALGORITHMS.md",
+      "code_verification_status": "verified_executed",
+      "code_ids": [
+        "PY-LOCAL-ALIGN-001",
+        "PY-AFFINE-LOCAL-TRACE-001"
+      ],
+      "source_ids": [
+        "SRC-BIOPYTHON-PAIRWISE-185"
+      ],
+      "presentation_path": "08_INTERACTIVE_EXPERIENCES/RESEARCH_LABS.md",
+      "followup_content_path": "03_EDUCATIONAL_CONTENT/RESEARCH_CONTINUATION/TRACEBACK_AND_BOUNDING_VOLUMES.md"
+    },
+    {
+      "id": "SPEC-BVH-SAH-001",
+      "type": "topic",
+      "slug": "hierarchy",
+      "title": "Bounding volume hierarchies and SAH",
+      "aliases": [],
+      "domain": "Specialized",
+      "status": "partially_authored",
+      "maturity_level": 4,
+      "content_path": "03_EDUCATIONAL_CONTENT/RESEARCH_CONTINUATION/SPECIALIZED_ALGORITHMS.md",
+      "code_verification_status": "verified_executed",
+      "code_ids": [
+        "PY-BOX-BVH-001"
+      ],
+      "source_ids": [
+        "SRC-PBRT4-BVH"
+      ],
+      "presentation_path": "08_INTERACTIVE_EXPERIENCES/RESEARCH_LABS.md",
+      "followup_content_path": "03_EDUCATIONAL_CONTENT/RESEARCH_CONTINUATION/TRACEBACK_AND_BOUNDING_VOLUMES.md"
+    },
+    {
+      "id": "MATH-PRIME-SIEVE-001",
+      "type": "topic",
+      "slug": "prime-window",
+      "title": "Prime enumeration in a window",
+      "aliases": [],
+      "domain": "Mathematics",
+      "status": "partially_authored",
+      "maturity_level": 4,
+      "content_path": "03_EDUCATIONAL_CONTENT/RESEARCH_CONTINUATION/PRIMES_AND_FINITE_FIELDS.md",
+      "code_verification_status": "verified_executed",
+      "code_ids": [
+        "PY-LINEAR-SIEVE-001",
+        "PY-SEGMENTED-SIEVE-001"
+      ],
+      "source_ids": [],
+      "presentation_path": "08_INTERACTIVE_EXPERIENCES/V6_LAB_CONTRACTS.md"
+    },
+    {
+      "id": "MATH-PRIME-U64-001",
+      "type": "topic",
+      "slug": "prime-u64",
+      "title": "Primality witnesses for unsigned 64-bit integers",
+      "aliases": [],
+      "domain": "Mathematics",
+      "status": "partially_authored",
+      "maturity_level": 4,
+      "content_path": "03_EDUCATIONAL_CONTENT/RESEARCH_CONTINUATION/PRIMES_AND_FINITE_FIELDS.md",
+      "code_verification_status": "verified_executed",
+      "code_ids": [
+        "PY-MILLER-RABIN-U64-001"
+      ],
+      "source_ids": [
+        "SRC-V6-PRIMALITY"
+      ],
+      "presentation_path": "08_INTERACTIVE_EXPERIENCES/V6_LAB_CONTRACTS.md"
+    },
+    {
+      "id": "MATH-FIELD-ROOT-001",
+      "type": "topic",
+      "slug": "modular-root",
+      "title": "Prime-field square roots",
+      "aliases": [],
+      "domain": "Mathematics",
+      "status": "partially_authored",
+      "maturity_level": 4,
+      "content_path": "03_EDUCATIONAL_CONTENT/RESEARCH_CONTINUATION/PRIMES_AND_FINITE_FIELDS.md",
+      "code_verification_status": "verified_executed",
+      "code_ids": [
+        "PY-TONELLI-SHANKS-001"
+      ],
+      "source_ids": [
+        "SRC-V6-SAGE-ROOTS"
+      ],
+      "presentation_path": "08_INTERACTIVE_EXPERIENCES/V6_LAB_CONTRACTS.md"
+    },
+    {
+      "id": "MATH-COMPLEX-FFT-001",
+      "type": "topic",
+      "slug": "complex-fft",
+      "title": "Complex radix-two Fourier transform",
+      "aliases": [],
+      "domain": "Mathematics",
+      "status": "partially_authored",
+      "maturity_level": 4,
+      "content_path": "03_EDUCATIONAL_CONTENT/RESEARCH_CONTINUATION/TRANSFORMS_AND_LINEAR_SYSTEMS.md",
+      "code_verification_status": "verified_executed",
+      "code_ids": [
+        "PY-RADIX2-FFT-001"
+      ],
+      "source_ids": [
+        "SRC-NUMPY-FFT-22"
+      ],
+      "presentation_path": "08_INTERACTIVE_EXPERIENCES/V6_LAB_CONTRACTS.md"
+    },
+    {
+      "id": "MATH-SUBSET-ZETA-001",
+      "type": "topic",
+      "slug": "subset-transform",
+      "title": "Subset zeta and M\u00f6bius inversion",
+      "aliases": [],
+      "domain": "Mathematics",
+      "status": "partially_authored",
+      "maturity_level": 4,
+      "content_path": "03_EDUCATIONAL_CONTENT/RESEARCH_CONTINUATION/TRANSFORMS_AND_LINEAR_SYSTEMS.md",
+      "code_verification_status": "verified_executed",
+      "code_ids": [
+        "PY-SUBSET-ZETA-001"
+      ],
+      "source_ids": [],
+      "presentation_path": "08_INTERACTIVE_EXPERIENCES/V6_LAB_CONTRACTS.md"
+    },
+    {
+      "id": "MATH-SPD-CG-001",
+      "type": "topic",
+      "slug": "conjugate-gradient",
+      "title": "Conjugate gradient for SPD systems",
+      "aliases": [],
+      "domain": "Mathematics",
+      "status": "partially_authored",
+      "maturity_level": 4,
+      "content_path": "03_EDUCATIONAL_CONTENT/RESEARCH_CONTINUATION/TRANSFORMS_AND_LINEAR_SYSTEMS.md",
+      "code_verification_status": "verification_pending",
+      "code_ids": [],
+      "source_ids": [
+        "SRC-V6-SCIPY-CG"
+      ],
+      "presentation_path": "08_INTERACTIVE_EXPERIENCES/V6_LAB_CONTRACTS.md"
+    },
+    {
+      "id": "MATH-SEGMENT-PREDICATE-001",
+      "type": "topic",
+      "slug": "crossing-segments",
+      "title": "Exact closed-segment intersection",
+      "aliases": [],
+      "domain": "Mathematics",
+      "status": "partially_authored",
+      "maturity_level": 4,
+      "content_path": "03_EDUCATIONAL_CONTENT/RESEARCH_CONTINUATION/GEOMETRY_OPTIMIZATION_AND_CERTIFICATES.md",
+      "code_verification_status": "verified_executed",
+      "code_ids": [
+        "PY-SEGMENT-INTERSECTION-001"
+      ],
+      "source_ids": [
+        "SRC-CGAL-EPICK-60"
+      ],
+      "presentation_path": "08_INTERACTIVE_EXPERIENCES/V6_LAB_CONTRACTS.md"
+    },
+    {
+      "id": "MATH-DUAL-CERTIFICATE-001",
+      "type": "topic",
+      "slug": "dual-certificate",
+      "title": "Linear programming certificates",
+      "aliases": [],
+      "domain": "Mathematics",
+      "status": "partially_authored",
+      "maturity_level": 4,
+      "content_path": "03_EDUCATIONAL_CONTENT/RESEARCH_CONTINUATION/GEOMETRY_OPTIMIZATION_AND_CERTIFICATES.md",
+      "code_verification_status": "verification_pending",
+      "code_ids": [],
+      "source_ids": [],
+      "presentation_path": "08_INTERACTIVE_EXPERIENCES/V6_LAB_CONTRACTS.md"
+    },
+    {
+      "id": "AI-LOGISTIC-LOSS-001",
+      "type": "topic",
+      "slug": "stable-logistic",
+      "title": "Stable logistic loss and local gradients",
+      "aliases": [],
+      "domain": "AI",
+      "status": "partially_authored",
+      "maturity_level": 4,
+      "content_path": "03_EDUCATIONAL_CONTENT/RESEARCH_CONTINUATION/LEARNING_AND_DECISIONS.md",
+      "code_verification_status": "verified_executed",
+      "code_ids": [
+        "PY-STABLE-LOGISTIC-001"
+      ],
+      "source_ids": [],
+      "presentation_path": "08_INTERACTIVE_EXPERIENCES/V6_LAB_CONTRACTS.md"
+    },
+    {
+      "id": "AI-BELLMAN-OPERATOR-001",
+      "type": "topic",
+      "slug": "bellman-operator",
+      "title": "Bellman value operators and contraction",
+      "aliases": [],
+      "domain": "AI",
+      "status": "partially_authored",
+      "maturity_level": 4,
+      "content_path": "03_EDUCATIONAL_CONTENT/RESEARCH_CONTINUATION/LEARNING_AND_DECISIONS.md",
+      "code_verification_status": "verification_pending",
+      "code_ids": [],
+      "source_ids": [],
+      "presentation_path": "08_INTERACTIVE_EXPERIENCES/V6_LAB_CONTRACTS.md"
+    },
+    {
+      "id": "SPEC-BWT-REFERENCE-001",
+      "type": "topic",
+      "slug": "reversible-neighborhood",
+      "title": "Burrows\u2013Wheeler transform and LF inversion",
+      "aliases": [],
+      "domain": "Specialized",
+      "status": "partially_authored",
+      "maturity_level": 4,
+      "content_path": "03_EDUCATIONAL_CONTENT/RESEARCH_CONTINUATION/COMPRESSION_AND_STATE_ESTIMATION.md",
+      "code_verification_status": "verified_executed",
+      "code_ids": [
+        "PY-BWT-REFERENCE-001"
+      ],
+      "source_ids": [
+        "SRC-V6-BWT"
+      ],
+      "presentation_path": "08_INTERACTIVE_EXPERIENCES/V6_LAB_CONTRACTS.md"
+    },
+    {
+      "id": "MATH-NT-FFT-NTT-001",
+      "title": "Advanced Number Theory, Cooley-Tukey FFT & NTT",
+      "domain": "Mathematics",
+      "phase": "G",
+      "milestone": "V7",
+      "maturity_level": 7,
+      "code_verification_status": "verified_executed",
+      "file": "03_EDUCATIONAL_CONTENT/MATHEMATICS/ADVANCED_NUMBER_THEORY_FFT_NTT_UNIT.md"
+    },
+    {
+      "id": "ALG-COMP-GEOM-001",
+      "title": "Computational Geometry (Convex Hull, Line Sweep, Rotating Calipers, Closest Pair)",
+      "domain": "Advanced Algorithms",
+      "phase": "G",
+      "milestone": "V7",
+      "maturity_level": 7,
+      "code_verification_status": "verified_executed",
+      "file": "03_EDUCATIONAL_CONTENT/ADVANCED_ALGORITHMS/COMPUTATIONAL_GEOMETRY_COMPLETE_UNIT.md"
+    },
+    {
+      "id": "SCI-NUM-LINALG-OPT-001",
+      "title": "Numerical Linear Algebra, Conjugate Gradient & Optimization",
+      "domain": "Scientific Computing",
+      "phase": "G",
+      "milestone": "V7",
+      "maturity_level": 7,
+      "code_verification_status": "verified_executed",
+      "file": "03_EDUCATIONAL_CONTENT/SCIENTIFIC_COMPUTING/NUMERICAL_LINEAR_ALGEBRA_AND_OPTIMIZATION_UNIT.md"
+    },
+    {
+      "id": "MATH-COMPLEXITY-THEORY-001",
+      "title": "Computability, Halting Problem, P/NP/PSPACE & PCP",
+      "domain": "Mathematics",
+      "phase": "G",
+      "milestone": "V7",
+      "maturity_level": 7,
+      "code_verification_status": "verified_executed",
+      "file": "03_EDUCATIONAL_CONTENT/MATHEMATICS/COMPUTABILITY_AND_COMPLEXITY_THEORY_UNIT.md"
+    },
+    {
+      "id": "SYS-HW-ALLOC-IO-001",
+      "title": "CPU Coherence, Buddy/Slab Allocators, Page Replacement & io_uring",
+      "domain": "Operating Systems",
+      "phase": "H",
+      "milestone": "V8",
+      "maturity_level": 7,
+      "code_verification_status": "verified_executed",
+      "file": "03_EDUCATIONAL_CONTENT/OPERATING_SYSTEMS/HARDWARE_MEMORY_ALLOCATORS_AND_ASYNC_IO_UNIT.md"
+    },
+    {
+      "id": "DB-OPT-MVCC-ARIES-001",
+      "title": "System R DP Join Optimization, Hash/Merge Joins, MVCC & ARIES Recovery",
+      "domain": "Databases",
+      "phase": "H",
+      "milestone": "V8",
+      "maturity_level": 7,
+      "code_verification_status": "verified_executed",
+      "file": "03_EDUCATIONAL_CONTENT/DATABASES/QUERY_OPTIMIZATION_MVCC_AND_RECOVERY_UNIT.md"
+    },
+    {
+      "id": "COMP-SSA-REGALLOC-001",
+      "title": "Compiler Dominators, SSA Form, Liveness & Graph-Coloring Register Allocation",
+      "domain": "Compilers",
+      "phase": "H",
+      "milestone": "V8",
+      "maturity_level": 7,
+      "code_verification_status": "verified_executed",
+      "file": "03_EDUCATIONAL_CONTENT/COMPILERS/SSA_DATAFLOW_AND_REGISTER_ALLOCATION_UNIT.md"
+    },
+    {
+      "id": "DIST-LOCKFREE-CRDT-001",
+      "title": "Lock-Free Queues (Michael-Scott), Vector Clocks, Consistent Hashing & CRDTs",
+      "domain": "Distributed Computing",
+      "phase": "H",
+      "milestone": "V8",
+      "maturity_level": 7,
+      "code_verification_status": "verified_executed",
+      "file": "03_EDUCATIONAL_CONTENT/DISTRIBUTED_COMPUTING/LOCK_FREE_CONCURRENCY_AND_DISTRIBUTED_SYSTEMS_UNIT.md"
+    },
+    {
+      "id": "NET-WEB-ALG-001",
+      "title": "Router LPM Tries, Token Bucket, TCP BBR & Browser Virtual DOM/CSS Matching",
+      "domain": "Networking",
+      "phase": "H",
+      "milestone": "V8",
+      "maturity_level": 7,
+      "code_verification_status": "verified_executed",
+      "file": "03_EDUCATIONAL_CONTENT/NETWORKING/ROUTING_CONGESTION_AND_WEB_ALGORITHMS_UNIT.md"
+    },
+    {
+      "id": "AI-ROPE-GQA-GPU-VEC-001",
+      "title": "RoPE, Grouped-Query Attention (GQA), GPU Blelloch Scan/GEMM & Filtered ANN",
+      "domain": "Large Language Models",
+      "phase": "I",
+      "milestone": "V8",
+      "maturity_level": 7,
+      "code_verification_status": "verified_executed",
+      "file": "03_EDUCATIONAL_CONTENT/LARGE_LANGUAGE_MODELS/MODERN_AI_ROPE_GQA_GPU_AND_VECTOR_SEARCH_UNIT.md"
+    },
+    {
+      "id": "FRONTIER-CRYPTO-COMP-001",
+      "title": "Post-Quantum Cryptography (NIST FIPS 203 ML-KEM) & Compression (LZ77, BWT, ANS)",
+      "domain": "Research Frontier",
+      "phase": "J",
+      "milestone": "V9",
+      "maturity_level": 7,
+      "code_verification_status": "verified_executed",
+      "file": "03_EDUCATIONAL_CONTENT/RESEARCH_FRONTIER/CRYPTOGRAPHY_AND_COMPRESSION_ALGORITHMS_UNIT.md"
+    },
+    {
+      "id": "FRONTIER-GRAPHICS-ROBOTICS-BIO-QUANTUM-001",
+      "title": "Ray Tracing BVH/SAH, Robotics RRT*/Kalman, Bioinformatics FM-Index & Quantum Grover",
+      "domain": "Research Frontier",
+      "phase": "J",
+      "milestone": "V9",
+      "maturity_level": 7,
+      "code_verification_status": "verified_executed",
+      "file": "03_EDUCATIONAL_CONTENT/RESEARCH_FRONTIER/GRAPHICS_ROBOTICS_BIOINFORMATICS_QUANTUM_UNIT.md"
+    }
+  ]
+}

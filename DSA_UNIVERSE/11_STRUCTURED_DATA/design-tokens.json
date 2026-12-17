@@ -1,0 +1,136 @@
+{
+  "_meta": {
+    "project": "DSA Universe",
+    "schema_version": "1.0.0",
+    "generated_date": "2026-12-16",
+    "implementation_freedom_policy": "00_START_HERE/MASTER_PROJECT_SPECIFICATION.md#creative-and-implementation-freedom",
+    "license_note": "Original structured metadata; external URLs point to verified primary sources."
+  },
+  "colors": {
+    "light": {
+      "surface-canvas": "#FAF9F6",
+      "surface-card": "#FFFFFF",
+      "surface-subtle": "#F3F2EE",
+      "ink-primary": "#111827",
+      "ink-secondary": "#4B5563",
+      "border-subtle": "#E5E7EB",
+      "status-success": "#059669",
+      "status-warning": "#D97706",
+      "status-error": "#DC2626",
+      "focus-ring": "#2563EB"
+    },
+    "dark": {
+      "surface-canvas": "#0E1117",
+      "surface-card": "#161B22",
+      "surface-subtle": "#1F2630",
+      "ink-primary": "#F3F4F6",
+      "ink-secondary": "#9CA3AF",
+      "border-subtle": "#2D3748",
+      "status-success": "#34D399",
+      "status-warning": "#FBBF24",
+      "status-error": "#F87171",
+      "focus-ring": "#60A5FA"
+    },
+    "chapter_accents": {
+      "foundations": {
+        "light": "#334155",
+        "dark": "#94A3B8"
+      },
+      "math": {
+        "light": "#B45309",
+        "dark": "#FBBF24"
+      },
+      "arrays": {
+        "light": "#2563EB",
+        "dark": "#60A5FA"
+      },
+      "linked-lists": {
+        "light": "#0D9488",
+        "dark": "#2DD4BF"
+      },
+      "search": {
+        "light": "#7C3AED",
+        "dark": "#A78BFA"
+      },
+      "recursion": {
+        "light": "#D97706",
+        "dark": "#FBBF24"
+      },
+      "trees": {
+        "light": "#16A34A",
+        "dark": "#4ADE80"
+      },
+      "graphs": {
+        "light": "#059669",
+        "dark": "#34D399"
+      },
+      "dp": {
+        "light": "#DB2777",
+        "dark": "#F472B6"
+      },
+      "systems": {
+        "light": "#1D4ED8",
+        "dark": "#60A5FA"
+      },
+      "ai": {
+        "light": "#4F46E5",
+        "dark": "#818CF8"
+      },
+      "frontier": {
+        "light": "#BE185D",
+        "dark": "#F472B6"
+      }
+    },
+    "colorblind_safe_viz": [
+      "#0072B2",
+      "#D55E00",
+      "#009E73",
+      "#E69F00",
+      "#CC79A7"
+    ]
+  },
+  "typography": {
+    "font-display": "'Newsreader', 'Source Serif 4', Georgia, serif",
+    "font-sans": "'Inter', 'Plus Jakarta Sans', system-ui, sans-serif",
+    "font-mono": "'JetBrains Mono', 'Fira Code', ui-monospace, monospace",
+    "scale": {
+      "h1": "clamp(2rem, 3.2vw, 2.75rem)",
+      "h2": "clamp(1.5rem, 2.2vw, 1.875rem)",
+      "h3": "1.25rem",
+      "body": "1.0625rem",
+      "code": "0.9375rem",
+      "caption": "0.8125rem"
+    }
+  },
+  "spacing": {
+    "unit": "4px",
+    "scale": [
+      4,
+      8,
+      12,
+      16,
+      24,
+      32,
+      48,
+      64,
+      96
+    ]
+  },
+  "radii": {
+    "cell": "6px",
+    "button": "8px",
+    "card": "12px",
+    "pill": "9999px"
+  },
+  "motion": {
+    "ease-standard": "cubic-bezier(0.22, 1, 0.36, 1)",
+    "duration-fast": "180ms",
+    "duration-base": "260ms",
+    "reduced_motion_duration": "0ms"
+  },
+  "breakpoints": {
+    "mobile_max": "767px",
+    "tablet_min": "768px",
+    "desktop_min": "1280px"
+  }
+}

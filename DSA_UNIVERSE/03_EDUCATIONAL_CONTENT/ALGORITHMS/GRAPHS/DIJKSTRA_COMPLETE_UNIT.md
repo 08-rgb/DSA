@@ -12,10 +12,8 @@
 Imagine routing an express train from Delhi to Bengaluru across a weighted rail network where every track segment takes a positive number of hours. BFS finds the fewest *stops*, not the fastest *time* — a 1-stop route might take 38 hours while a 3-stop route takes 24 hours. How do we expand outward in order of **total elapsed time** rather than hop count?
 
 ### 2. Guided Discovery & Exchange-Argument Proof
-- **Core Idea:** Maintain a set $S$ of **settled** vertices whose shortest distances from source $s$ are permanently finalized. Repeatedly pick the unsettled vertex $u 
-otin S$ with minimum tentative distance $d[u]$, settle $u$, and **relax** all outgoing edges $(u, v, w)$: if $d[u] + w < d[v]$, set $d[v] = d[u] + w$.
-- **Proof of Correctness (Contradiction + Non-Negativity):** Suppose $u$ is the *first* vertex settled with $d[u] > \delta(s, u)$ (true shortest distance). Consider a true shortest path $s \leadsto x \to y \leadsto u$ where $x \in S$ and $y 
-otin S$ is the first unsettled vertex on that path. Because $x$ was settled correctly, $d[y] \le d[x] + w(x,y) = \delta(s, y)$. Because **all edge weights are non-negative**, $\delta(s, y) \le \delta(s, u) < d[u]$, so $d[y] < d[u]$. Contradiction — the priority queue would have extracted $y$ before $u$!
+- **Core Idea:** Maintain a set $S$ of **settled** vertices whose shortest distances from source $s$ are permanently finalized. Repeatedly pick the unsettled vertex $u \notin S$ with minimum tentative distance $d[u]$, settle $u$, and **relax** all outgoing edges $(u, v, w)$: if $d[u] + w < d[v]$, set $d[v] = d[u] + w$.
+- **Proof of Correctness (Contradiction + Non-Negativity):** Suppose $u$ is the *first* vertex settled with $d[u] > \delta(s, u)$ (true shortest distance). Consider a true shortest path $s \leadsto x \to y \leadsto u$ where $x \in S$ and $y \notin S$ is the first unsettled vertex on that path. Because $x$ was settled correctly, $d[y] \le d[x] + w(x,y) = \delta(s, y)$. Because **all edge weights are non-negative**, $\delta(s, y) \le \delta(s, u) < d[u]$, so $d[y] < d[u]$. Contradiction — the priority queue would have extracted $y$ before $u$!
 
 ### 3. Complexity Across Priority Queue Implementations
 | Priority Queue | Time Complexity | Practical Verdict |

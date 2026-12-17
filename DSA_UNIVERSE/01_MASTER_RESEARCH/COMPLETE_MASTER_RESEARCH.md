@@ -35,8 +35,7 @@ Canonical records in `11_STRUCTURED_DATA/algorithms.json` covering Binary Search
 ## 9. Mathematical Foundations and Proofs
 Full derivations included across flagship units:
 - **Dynamic Array Amortized Potential Proof:** $\Phi(D_i) = 2\cdot\text{size}_i - \text{cap}_i \implies \hat{c}_i = 3 = O(1)$; general growth factor $\alpha > 1$ gives copy factor $\frac{1}{\alpha-1}$ and worst-case waste $1 - \frac{1}{\alpha}$.
-- **Binary Search Termination & Bound:** Half-open invariant `[lo, hi)` strictly shrinks interval to $\lceil\log_2(R-L+1)
-ceil$ probes.
+- **Binary Search Termination & Bound:** Half-open invariant `[lo, hi)` strictly shrinks interval to $\lceil\log_2(R-L+1)\rceil$ probes.
 - **Floyd Cycle Entry Proof:** $2(\mu+k)-(\mu+k)\equiv 0 \pmod C \implies$ head-reset meets at exact cycle entry.
 - **Dijkstra Exchange/Contradiction Proof:** Relies strictly on non-negative edge weights $w(u,v)\ge 0$.
 - **Segment Tree $4\log n$ Query Bound & Monoid Associativity.**

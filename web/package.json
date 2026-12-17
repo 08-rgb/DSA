@@ -1,0 +1,39 @@
+{
+  "name": "dsa-universe-web",
+  "type": "module",
+  "version": "10.0.0",
+  "private": true,
+  "description": "DSA Universe — interactive computational encyclopedia (production web implementation of the V10 research package)",
+  "scripts": {
+    "gen": "node scripts/compile.mjs",
+    "validate": "node scripts/validate.mjs",
+    "predev": "node scripts/compile.mjs",
+    "dev": "astro dev --host 0.0.0.0",
+    "prebuild": "node scripts/compile.mjs",
+    "build": "astro build",
+    "preview": "astro preview --host 0.0.0.0",
+    "test": "vitest run",
+    "check": "astro check"
+  },
+  "dependencies": {
+    "@astrojs/react": "^4.2.0",
+    "@fontsource-variable/inter": "^5.1.0",
+    "@fontsource-variable/jetbrains-mono": "^5.1.0",
+    "@fontsource-variable/newsreader": "^5.1.0",
+    "astro": "^5.1.0",
+    "highlight.js": "^11.11.0",
+    "katex": "^0.16.19",
+    "markdown-it": "^14.1.0",
+    "markdown-it-texmath": "^1.0.0",
+    "minisearch": "^7.1.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@types/markdown-it": "^14.1.2",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "typescript": "^5.7.0",
+    "vitest": "^2.1.0"
+  }
+}

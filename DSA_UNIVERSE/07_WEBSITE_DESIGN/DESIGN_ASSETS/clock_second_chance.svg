@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="234" viewBox="0 0 760 234" role="img" aria-labelledby="title desc">
+  <title id="title">The clock hand passes B to evict C</title>
+  <desc id="desc">At the E miss the frames are D, B, C. The hand clears B's reference bit, then removes C. The resulting frames are D, B, E.</desc>
+  <rect width="760" height="234" rx="16" fill="#FAF9F6"/>
+  <g fill="#111827" font-family="sans-serif" font-size="18">
+    <text x="35" y="43" font-size="24" font-weight="bold">A second chance changes the victim</text>
+    <text x="35" y="89">Before E</text><text x="35" y="167">After E</text>
+    <g stroke="#1D4ED8" fill="#FFFFFF" stroke-width="2">
+      <rect x="177" y="60" width="160" height="52" rx="8"/><rect x="350" y="60" width="160" height="52" rx="8"/><rect x="523" y="60" width="160" height="52" rx="8"/>
+      <rect x="177" y="138" width="160" height="52" rx="8"/><rect x="350" y="138" width="160" height="52" rx="8"/><rect x="523" y="138" width="160" height="52" rx="8"/>
+    </g>
+    <text x="196" y="93">D · marked</text><text x="369" y="93">B · marked</text><text x="542" y="93">C · clear</text>
+    <text x="196" y="171">D · marked</text><text x="369" y="171">B · clear</text><text x="542" y="171">E · marked</text>
+    <text x="368" y="131" font-size="14">Hand starts at B</text><text x="196" y="213" font-size="14">Hand ends at D</text>
+  </g>
+</svg>

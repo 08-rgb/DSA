@@ -1,0 +1,262 @@
+{
+  "_meta": {
+    "project": "DSA Universe",
+    "schema_version": "1.0.0",
+    "generated_date": "2026-12-16",
+    "implementation_freedom_policy": "00_START_HERE/MASTER_PROJECT_SPECIFICATION.md#creative-and-implementation-freedom",
+    "license_note": "Original structured metadata; external URLs point to verified primary sources.",
+    "version": "v6-audit-continuation"
+  },
+  "prerequisites": [
+    {
+      "source": "TOP-MEMORY-HIERARCHY-001",
+      "target": "DS-ARRAY-001",
+      "reason": "Contiguous address stride and L1 cache locality explain array performance"
+    },
+    {
+      "source": "MATH-ASYMPTOTIC-001",
+      "target": "DS-ARRAY-001",
+      "reason": "Amortized potential analysis explains dynamic array resizing"
+    },
+    {
+      "source": "DS-ARRAY-001",
+      "target": "ALG-SEARCH-BINARY-001",
+      "reason": "Requires O(1) indexed midpoint access"
+    },
+    {
+      "source": "MATH-LOGARITHM-001",
+      "target": "ALG-SEARCH-BINARY-001",
+      "reason": "Halving search space yields floor(log2 n) + 1 probes"
+    },
+    {
+      "source": "DS-ARRAY-001",
+      "target": "DS-LINKED-LIST-001",
+      "reason": "Middle-insertion shift bottleneck motivates reference-linked nodes"
+    },
+    {
+      "source": "TOP-MEMORY-HIERARCHY-001",
+      "target": "DS-LINKED-LIST-001",
+      "reason": "Explains heap pointer overhead and cache misses"
+    },
+    {
+      "source": "DS-ARRAY-001",
+      "target": "DS-STACK-001",
+      "reason": "Arrays provide the standard backing buffer for stacks"
+    },
+    {
+      "source": "DS-ARRAY-001",
+      "target": "DS-QUEUE-001",
+      "reason": "Circular array buffers implement cache-friendly queues"
+    },
+    {
+      "source": "DS-ARRAY-001",
+      "target": "DS-HEAP-BINARY-001",
+      "reason": "Binary heaps store complete trees implicitly in arrays"
+    },
+    {
+      "source": "DS-STACK-001",
+      "target": "PARADIGM-RECURSION-001",
+      "reason": "Recursion executes via hardware call-stack frames"
+    },
+    {
+      "source": "MATH-INDUCTION-001",
+      "target": "PARADIGM-RECURSION-001",
+      "reason": "Recursive correctness mirrors mathematical induction"
+    },
+    {
+      "source": "PARADIGM-RECURSION-001",
+      "target": "PARADIGM-DP-001",
+      "reason": "DP eliminates overlapping subproblems in recursive decompositions"
+    },
+    {
+      "source": "PARADIGM-RECURSION-001",
+      "target": "DS-TREE-BINARY-001",
+      "reason": "Tree traversals and structural definitions are naturally recursive"
+    },
+    {
+      "source": "DS-TREE-BINARY-001",
+      "target": "DS-TREE-SEGMENT-001",
+      "reason": "Segment trees partition index intervals as binary trees"
+    },
+    {
+      "source": "DS-ARRAY-001",
+      "target": "DS-TREE-SEGMENT-001",
+      "reason": "Iterative segment trees map into 2n contiguous array slots"
+    },
+    {
+      "source": "DS-LINKED-LIST-001",
+      "target": "DS-GRAPH-001",
+      "reason": "Adjacency lists and pointer traversals ground graph representations"
+    },
+    {
+      "source": "DS-GRAPH-001",
+      "target": "ALG-GRAPH-DIJKSTRA-001",
+      "reason": "Operates on weighted directed/undirected graphs"
+    },
+    {
+      "source": "DS-HEAP-BINARY-001",
+      "target": "ALG-GRAPH-DIJKSTRA-001",
+      "reason": "Priority queue extracts closest unsettled vertex in O(log V)"
+    },
+    {
+      "source": "ALG-GRAPH-DIJKSTRA-001",
+      "target": "ALG-GRAPH-ASTAR-001",
+      "reason": "A* generalizes Dijkstra with an admissible heuristic h(n)"
+    },
+    {
+      "source": "DS-LINKED-LIST-001",
+      "target": "DS-SKIPLIST-001",
+      "reason": "Skip lists layer probabilistic express pointers atop linked lists"
+    },
+    {
+      "source": "DS-SKIPLIST-001",
+      "target": "AI-VEC-HNSW-001",
+      "reason": "HNSW borrows the multi-layer express hierarchy of skip lists"
+    },
+    {
+      "source": "DS-GRAPH-001",
+      "target": "AI-VEC-HNSW-001",
+      "reason": "Each HNSW layer is a navigable proximity graph"
+    },
+    {
+      "source": "TOP-MEMORY-HIERARCHY-001",
+      "target": "AI-ATTN-FLASH-001",
+      "reason": "FlashAttention optimizes GPU SRAM vs HBM I/O traffic"
+    },
+    {
+      "source": "MATH-LINALG-001",
+      "target": "AI-ATTN-FLASH-001",
+      "reason": "Scaled dot-product attention and online softmax rescaling"
+    },
+    {
+      "source": "TOP-OS-PAGING-001",
+      "target": "AI-LLM-PAGEDATTN-001",
+      "reason": "PagedAttention adapts OS virtual memory block tables to KV caches"
+    },
+    {
+      "source": "MATH-INDUCTION-001",
+      "target": "MATH-CONGRUENCE-001",
+      "reason": "Connects the unit to its foundational mechanism."
+    },
+    {
+      "source": "MATH-LINALG-001",
+      "target": "MATH-CONVOLUTION-001",
+      "reason": "Connects the unit to its foundational mechanism."
+    },
+    {
+      "source": "MATH-LINALG-001",
+      "target": "MATH-ORIENTATION-001",
+      "reason": "Connects the unit to its foundational mechanism."
+    },
+    {
+      "source": "MATH-LOGARITHM-001",
+      "target": "MATH-BISECTION-ROOT-001",
+      "reason": "Connects the unit to its foundational mechanism."
+    },
+    {
+      "source": "MATH-DISCRETE-001",
+      "target": "MATH-REDUCTION-DIRECTION-001",
+      "reason": "Connects the unit to its foundational mechanism."
+    },
+    {
+      "source": "TOP-OS-PAGING-001",
+      "target": "SYS-CACHE-CLOCK-001",
+      "reason": "Connects the unit to its foundational mechanism."
+    },
+    {
+      "source": "TOP-DB-INDEXING-001",
+      "target": "SYS-QUERY-SUBSETS-001",
+      "reason": "Connects the unit to its foundational mechanism."
+    },
+    {
+      "source": "DS-GRAPH-001",
+      "target": "SYS-SSA-MERGE-001",
+      "reason": "Connects the unit to its foundational mechanism."
+    },
+    {
+      "source": "DS-GRAPH-001",
+      "target": "AI-SEARCH-ASTAR-001",
+      "reason": "Connects the unit to its foundational mechanism."
+    },
+    {
+      "source": "MATH-LINALG-001",
+      "target": "AI-VEC-EXACT-TOPK-001",
+      "reason": "Connects the unit to its foundational mechanism."
+    },
+    {
+      "source": "PARADIGM-RECURSION-001",
+      "target": "AI-GPU-TREE-REDUCTION-001",
+      "reason": "Connects the unit to its foundational mechanism."
+    },
+    {
+      "source": "AI-ATTN-FLASH-001",
+      "target": "AI-ATTN-GROUPS-001",
+      "reason": "Connects the unit to its foundational mechanism."
+    },
+    {
+      "source": "PARADIGM-DP-001",
+      "target": "SPEC-ALIGN-LOCAL-001",
+      "reason": "Connects the unit to its foundational mechanism."
+    },
+    {
+      "source": "MATH-ORIENTATION-001",
+      "target": "SPEC-BVH-SAH-001",
+      "reason": "Connects the unit to its foundational mechanism."
+    },
+    {
+      "source": "MATH-CONGRUENCE-001",
+      "target": "MATH-PRIME-SIEVE-001",
+      "reason": "Earlier model supplies notation and a reusable invariant."
+    },
+    {
+      "source": "MATH-CONGRUENCE-001",
+      "target": "MATH-PRIME-U64-001",
+      "reason": "Earlier model supplies notation and a reusable invariant."
+    },
+    {
+      "source": "MATH-PRIME-U64-001",
+      "target": "MATH-FIELD-ROOT-001",
+      "reason": "Earlier model supplies notation and a reusable invariant."
+    },
+    {
+      "source": "MATH-CONVOLUTION-001",
+      "target": "MATH-COMPLEX-FFT-001",
+      "reason": "Earlier model supplies notation and a reusable invariant."
+    },
+    {
+      "source": "MATH-CONVOLUTION-001",
+      "target": "MATH-SUBSET-ZETA-001",
+      "reason": "Earlier model supplies notation and a reusable invariant."
+    },
+    {
+      "source": "MATH-LINALG-001",
+      "target": "MATH-SPD-CG-001",
+      "reason": "Earlier model supplies notation and a reusable invariant."
+    },
+    {
+      "source": "MATH-ORIENTATION-001",
+      "target": "MATH-SEGMENT-PREDICATE-001",
+      "reason": "Earlier model supplies notation and a reusable invariant."
+    },
+    {
+      "source": "MATH-REDUCTION-DIRECTION-001",
+      "target": "MATH-DUAL-CERTIFICATE-001",
+      "reason": "Earlier model supplies notation and a reusable invariant."
+    },
+    {
+      "source": "MATH-BISECTION-ROOT-001",
+      "target": "AI-LOGISTIC-LOSS-001",
+      "reason": "Earlier model supplies notation and a reusable invariant."
+    },
+    {
+      "source": "PARADIGM-DP-001",
+      "target": "AI-BELLMAN-OPERATOR-001",
+      "reason": "Earlier model supplies notation and a reusable invariant."
+    },
+    {
+      "source": "SPEC-ALIGN-LOCAL-001",
+      "target": "SPEC-BWT-REFERENCE-001",
+      "reason": "Introduces the text search and alphabet model used in the companion index discussion."
+    }
+  ]
+}

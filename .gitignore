@@ -1,0 +1,12 @@
+# Python bytecode / test artifacts
+__pycache__/
+*.py[cod]
+
+# OS / editor noise
+.DS_Store
+*.swp
+
+# Secrets must never enter the archive (AGENTS.md)
+.env
+.env.*
+*.pem

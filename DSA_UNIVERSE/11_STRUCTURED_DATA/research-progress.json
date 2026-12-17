@@ -1,0 +1,628 @@
+{
+  "_meta": {
+    "status": "incomplete_checkpoint",
+    "version": "v6-audit-continuation",
+    "phases": {
+      "A": "partial_reaudit",
+      "B": "partial_reaudit",
+      "C": "partial_reaudit",
+      "D": "partial_reaudit",
+      "E": "partial_reaudit",
+      "F": "partial_reaudit",
+      "G": "partial",
+      "H": "partial",
+      "I": "partial",
+      "J": "partial",
+      "V6": "partial_audit"
+    },
+    "legacy_note": "Inherited topics have conservative maturity and exact-code evidence reconciliation in topics.json."
+  },
+  "units": [
+    {
+      "id": "MATH-CONGRUENCE-001",
+      "phase": "G",
+      "version": "V4",
+      "maturity_level": 4,
+      "research_status": "partially_authored",
+      "source_verification": "scoped_sections",
+      "math_verification": "author_review_with_local_examples",
+      "code_verification": "verified_executed",
+      "code_ids": [
+        "PY-CRT-001"
+      ],
+      "design_verification": "specified_unimplemented",
+      "dependencies": [
+        "MATH-INDUCTION-001"
+      ],
+      "files": [
+        "03_EDUCATIONAL_CONTENT/RESEARCH_CONTINUATION/NUMBER_THEORY.md",
+        "08_INTERACTIVE_EXPERIENCES/RESEARCH_LABS.md"
+      ],
+      "checkpoint": "v6-audit-continuation",
+      "remaining_work": "Prime algorithms, continued fractions and exact proofs by variant",
+      "next_action": "Prime algorithms, continued fractions and exact proofs by variant"
+    },
+    {
+      "id": "MATH-CONVOLUTION-001",
+      "phase": "G",
+      "version": "V4",
+      "maturity_level": 4,
+      "research_status": "partially_authored",
+      "source_verification": "scoped_sections",
+      "math_verification": "author_review_with_local_examples",
+      "code_verification": "verified_executed",
+      "code_ids": [
+        "PY-NTT-001"
+      ],
+      "design_verification": "specified_unimplemented",
+      "dependencies": [
+        "MATH-LINALG-001"
+      ],
+      "files": [
+        "03_EDUCATIONAL_CONTENT/RESEARCH_CONTINUATION/POLYNOMIALS_AND_GEOMETRY.md",
+        "08_INTERACTIVE_EXPERIENCES/RESEARCH_LABS.md"
+      ],
+      "checkpoint": "v6-audit-continuation",
+      "remaining_work": "Complex FFT, subset transforms and root proofs with independently sourced records",
+      "next_action": "Complex FFT, subset transforms and root proofs with independently sourced records"
+    },
+    {
+      "id": "MATH-ORIENTATION-001",
+      "phase": "G",
+      "version": "V4",
+      "maturity_level": 4,
+      "research_status": "partially_authored",
+      "source_verification": "scoped_sections",
+      "math_verification": "author_review_with_local_examples",
+      "code_verification": "verified_executed",
+      "code_ids": [
+        "PY-HULL-001"
+      ],
+      "design_verification": "specified_unimplemented",
+      "dependencies": [
+        "MATH-LINALG-001"
+      ],
+      "files": [
+        "03_EDUCATIONAL_CONTENT/RESEARCH_CONTINUATION/POLYNOMIALS_AND_GEOMETRY.md",
+        "08_INTERACTIVE_EXPERIENCES/RESEARCH_LABS.md"
+      ],
+      "checkpoint": "v6-audit-continuation",
+      "remaining_work": "Degeneracy-aware sweep, calipers, half-plane intersection and robust predicate APIs",
+      "next_action": "Degeneracy-aware sweep, calipers, half-plane intersection and robust predicate APIs"
+    },
+    {
+      "id": "MATH-BISECTION-ROOT-001",
+      "phase": "G",
+      "version": "V4",
+      "maturity_level": 4,
+      "research_status": "partially_authored",
+      "source_verification": "scoped_sections",
+      "math_verification": "author_review_with_local_examples",
+      "code_verification": "verified_executed",
+      "code_ids": [
+        "PY-BRACKET-001"
+      ],
+      "design_verification": "specified_unimplemented",
+      "dependencies": [
+        "MATH-LOGARITHM-001"
+      ],
+      "files": [
+        "03_EDUCATIONAL_CONTENT/RESEARCH_CONTINUATION/NUMERICS_AND_COMPLEXITY.md",
+        "08_INTERACTIVE_EXPERIENCES/RESEARCH_LABS.md"
+      ],
+      "checkpoint": "v6-audit-continuation",
+      "remaining_work": "Linear algebra, optimization and numerical method units",
+      "next_action": "Linear algebra, optimization and numerical method units"
+    },
+    {
+      "id": "MATH-REDUCTION-DIRECTION-001",
+      "phase": "G",
+      "version": "V4",
+      "maturity_level": 4,
+      "research_status": "partially_authored",
+      "source_verification": "pending",
+      "math_verification": "author_review_with_local_examples",
+      "code_verification": "verification_pending",
+      "code_ids": [],
+      "design_verification": "specified_unimplemented",
+      "dependencies": [
+        "MATH-DISCRETE-001"
+      ],
+      "files": [
+        "03_EDUCATIONAL_CONTENT/RESEARCH_CONTINUATION/NUMERICS_AND_COMPLEXITY.md",
+        "08_INTERACTIVE_EXPERIENCES/RESEARCH_LABS.md"
+      ],
+      "checkpoint": "v6-audit-continuation",
+      "remaining_work": "Primary sources, probabilistic classes, PCP and communication proofs",
+      "next_action": "Primary sources, probabilistic classes, PCP and communication proofs"
+    },
+    {
+      "id": "SYS-CACHE-CLOCK-001",
+      "phase": "H",
+      "version": "V4",
+      "maturity_level": 4,
+      "research_status": "partially_authored",
+      "source_verification": "scoped_sections",
+      "math_verification": "author_review_with_local_examples",
+      "code_verification": "verified_executed",
+      "code_ids": [
+        "PY-CLOCK-001"
+      ],
+      "design_verification": "specified_unimplemented",
+      "dependencies": [
+        "TOP-OS-PAGING-001"
+      ],
+      "files": [
+        "03_EDUCATIONAL_CONTENT/RESEARCH_CONTINUATION/SYSTEMS_STATE.md",
+        "08_INTERACTIVE_EXPERIENCES/RESEARCH_LABS.md"
+      ],
+      "checkpoint": "v6-audit-continuation",
+      "remaining_work": "Fixed-release kernel memory-management case, traces and sibling replacement policies",
+      "next_action": "Fixed-release kernel memory-management case, traces and sibling replacement policies"
+    },
+    {
+      "id": "SYS-QUERY-SUBSETS-001",
+      "phase": "H",
+      "version": "V6-pass",
+      "maturity_level": 4,
+      "research_status": "partially_authored",
+      "source_verification": "scoped_sections",
+      "math_verification": "author_review_with_local_examples",
+      "code_verification": "verified_executed",
+      "code_ids": [
+        "PY-LEFT-DEEP-JOIN-001"
+      ],
+      "design_verification": "specified_unimplemented",
+      "dependencies": [
+        "TOP-DB-INDEXING-001"
+      ],
+      "files": [
+        "03_EDUCATIONAL_CONTENT/RESEARCH_CONTINUATION/SYSTEMS_STATE.md",
+        "08_INTERACTIVE_EXPERIENCES/RESEARCH_LABS.md",
+        "03_EDUCATIONAL_CONTENT/RESEARCH_CONTINUATION/PLANS_AND_LIVENESS.md",
+        "08_INTERACTIVE_EXPERIENCES/V6_LAB_CONTRACTS.md"
+      ],
+      "checkpoint": "v6-audit-continuation",
+      "remaining_work": "Larger optimizer/physical-property cases remain.",
+      "next_action": "Larger optimizer/physical-property cases remain."
+    },
+    {
+      "id": "SYS-SSA-MERGE-001",
+      "phase": "H",
+      "version": "V6-pass",
+      "maturity_level": 4,
+      "research_status": "partially_authored",
+      "source_verification": "scoped_sections",
+      "math_verification": "author_review_with_local_examples",
+      "code_verification": "verified_executed",
+      "code_ids": [
+        "PY-PHI-LIVENESS-001"
+      ],
+      "design_verification": "specified_unimplemented",
+      "dependencies": [
+        "DS-GRAPH-001"
+      ],
+      "files": [
+        "03_EDUCATIONAL_CONTENT/RESEARCH_CONTINUATION/SYSTEMS_STATE.md",
+        "08_INTERACTIVE_EXPERIENCES/RESEARCH_LABS.md",
+        "03_EDUCATIONAL_CONTENT/RESEARCH_CONTINUATION/PLANS_AND_LIVENESS.md",
+        "08_INTERACTIVE_EXPERIENCES/V6_LAB_CONTRACTS.md"
+      ],
+      "checkpoint": "v6-audit-continuation",
+      "remaining_work": "Run a pinned compiler IR exercise; current test is a reference solver.",
+      "next_action": "Run a pinned compiler IR exercise; current test is a reference solver."
+    },
+    {
+      "id": "AI-SEARCH-ASTAR-001",
+      "phase": "I",
+      "version": "V5",
+      "maturity_level": 4,
+      "research_status": "partially_authored",
+      "source_verification": "scoped_sections",
+      "math_verification": "author_review_with_local_examples",
+      "code_verification": "verified_executed",
+      "code_ids": [
+        "PY-ASTAR-001"
+      ],
+      "design_verification": "specified_unimplemented",
+      "dependencies": [
+        "DS-GRAPH-001"
+      ],
+      "files": [
+        "03_EDUCATIONAL_CONTENT/RESEARCH_CONTINUATION/AI_INDEXING_AND_SEARCH.md",
+        "08_INTERACTIVE_EXPERIENCES/RESEARCH_LABS.md"
+      ],
+      "checkpoint": "v6-audit-continuation",
+      "remaining_work": "Path versions, additional primary evidence and search variants",
+      "next_action": "Path versions, additional primary evidence and search variants"
+    },
+    {
+      "id": "AI-VEC-EXACT-TOPK-001",
+      "phase": "I",
+      "version": "V6-pass",
+      "maturity_level": 4,
+      "research_status": "partially_authored",
+      "source_verification": "scoped_sections",
+      "math_verification": "author_review_with_local_examples",
+      "code_verification": "verified_executed",
+      "code_ids": [
+        "PY-EXACT-FILTERED-TOPK-001"
+      ],
+      "design_verification": "specified_unimplemented",
+      "dependencies": [
+        "MATH-LINALG-001"
+      ],
+      "files": [
+        "03_EDUCATIONAL_CONTENT/RESEARCH_CONTINUATION/AI_INDEXING_AND_SEARCH.md",
+        "08_INTERACTIVE_EXPERIENCES/RESEARCH_LABS.md",
+        "03_EDUCATIONAL_CONTENT/RESEARCH_CONTINUATION/RETRIEVAL_AND_ATTENTION_ORACLES.md",
+        "08_INTERACTIVE_EXPERIENCES/V6_LAB_CONTRACTS.md"
+      ],
+      "checkpoint": "v6-audit-continuation",
+      "remaining_work": "Compare a maintained ANN implementation on a declared benchmark.",
+      "next_action": "Compare a maintained ANN implementation on a declared benchmark."
+    },
+    {
+      "id": "AI-GPU-TREE-REDUCTION-001",
+      "phase": "I",
+      "version": "V5",
+      "maturity_level": 4,
+      "research_status": "partially_authored",
+      "source_verification": "scoped_sections",
+      "math_verification": "author_review_with_local_examples",
+      "code_verification": "verified_executed",
+      "code_ids": [
+        "PY-REDUCE-001"
+      ],
+      "design_verification": "specified_unimplemented",
+      "dependencies": [
+        "PARADIGM-RECURSION-001"
+      ],
+      "files": [
+        "03_EDUCATIONAL_CONTENT/RESEARCH_CONTINUATION/AI_COMPUTE.md",
+        "08_INTERACTIVE_EXPERIENCES/RESEARCH_LABS.md"
+      ],
+      "checkpoint": "v6-audit-continuation",
+      "remaining_work": "Run GPU kernels and complete scans, tiling, precision and bandwidth investigation",
+      "next_action": "Run GPU kernels and complete scans, tiling, precision and bandwidth investigation"
+    },
+    {
+      "id": "AI-ATTN-GROUPS-001",
+      "phase": "I",
+      "version": "V6-pass",
+      "maturity_level": 4,
+      "research_status": "partially_authored",
+      "source_verification": "scoped_sections",
+      "math_verification": "author_review_with_local_examples",
+      "code_verification": "verified_executed",
+      "code_ids": [
+        "PY-GROUPED-ATTENTION-001"
+      ],
+      "design_verification": "specified_unimplemented",
+      "dependencies": [
+        "AI-ATTN-FLASH-001"
+      ],
+      "files": [
+        "03_EDUCATIONAL_CONTENT/RESEARCH_CONTINUATION/AI_COMPUTE.md",
+        "08_INTERACTIVE_EXPERIENCES/RESEARCH_LABS.md",
+        "03_EDUCATIONAL_CONTENT/RESEARCH_CONTINUATION/RETRIEVAL_AND_ATTENTION_ORACLES.md",
+        "08_INTERACTIVE_EXPERIENCES/V6_LAB_CONTRACTS.md"
+      ],
+      "checkpoint": "v6-audit-continuation",
+      "remaining_work": "GPU and mixed-precision validation remain.",
+      "next_action": "GPU and mixed-precision validation remain."
+    },
+    {
+      "id": "SPEC-ALIGN-LOCAL-001",
+      "phase": "J",
+      "version": "V6-pass",
+      "maturity_level": 4,
+      "research_status": "partially_authored",
+      "source_verification": "scoped_sections",
+      "math_verification": "author_review_with_local_examples",
+      "code_verification": "verified_executed",
+      "code_ids": [
+        "PY-LOCAL-ALIGN-001",
+        "PY-AFFINE-LOCAL-TRACE-001"
+      ],
+      "design_verification": "specified_unimplemented",
+      "dependencies": [
+        "PARADIGM-DP-001"
+      ],
+      "files": [
+        "03_EDUCATIONAL_CONTENT/RESEARCH_CONTINUATION/SPECIALIZED_ALGORITHMS.md",
+        "08_INTERACTIVE_EXPERIENCES/RESEARCH_LABS.md",
+        "03_EDUCATIONAL_CONTENT/RESEARCH_CONTINUATION/TRACEBACK_AND_BOUNDING_VOLUMES.md",
+        "08_INTERACTIVE_EXPERIENCES/V6_LAB_CONTRACTS.md"
+      ],
+      "checkpoint": "v6-audit-continuation",
+      "remaining_work": "Global alignment implementation and reference-library cross-check remain.",
+      "next_action": "Global alignment implementation and reference-library cross-check remain."
+    },
+    {
+      "id": "SPEC-BVH-SAH-001",
+      "phase": "J",
+      "version": "V6-pass",
+      "maturity_level": 4,
+      "research_status": "partially_authored",
+      "source_verification": "scoped_sections",
+      "math_verification": "author_review_with_local_examples",
+      "code_verification": "verified_executed",
+      "code_ids": [
+        "PY-BOX-BVH-001"
+      ],
+      "design_verification": "specified_unimplemented",
+      "dependencies": [
+        "MATH-ORIENTATION-001"
+      ],
+      "files": [
+        "03_EDUCATIONAL_CONTENT/RESEARCH_CONTINUATION/SPECIALIZED_ALGORITHMS.md",
+        "08_INTERACTIVE_EXPERIENCES/RESEARCH_LABS.md",
+        "03_EDUCATIONAL_CONTENT/RESEARCH_CONTINUATION/TRACEBACK_AND_BOUNDING_VOLUMES.md",
+        "08_INTERACTIVE_EXPERIENCES/V6_LAB_CONTRACTS.md"
+      ],
+      "checkpoint": "v6-audit-continuation",
+      "remaining_work": "SAH builder and triangle intersector remain.",
+      "next_action": "SAH builder and triangle intersector remain."
+    },
+    {
+      "id": "MATH-PRIME-SIEVE-001",
+      "phase": "G",
+      "version": "V6-pass",
+      "maturity_level": 4,
+      "research_status": "partially_authored",
+      "source_verification": "pending",
+      "math_verification": "author_review_with_local_examples",
+      "code_verification": "verified_executed",
+      "code_ids": [
+        "PY-LINEAR-SIEVE-001",
+        "PY-SEGMENTED-SIEVE-001"
+      ],
+      "design_verification": "specified_unimplemented",
+      "dependencies": [
+        "MATH-CONGRUENCE-001"
+      ],
+      "files": [
+        "03_EDUCATIONAL_CONTENT/RESEARCH_CONTINUATION/PRIMES_AND_FINITE_FIELDS.md",
+        "08_INTERACTIVE_EXPERIENCES/V6_LAB_CONTRACTS.md"
+      ],
+      "checkpoint": "v6-audit-continuation",
+      "remaining_work": "Larger segmented stress tests and source provenance for sieve variants.",
+      "next_action": "Larger segmented stress tests and source provenance for sieve variants."
+    },
+    {
+      "id": "MATH-PRIME-U64-001",
+      "phase": "G",
+      "version": "V6-pass",
+      "maturity_level": 4,
+      "research_status": "partially_authored",
+      "source_verification": "scoped_sections",
+      "math_verification": "author_review_with_local_examples",
+      "code_verification": "verified_executed",
+      "code_ids": [
+        "PY-MILLER-RABIN-U64-001"
+      ],
+      "design_verification": "specified_unimplemented",
+      "dependencies": [
+        "MATH-CONGRUENCE-001"
+      ],
+      "files": [
+        "03_EDUCATIONAL_CONTENT/RESEARCH_CONTINUATION/PRIMES_AND_FINITE_FIELDS.md",
+        "08_INTERACTIVE_EXPERIENCES/V6_LAB_CONTRACTS.md"
+      ],
+      "checkpoint": "v6-audit-continuation",
+      "remaining_work": "Primary verification of the computational seven-base bound.",
+      "next_action": "Primary verification of the computational seven-base bound."
+    },
+    {
+      "id": "MATH-FIELD-ROOT-001",
+      "phase": "G",
+      "version": "V6-pass",
+      "maturity_level": 4,
+      "research_status": "partially_authored",
+      "source_verification": "scoped_sections",
+      "math_verification": "author_review_with_local_examples",
+      "code_verification": "verified_executed",
+      "code_ids": [
+        "PY-TONELLI-SHANKS-001"
+      ],
+      "design_verification": "specified_unimplemented",
+      "dependencies": [
+        "MATH-PRIME-U64-001"
+      ],
+      "files": [
+        "03_EDUCATIONAL_CONTENT/RESEARCH_CONTINUATION/PRIMES_AND_FINITE_FIELDS.md",
+        "08_INTERACTIVE_EXPERIENCES/V6_LAB_CONTRACTS.md"
+      ],
+      "checkpoint": "v6-audit-continuation",
+      "remaining_work": "Independent large-field reference differential and contributor history.",
+      "next_action": "Independent large-field reference differential and contributor history."
+    },
+    {
+      "id": "MATH-COMPLEX-FFT-001",
+      "phase": "G",
+      "version": "V6-pass",
+      "maturity_level": 4,
+      "research_status": "partially_authored",
+      "source_verification": "scoped_sections",
+      "math_verification": "author_review_with_local_examples",
+      "code_verification": "verified_executed",
+      "code_ids": [
+        "PY-RADIX2-FFT-001"
+      ],
+      "design_verification": "specified_unimplemented",
+      "dependencies": [
+        "MATH-CONVOLUTION-001"
+      ],
+      "files": [
+        "03_EDUCATIONAL_CONTENT/RESEARCH_CONTINUATION/TRANSFORMS_AND_LINEAR_SYSTEMS.md",
+        "08_INTERACTIVE_EXPERIENCES/V6_LAB_CONTRACTS.md"
+      ],
+      "checkpoint": "v6-audit-continuation",
+      "remaining_work": "Mixed-radix and numerical error experiments.",
+      "next_action": "Mixed-radix and numerical error experiments."
+    },
+    {
+      "id": "MATH-SUBSET-ZETA-001",
+      "phase": "G",
+      "version": "V6-pass",
+      "maturity_level": 4,
+      "research_status": "partially_authored",
+      "source_verification": "pending",
+      "math_verification": "author_review_with_local_examples",
+      "code_verification": "verified_executed",
+      "code_ids": [
+        "PY-SUBSET-ZETA-001"
+      ],
+      "design_verification": "specified_unimplemented",
+      "dependencies": [
+        "MATH-CONVOLUTION-001"
+      ],
+      "files": [
+        "03_EDUCATIONAL_CONTENT/RESEARCH_CONTINUATION/TRANSFORMS_AND_LINEAR_SYSTEMS.md",
+        "08_INTERACTIVE_EXPERIENCES/V6_LAB_CONTRACTS.md"
+      ],
+      "checkpoint": "v6-audit-continuation",
+      "remaining_work": "Canonical XOR transform code and modular contract.",
+      "next_action": "Canonical XOR transform code and modular contract."
+    },
+    {
+      "id": "MATH-SPD-CG-001",
+      "phase": "G",
+      "version": "V6-pass",
+      "maturity_level": 4,
+      "research_status": "partially_authored",
+      "source_verification": "scoped_sections",
+      "math_verification": "author_review_with_local_examples",
+      "code_verification": "verification_pending",
+      "code_ids": [],
+      "design_verification": "specified_unimplemented",
+      "dependencies": [
+        "MATH-LINALG-001"
+      ],
+      "files": [
+        "03_EDUCATIONAL_CONTENT/RESEARCH_CONTINUATION/TRANSFORMS_AND_LINEAR_SYSTEMS.md",
+        "08_INTERACTIVE_EXPERIENCES/V6_LAB_CONTRACTS.md"
+      ],
+      "checkpoint": "v6-audit-continuation",
+      "remaining_work": "Executable sparse solver and stability fixtures.",
+      "next_action": "Executable sparse solver and stability fixtures."
+    },
+    {
+      "id": "MATH-SEGMENT-PREDICATE-001",
+      "phase": "G",
+      "version": "V6-pass",
+      "maturity_level": 4,
+      "research_status": "partially_authored",
+      "source_verification": "scoped_sections",
+      "math_verification": "author_review_with_local_examples",
+      "code_verification": "verified_executed",
+      "code_ids": [
+        "PY-SEGMENT-INTERSECTION-001"
+      ],
+      "design_verification": "specified_unimplemented",
+      "dependencies": [
+        "MATH-ORIENTATION-001"
+      ],
+      "files": [
+        "03_EDUCATIONAL_CONTENT/RESEARCH_CONTINUATION/GEOMETRY_OPTIMIZATION_AND_CERTIFICATES.md",
+        "08_INTERACTIVE_EXPERIENCES/V6_LAB_CONTRACTS.md"
+      ],
+      "checkpoint": "v6-audit-continuation",
+      "remaining_work": "Independent rational construction oracle and sweep degeneracy cases.",
+      "next_action": "Independent rational construction oracle and sweep degeneracy cases."
+    },
+    {
+      "id": "MATH-DUAL-CERTIFICATE-001",
+      "phase": "G",
+      "version": "V6-pass",
+      "maturity_level": 4,
+      "research_status": "partially_authored",
+      "source_verification": "pending",
+      "math_verification": "author_review_with_local_examples",
+      "code_verification": "verification_pending",
+      "code_ids": [],
+      "design_verification": "specified_unimplemented",
+      "dependencies": [
+        "MATH-REDUCTION-DIRECTION-001"
+      ],
+      "files": [
+        "03_EDUCATIONAL_CONTENT/RESEARCH_CONTINUATION/GEOMETRY_OPTIMIZATION_AND_CERTIFICATES.md",
+        "08_INTERACTIVE_EXPERIENCES/V6_LAB_CONTRACTS.md"
+      ],
+      "checkpoint": "v6-audit-continuation",
+      "remaining_work": "Pin theoretical sources and implement a solver trace.",
+      "next_action": "Pin theoretical sources and implement a solver trace."
+    },
+    {
+      "id": "AI-LOGISTIC-LOSS-001",
+      "phase": "I",
+      "version": "V6-pass",
+      "maturity_level": 4,
+      "research_status": "partially_authored",
+      "source_verification": "pending",
+      "math_verification": "author_review_with_local_examples",
+      "code_verification": "verified_executed",
+      "code_ids": [
+        "PY-STABLE-LOGISTIC-001"
+      ],
+      "design_verification": "specified_unimplemented",
+      "dependencies": [
+        "MATH-BISECTION-ROOT-001"
+      ],
+      "files": [
+        "03_EDUCATIONAL_CONTENT/RESEARCH_CONTINUATION/LEARNING_AND_DECISIONS.md",
+        "08_INTERACTIVE_EXPERIENCES/V6_LAB_CONTRACTS.md"
+      ],
+      "checkpoint": "v6-audit-continuation",
+      "remaining_work": "Model-fitting and calibration experiments and official framework evidence.",
+      "next_action": "Model-fitting and calibration experiments and official framework evidence."
+    },
+    {
+      "id": "AI-BELLMAN-OPERATOR-001",
+      "phase": "I",
+      "version": "V6-pass",
+      "maturity_level": 4,
+      "research_status": "partially_authored",
+      "source_verification": "pending",
+      "math_verification": "author_review_with_local_examples",
+      "code_verification": "verification_pending",
+      "code_ids": [],
+      "design_verification": "specified_unimplemented",
+      "dependencies": [
+        "PARADIGM-DP-001"
+      ],
+      "files": [
+        "03_EDUCATIONAL_CONTENT/RESEARCH_CONTINUATION/LEARNING_AND_DECISIONS.md",
+        "08_INTERACTIVE_EXPERIENCES/V6_LAB_CONTRACTS.md"
+      ],
+      "checkpoint": "v6-audit-continuation",
+      "remaining_work": "Executable reference iteration and convergence case study.",
+      "next_action": "Executable reference iteration and convergence case study."
+    },
+    {
+      "id": "SPEC-BWT-REFERENCE-001",
+      "phase": "J",
+      "version": "V6-pass",
+      "maturity_level": 4,
+      "research_status": "partially_authored",
+      "source_verification": "scoped_sections",
+      "math_verification": "author_review_with_local_examples",
+      "code_verification": "verified_executed",
+      "code_ids": [
+        "PY-BWT-REFERENCE-001"
+      ],
+      "design_verification": "specified_unimplemented",
+      "dependencies": [
+        "SPEC-ALIGN-LOCAL-001"
+      ],
+      "files": [
+        "03_EDUCATIONAL_CONTENT/RESEARCH_CONTINUATION/COMPRESSION_AND_STATE_ESTIMATION.md",
+        "08_INTERACTIVE_EXPERIENCES/V6_LAB_CONTRACTS.md"
+      ],
+      "checkpoint": "v6-audit-continuation",
+      "remaining_work": "Suffix-array builder, rank/select benchmarks, and codec interoperability.",
+      "next_action": "Implement an exact rank-based search and compare against naive string search."
+    }
+  ]
+}

@@ -1,0 +1,107 @@
+{
+  "_meta": {
+    "project": "DSA Universe",
+    "schema_version": "1.0.0",
+    "generated_date": "2026-12-16",
+    "implementation_freedom_policy": "00_START_HERE/MASTER_PROJECT_SPECIFICATION.md#creative-and-implementation-freedom",
+    "license_note": "Original structured metadata; external URLs point to verified primary sources."
+  },
+  "people": [
+    {
+      "id": "PPL-DIJKSTRA-001",
+      "name": "Edsger W. Dijkstra",
+      "documented_contributions": [
+        "Shortest path & MST (1959)",
+        "Concurrent programming & semaphores (1965)"
+      ],
+      "sources": [
+        "SRC-PAPER-DIJKSTRA-1959"
+      ]
+    },
+    {
+      "id": "PPL-HOARE-001",
+      "name": "C. A. R. Hoare",
+      "documented_contributions": [
+        "Quicksort & Hoare partitioning (1961/1962)"
+      ],
+      "sources": [
+        "SRC-PAPER-HOARE-1962"
+      ]
+    },
+    {
+      "id": "PPL-TARJAN-001",
+      "name": "Robert E. Tarjan",
+      "documented_contributions": [
+        "DFS SCC/biconnectivity (1972)",
+        "Splay Trees (1985)",
+        "Fibonacci Heaps (1987)"
+      ],
+      "sources": [
+        "SRC-PAPER-TARJAN-1972",
+        "SRC-PAPER-SLEATOR-1985",
+        "SRC-PAPER-FREDMAN-1987"
+      ]
+    },
+    {
+      "id": "PPL-KNUTH-001",
+      "name": "Donald E. Knuth",
+      "documented_contributions": [
+        "The Art of Computer Programming",
+        "KMP String Matching (1977)"
+      ],
+      "sources": [
+        "SRC-PAPER-KMP-1977"
+      ]
+    },
+    {
+      "id": "PPL-STANCLIFF-001",
+      "name": "Matt Stancliff",
+      "documented_contributions": [
+        "Original author of Redis quicklist.c (2014)"
+      ],
+      "sources": [
+        "SRC-REPO-REDIS-QL"
+      ]
+    },
+    {
+      "id": "PPL-PETERS-001",
+      "name": "Tim Peters",
+      "documented_contributions": [
+        "Creator of TimSort (CPython listsort.txt)"
+      ],
+      "sources": [
+        "SRC-REPO-CPYTHON-SORT"
+      ]
+    },
+    {
+      "id": "PPL-DAO-001",
+      "name": "Tri Dao",
+      "documented_contributions": [
+        "Lead author of FlashAttention (NeurIPS 2022)"
+      ],
+      "sources": [
+        "SRC-PAPER-FLASHATTN-2022"
+      ]
+    },
+    {
+      "id": "PPL-KWON-001",
+      "name": "Woosuk Kwon",
+      "documented_contributions": [
+        "Lead author of PagedAttention & vLLM (SOSP 2023)"
+      ],
+      "sources": [
+        "SRC-PAPER-PAGEDATTN-2023"
+      ]
+    },
+    {
+      "id": "PPL-MALKOV-001",
+      "name": "Yu. A. Malkov",
+      "documented_contributions": [
+        "Co-author of HNSW vector search graphs"
+      ],
+      "sources": [
+        "SRC-PAPER-HNSW-2018"
+      ]
+    }
+  ]
+}

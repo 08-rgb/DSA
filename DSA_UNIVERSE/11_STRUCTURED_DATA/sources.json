@@ -1,0 +1,1269 @@
+{
+  "_meta": {
+    "project": "DSA Universe",
+    "schema_version": "1.0.0",
+    "generated_date": "2026-12-16",
+    "implementation_freedom_policy": "00_START_HERE/MASTER_PROJECT_SPECIFICATION.md#creative-and-implementation-freedom",
+    "license_note": "Original metadata and pointers to external references. Individual evidence statuses control use.",
+    "version": "10.0",
+    "updated": "2026-12-16"
+  },
+  "sources": [
+    {
+      "id": "SRC-PAPER-DIJKSTRA-1959",
+      "type": "paper",
+      "title": "A Note on Two Problems in Connexion with Graphs",
+      "authors": [
+        "Edsger W. Dijkstra"
+      ],
+      "year": 1959,
+      "venue": "Numerische Mathematik 1, pp. 269-271",
+      "url": "https://ir.cwi.nl/pub/9256/9256D.pdf",
+      "verification_status": "verified_open_pdf"
+    },
+    {
+      "id": "SRC-PAPER-HOARE-1962",
+      "type": "paper",
+      "title": "Quicksort",
+      "authors": [
+        "C. A. R. Hoare"
+      ],
+      "year": 1962,
+      "venue": "The Computer Journal 5(1), pp. 10-16",
+      "url": "https://academic.oup.com/comjnl/article-abstract/5/1/10/395338",
+      "verification_status": "verified_abstract_and_pdf"
+    },
+    {
+      "id": "SRC-PAPER-HART-1968",
+      "type": "paper",
+      "title": "A Formal Basis for the Heuristic Determination of Minimum Cost Paths",
+      "authors": [
+        "Peter E. Hart",
+        "Nils J. Nilsson",
+        "Bertram Raphael"
+      ],
+      "year": 1968,
+      "venue": "IEEE Trans. Systems Science and Cybernetics 4(2)",
+      "url": "https://ai.stanford.edu/~nilsson/OnlinePubs-Nils/PublishedPapers/astar.pdf",
+      "verification_status": "verified_open_pdf"
+    },
+    {
+      "id": "SRC-PAPER-BLOOM-1970",
+      "type": "paper",
+      "title": "Space/Time Trade-offs in Hash Coding with Allowable Errors",
+      "authors": [
+        "Burton H. Bloom"
+      ],
+      "year": 1970,
+      "venue": "Communications of the ACM 13(7), pp. 422-426",
+      "url": "https://crystal.uta.edu/~mcguigan/cse6350/papers/Bloom.pdf",
+      "verification_status": "verified_open_pdf"
+    },
+    {
+      "id": "SRC-PAPER-TARJAN-1972",
+      "type": "paper",
+      "title": "Depth-First Search and Linear Graph Algorithms",
+      "authors": [
+        "Robert E. Tarjan"
+      ],
+      "year": 1972,
+      "venue": "SIAM Journal on Computing 1(2), pp. 146-160",
+      "url": "https://www.cs.cmu.edu/~cdm/resources/Tarjan1972-sccs.pdf",
+      "verification_status": "verified_open_pdf"
+    },
+    {
+      "id": "SRC-PAPER-BAYER-1972",
+      "type": "paper",
+      "title": "Organization and Maintenance of Large Ordered Indexes",
+      "authors": [
+        "Rudolf Bayer",
+        "Edward M. McCreight"
+      ],
+      "year": 1972,
+      "venue": "Acta Informatica 1, pp. 173-189",
+      "url": "https://doi.org/10.1007/BF00288683",
+      "verification_status": "verified_doi_paywalled"
+    },
+    {
+      "id": "SRC-PAPER-KMP-1977",
+      "type": "paper",
+      "title": "Fast Pattern Matching in Strings",
+      "authors": [
+        "Donald E. Knuth",
+        "James H. Morris",
+        "Vaughan R. Pratt"
+      ],
+      "year": 1977,
+      "venue": "SIAM Journal on Computing 6(2), pp. 323-350",
+      "url": "https://www.cs.jhu.edu/~misha/Spring23/Knuth77.pdf",
+      "verification_status": "verified_open_pdf"
+    },
+    {
+      "id": "SRC-PAPER-SLEATOR-1985",
+      "type": "paper",
+      "title": "Self-Adjusting Binary Search Trees",
+      "authors": [
+        "Daniel D. Sleator",
+        "Robert E. Tarjan"
+      ],
+      "year": 1985,
+      "venue": "Journal of the ACM 32(3), pp. 652-686",
+      "url": "https://www.cs.cmu.edu/~sleator/papers/self-adjusting.pdf",
+      "verification_status": "verified_open_pdf"
+    },
+    {
+      "id": "SRC-PAPER-FREDMAN-1987",
+      "type": "paper",
+      "title": "Fibonacci Heaps and Their Uses in Improved Network Optimization Algorithms",
+      "authors": [
+        "Michael L. Fredman",
+        "Robert E. Tarjan"
+      ],
+      "year": 1987,
+      "venue": "Journal of the ACM 34(3), pp. 596-615",
+      "url": "https://web.eecs.umich.edu/~pettie/matching/Fredman-Tarjan-Fibonacci-Heaps.pdf",
+      "verification_status": "verified_open_pdf"
+    },
+    {
+      "id": "SRC-PAPER-PUGH-1990",
+      "type": "paper",
+      "title": "Skip Lists: A Probabilistic Alternative to Balanced Trees",
+      "authors": [
+        "William Pugh"
+      ],
+      "year": 1990,
+      "venue": "Communications of the ACM 33(6), pp. 668-676",
+      "url": "https://15721.courses.cs.cmu.edu/spring2018/papers/08-oltpindexes1/pugh-skiplists-cacm1990.pdf",
+      "verification_status": "verified_open_pdf"
+    },
+    {
+      "id": "SRC-PAPER-FENWICK-1994",
+      "type": "paper",
+      "title": "A New Data Structure for Cumulative Frequency Tables",
+      "authors": [
+        "Peter M. Fenwick"
+      ],
+      "year": 1994,
+      "venue": "Software: Practice and Experience 24(3), pp. 327-336",
+      "url": "https://blogs.asarkar.com/assets/docs/algorithms/Fenwick%20Tree%20-%20Fenwick.pdf",
+      "verification_status": "verified_open_pdf"
+    },
+    {
+      "id": "SRC-PAPER-VASWANI-2017",
+      "type": "paper",
+      "title": "Attention Is All You Need",
+      "authors": [
+        "Ashish Vaswani",
+        "Noam Shazeer",
+        "Niki Parmar",
+        "Jakob Uszkoreit",
+        "Llion Jones",
+        "Aidan N. Gomez",
+        "Lukasz Kaiser",
+        "Illia Polosukhin"
+      ],
+      "year": 2017,
+      "venue": "NeurIPS 2017 / arXiv:1706.03762",
+      "url": "https://arxiv.org/abs/1706.03762",
+      "verification_status": "verified_arxiv"
+    },
+    {
+      "id": "SRC-PAPER-HNSW-2018",
+      "type": "paper",
+      "title": "Efficient and Robust Approximate Nearest Neighbor Search Using Hierarchical Navigable Small World Graphs",
+      "authors": [
+        "Yu. A. Malkov",
+        "D. A. Yashunin"
+      ],
+      "year": 2018,
+      "venue": "IEEE TPAMI / arXiv:1603.09320",
+      "url": "https://khoury.northeastern.edu/home/pandey/courses/cs7270/fall25/papers/vectordb/HNSW.pdf",
+      "verification_status": "verified_open_pdf"
+    },
+    {
+      "id": "SRC-PAPER-FLASHATTN-2022",
+      "type": "paper",
+      "title": "FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness",
+      "authors": [
+        "Tri Dao",
+        "Daniel Y. Fu",
+        "Stefano Ermon",
+        "Atri Rudra",
+        "Christopher R\u00e9"
+      ],
+      "year": 2022,
+      "venue": "NeurIPS 2022 / arXiv:2205.14135",
+      "url": "https://arxiv.org/abs/2205.14135",
+      "verification_status": "verified_arxiv",
+      "continuation_inspection": {
+        "edition": "arXiv:2205.14135",
+        "sections_checked": "Abstract, tiling and IO-aware attention",
+        "verification_status": "verified_section_inspected",
+        "accessed": "2026-12-16",
+        "response_sha256": "070112e924e64cb514df26ecf174263f5d3343560438a88086d4a7c478547f64"
+      }
+    },
+    {
+      "id": "SRC-PAPER-PAGEDATTN-2023",
+      "type": "paper",
+      "title": "Efficient Memory Management for Large Language Model Serving with PagedAttention",
+      "authors": [
+        "Woosuk Kwon",
+        "Zhuohan Li",
+        "Siyuan Zhuang",
+        "Ying Sheng",
+        "Lianmin Zheng",
+        "Cody Hao Yu",
+        "Joseph E. Gonzalez",
+        "Hao Zhang",
+        "Ion Stoica"
+      ],
+      "year": 2023,
+      "venue": "SOSP 2023 / arXiv:2309.06180",
+      "url": "https://arxiv.org/abs/2309.06180",
+      "verification_status": "verified_arxiv",
+      "continuation_inspection": {
+        "edition": "arXiv:2309.06180",
+        "sections_checked": "Abstract, paging-inspired KV blocks and sharing",
+        "verification_status": "verified_section_inspected",
+        "accessed": "2026-12-16",
+        "response_sha256": "de9353854db4e16af0c63f73502f7e463f03bdc4f3c98f3fcd377fe1c625ed08"
+      }
+    },
+    {
+      "id": "SRC-REPO-REDIS-QL",
+      "type": "repository",
+      "title": "Redis src/quicklist.c",
+      "authors": [
+        "Matt Stancliff",
+        "Redis Contributors"
+      ],
+      "year": 2014,
+      "venue": "GitHub",
+      "url": "https://github.com/redis/redis/blob/unstable/src/quicklist.c",
+      "verification_status": "verified_source_code"
+    },
+    {
+      "id": "SRC-REPO-CPYTHON-LIST",
+      "type": "repository",
+      "title": "CPython Objects/listobject.c",
+      "authors": [
+        "CPython Core Developers"
+      ],
+      "year": 2026,
+      "venue": "GitHub",
+      "url": "https://github.com/python/cpython/blob/main/Objects/listobject.c",
+      "verification_status": "verified_source_code"
+    },
+    {
+      "id": "SRC-REPO-CPYTHON-SORT",
+      "type": "repository",
+      "title": "CPython Objects/listsort.txt (TimSort)",
+      "authors": [
+        "Tim Peters",
+        "CPython Core Developers"
+      ],
+      "year": 2002,
+      "venue": "GitHub",
+      "url": "https://github.com/python/cpython/blob/main/Objects/listsort.txt",
+      "verification_status": "verified_source_code"
+    },
+    {
+      "id": "SRC-REPO-PG-NBTREE",
+      "type": "repository",
+      "title": "PostgreSQL src/backend/access/nbtree/README",
+      "authors": [
+        "PostgreSQL Contributors",
+        "Peter Geoghegan"
+      ],
+      "year": 2026,
+      "venue": "GitHub",
+      "url": "https://github.com/postgres/postgres/blob/master/src/backend/access/nbtree/README",
+      "verification_status": "verified_source_code"
+    },
+    {
+      "id": "SRC-REPO-GIT-XDIFF",
+      "type": "repository",
+      "title": "Git xdiff/xdiffi.c",
+      "authors": [
+        "Git Contributors"
+      ],
+      "year": 2026,
+      "venue": "GitHub",
+      "url": "https://github.com/git/git/blob/master/xdiff/xdiffi.c",
+      "verification_status": "verified_source_code"
+    },
+    {
+      "id": "SRC-BOOK-ERICKSON",
+      "type": "book",
+      "title": "Algorithms (CC BY 4.0)",
+      "authors": [
+        "Jeff Erickson"
+      ],
+      "year": 2019,
+      "venue": "UIUC / Self-Published",
+      "url": "https://jeffe.cs.illinois.edu/teaching/algorithms/",
+      "verification_status": "verified_cc_by_4"
+    },
+    {
+      "id": "SRC-BOOK-MORIN",
+      "type": "book",
+      "title": "Open Data Structures (CC BY)",
+      "authors": [
+        "Pat Morin"
+      ],
+      "year": 2013,
+      "venue": "Athabasca University Press",
+      "url": "https://opendatastructures.org/",
+      "verification_status": "verified_cc_by"
+    },
+    {
+      "id": "src.williams_1964",
+      "title": "Algorithm 232: Heapsort",
+      "authors": [
+        "J. W. J. Williams"
+      ],
+      "year": 1964,
+      "venue": "CACM 7(6):347-348",
+      "url": "https://www.semanticscholar.org/paper/Algorithm-232%3A-Heapsort-Williams/43dfcf1b9399c995c5d7c46a39f1367304de048f",
+      "verification_status": "verified_v2"
+    },
+    {
+      "id": "src.guibas_sedgewick_1978",
+      "title": "A Dichromatic Framework for Balanced Trees",
+      "authors": [
+        "L. J. Guibas",
+        "R. Sedgewick"
+      ],
+      "year": 1978,
+      "venue": "19th FOCS, pp. 8-21",
+      "url": "https://sedgewick.io/wp-content/themes/sedgewick/papers/1978Dichromatic.pdf",
+      "verification_status": "verified_v2"
+    },
+    {
+      "id": "src.tarjan_1975_dsu",
+      "title": "Efficiency of a Good But Not Linear Set Union Algorithm",
+      "authors": [
+        "R. E. Tarjan"
+      ],
+      "year": 1975,
+      "venue": "JACM 22(2):215-225",
+      "url": "https://www.semanticscholar.org/paper/Efficiency-of-a-Good-But-Not-Linear-Set-Union-Tarjan/449230e4ebcf6ba071636e07cdca76ef85213a43",
+      "verification_status": "verified_v2"
+    },
+    {
+      "id": "src.dinic_1970",
+      "title": "Algorithm for Solution of a Problem of Maximum Flow in Networks with Power Estimation",
+      "authors": [
+        "E. A. Dinic"
+      ],
+      "year": 1970,
+      "venue": "Soviet Math. Dokl. 11:1277-1280",
+      "url": "https://jgrapht.org/javadoc-1.3.0/org/jgrapht/alg/flow/DinicMFImpl.html",
+      "verification_status": "verified_v2"
+    },
+    {
+      "id": "src.flajolet_2007_hll",
+      "title": "HyperLogLog: the analysis of a near-optimal cardinality estimation algorithm",
+      "authors": [
+        "P. Flajolet",
+        "E. Fusy",
+        "O. Gandouet",
+        "F. Meunier"
+      ],
+      "year": 2007,
+      "venue": "DMTCS",
+      "url": "https://algo.inria.fr/flajolet/Publications/FlFuGaMe07.pdf",
+      "verification_status": "verified_v2"
+    },
+    {
+      "id": "src.cormode_2005_cms",
+      "title": "An Improved Data Stream Summary: The Count-Min Sketch and its Applications",
+      "authors": [
+        "G. Cormode",
+        "S. Muthukrishnan"
+      ],
+      "year": 2005,
+      "venue": "Journal of Algorithms 55:58-75",
+      "url": "https://dsf.berkeley.edu/cs286/papers/countmin-latin2004.pdf",
+      "verification_status": "verified_v2"
+    },
+    {
+      "id": "src.ongaro_2014_raft",
+      "title": "In Search of an Understandable Consensus Algorithm",
+      "authors": [
+        "D. Ongaro",
+        "J. Ousterhout"
+      ],
+      "year": 2014,
+      "venue": "USENIX ATC 2014, pp. 305-319",
+      "url": "https://www.usenix.org/conference/atc14/technical-sessions/presentation/ongaro",
+      "verification_status": "verified_v2"
+    },
+    {
+      "id": "src.lykouris_2018_learned",
+      "title": "Competitive Caching with Machine Learned Advice",
+      "authors": [
+        "T. Lykouris",
+        "S. Vassilvitskii"
+      ],
+      "year": 2018,
+      "venue": "ICML 2018 / arXiv:1802.05399",
+      "url": "https://arxiv.org/abs/1802.05399",
+      "verification_status": "verified_v2"
+    },
+    {
+      "id": "src.grover_1996",
+      "title": "A fast quantum mechanical algorithm for database search",
+      "authors": [
+        "L. K. Grover"
+      ],
+      "year": 1996,
+      "venue": "28th STOC / arXiv:quant-ph/9605043",
+      "url": "https://arxiv.org/abs/quant-ph/9605043",
+      "verification_status": "verified_v2"
+    },
+    {
+      "id": "src.shor_1997",
+      "title": "Polynomial-Time Algorithms for Prime Factorization and Discrete Logarithms on a Quantum Computer",
+      "authors": [
+        "P. W. Shor"
+      ],
+      "year": 1997,
+      "venue": "SIAM J. Comput. 26(5)",
+      "url": "https://fab.cba.mit.edu/classes/862.19/notes/computation/Shor-1999.pdf",
+      "verification_status": "verified_v2"
+    },
+    {
+      "id": "src.leviathan_2023_speculative",
+      "title": "Fast Inference from Transformers via Speculative Decoding",
+      "authors": [
+        "Y. Leviathan",
+        "M. Kalman",
+        "Y. Matias"
+      ],
+      "year": 2023,
+      "venue": "ICML 2023 Oral / arXiv:2211.17192",
+      "url": "https://arxiv.org/abs/2211.17192",
+      "verification_status": "verified_v2"
+    },
+    {
+      "id": "src.rocksdb_leveled",
+      "title": "RocksDB Wiki: Leveled Compaction",
+      "authors": [
+        "Meta RocksDB Team"
+      ],
+      "year": 2024,
+      "venue": "GitHub Engineering Documentation",
+      "url": "https://github.com/meta/rocksdb/wiki/Leveled-Compaction",
+      "verification_status": "verified_v2"
+    },
+    {
+      "id": "src.linux_eevdf",
+      "title": "Linux Kernel Documentation: EEVDF Scheduler",
+      "authors": [
+        "Linux Kernel Contributors"
+      ],
+      "year": 2024,
+      "venue": "kernel.org",
+      "url": "https://docs.kernel.org/scheduler/sched-eevdf.html",
+      "verification_status": "verified_v2"
+    },
+    {
+      "id": "src.sqlite_btree",
+      "title": "SQLite btree.c Implementation",
+      "authors": [
+        "D. Richard Hipp et al."
+      ],
+      "year": 2024,
+      "venue": "SQLite Source Code",
+      "url": "https://github.com/endlesssoftware/sqlite3/blob/master/btree.c",
+      "verification_status": "verified_v2"
+    },
+    {
+      "id": "src.guttman_1984_rtree",
+      "title": "R-Trees: A Dynamic Index Structure for Spatial Searching",
+      "authors": [
+        "A. Guttman"
+      ],
+      "year": 1984,
+      "venue": "ACM SIGMOD Record 14(2):47-57",
+      "url": "http://www-db.deis.unibo.it/courses/SI-LS/papers/Gut84.pdf",
+      "verification_status": "verified_v3"
+    },
+    {
+      "id": "src.fan_2014_cuckoo",
+      "title": "Cuckoo Filter: Practically Better Than Bloom",
+      "authors": [
+        "B. Fan",
+        "D. G. Andersen",
+        "M. Kaminsky",
+        "M. D. Mitzenmacher"
+      ],
+      "year": 2014,
+      "venue": "ACM CoNEXT 2014",
+      "url": "https://www.cs.cmu.edu/~dga/papers/cuckoo-conext2014.pdf",
+      "verification_status": "verified_v3"
+    },
+    {
+      "id": "src.seidel_aragon_1996_treap",
+      "title": "Randomized Search Trees",
+      "authors": [
+        "R. Seidel",
+        "C. R. Aragon"
+      ],
+      "year": 1996,
+      "venue": "Algorithmica 16(4/5):464-497",
+      "url": "https://faculty.washington.edu/aragon/pubs/rst96.pdf",
+      "verification_status": "verified_v3"
+    },
+    {
+      "id": "src.goldberg_tarjan_1988_flow",
+      "title": "A New Approach to the Maximum-Flow Problem",
+      "authors": [
+        "A. V. Goldberg",
+        "R. E. Tarjan"
+      ],
+      "year": 1988,
+      "venue": "JACM 35(4):921-940",
+      "url": "https://scholar.archive.org/work/b2b14ee3-c422-44ec-b6e8-75808fb33dd6",
+      "verification_status": "verified_v3"
+    },
+    {
+      "id": "src.manacher_1975",
+      "title": "A New Linear-Time On-Line Algorithm for Finding the Smallest Initial Palindrome of a String",
+      "authors": [
+        "G. Manacher"
+      ],
+      "year": 1975,
+      "venue": "JACM 22(3):346-351",
+      "url": "http://shihaburchowdhury.com/files/iwoca12_lcps.pdf",
+      "verification_status": "verified_v3"
+    },
+    {
+      "id": "src.page_brin_1999_pagerank",
+      "title": "The PageRank Citation Ranking: Bringing Order to the Web",
+      "authors": [
+        "L. Page",
+        "S. Brin",
+        "R. Motwani",
+        "T. Winograd"
+      ],
+      "year": 1999,
+      "venue": "Stanford Technical Report SIDL-WP-1999-0120",
+      "url": "https://www.semanticscholar.org/paper/The-PageRank-Citation-Ranking-%3A-Bringing-Order-to-Page-Brin/eb82d3035849cd23578096462ba419b53198a556",
+      "verification_status": "verified_v3"
+    },
+    {
+      "id": "src.grossi_2003_wavelet",
+      "title": "High-Order Entropy-Compressed Text Indexes (Wavelet Trees)",
+      "authors": [
+        "R. Grossi",
+        "A. Gupta",
+        "J. S. Vitter"
+      ],
+      "year": 2003,
+      "venue": "SODA 2003 (surveyed in Makinen & Navarro)",
+      "url": "https://www.cs.helsinki.fi/u/vmakinen/papers/survey.pdf",
+      "verification_status": "verified_v3"
+    },
+    {
+      "id": "src.hopcroft_karp_1973",
+      "title": "An n^(5/2) Algorithm for Maximum Matchings in Bipartite Graphs",
+      "authors": [
+        "J. E. Hopcroft",
+        "R. M. Karp"
+      ],
+      "year": 1973,
+      "venue": "SIAM J. Comput. 2(4):225-231",
+      "url": "https://dblp.org/rec/journals/siamcomp/HopcroftK73",
+      "verification_status": "verified_v3"
+    },
+    {
+      "id": "SRC-PY-POW-313",
+      "type": "reference",
+      "title": "Python built-in pow",
+      "authors": [
+        "Python Software Foundation"
+      ],
+      "url": "https://docs.python.org/3.13/library/functions.html",
+      "edition": "3.13",
+      "sections_checked": "pow, three-argument modular inverse",
+      "license_note": "PSF documentation license",
+      "verification_status": "verified_section_inspected",
+      "accessed": "2026-12-16",
+      "response_sha256": "ba91134273ec1eb6041379eae010888b0ebc274c6b7b2226ed1c49c0ac49cf3a"
+    },
+    {
+      "id": "SRC-SYMPY-CRT-113",
+      "type": "reference",
+      "title": "SymPy modular arithmetic source",
+      "authors": [
+        "SymPy contributors"
+      ],
+      "url": "https://raw.githubusercontent.com/sympy/sympy/1.13.3/sympy/ntheory/modular.py",
+      "edition": "1.13.3",
+      "sections_checked": "crt / crt1 / crt2 / solve_congruence",
+      "license_note": "BSD-3-Clause repository",
+      "verification_status": "verified_section_inspected",
+      "accessed": "2026-12-16",
+      "response_sha256": "c1835f36be52f03aa2a503412d5311edc3d4360eedc0cdb9c5c2e15c10f5e08e"
+    },
+    {
+      "id": "SRC-NUMPY-FFT-22",
+      "type": "reference",
+      "title": "Discrete Fourier Transform (numpy.fft)",
+      "authors": [
+        "NumPy contributors"
+      ],
+      "url": "https://numpy.org/doc/2.2/reference/routines.fft.html",
+      "edition": "2.2",
+      "sections_checked": "Implementation details and normalization",
+      "license_note": "NumPy documentation terms",
+      "verification_status": "verified_section_inspected",
+      "accessed": "2026-12-16",
+      "response_sha256": "88dd6527737ae9141a2e13bdbbb48ddbd626c90b21a9535f7dc0fb0278f7eec3"
+    },
+    {
+      "id": "SRC-CGAL-EPICK-60",
+      "type": "reference",
+      "title": "CGAL filtered Cartesian kernel",
+      "authors": [
+        "CGAL contributors"
+      ],
+      "url": "https://raw.githubusercontent.com/CGAL/cgal/v6.0/Kernel_23/include/CGAL/Exact_predicates_inexact_constructions_kernel.h",
+      "edition": "6.0",
+      "sections_checked": "Epick alias and filtered double base",
+      "license_note": "See source header and repository license",
+      "verification_status": "verified_section_inspected",
+      "accessed": "2026-12-16",
+      "response_sha256": "454be97c3f6c616dca93ccc9040360948ba9bbf1320b180a8273b205d699e7a3"
+    },
+    {
+      "id": "SRC-SCIPY-CG-115",
+      "type": "reference",
+      "title": "scipy.sparse.linalg.cg",
+      "authors": [
+        "SciPy contributors"
+      ],
+      "url": "https://docs.scipy.org/doc/scipy-1.15.1/reference/generated/scipy.sparse.linalg.cg.html",
+      "edition": "1.15.1",
+      "sections_checked": "Hermitian positive definite operator and convergence test",
+      "license_note": "SciPy documentation terms",
+      "verification_status": "verified_section_inspected",
+      "accessed": "2026-12-16",
+      "response_sha256": "da3aa50448b527988c9d9740cca462ba1b4a164194a8b313c9794e40326a4538"
+    },
+    {
+      "id": "SRC-LINUX-EEVDF-612",
+      "type": "reference",
+      "title": "EEVDF Scheduler",
+      "authors": [
+        "Linux kernel contributors"
+      ],
+      "url": "https://raw.githubusercontent.com/torvalds/linux/v6.12/Documentation/scheduler/sched-eevdf.rst",
+      "edition": "v6.12",
+      "sections_checked": "Lag, eligibility and virtual deadline",
+      "license_note": "See kernel documentation license",
+      "verification_status": "verified_section_inspected",
+      "accessed": "2026-12-16",
+      "response_sha256": "75b99048d738b7683d06c5844e150253e91d75ec46e774f7a96cf0e9d39056a0"
+    },
+    {
+      "id": "SRC-SQLITE-NGQP",
+      "type": "reference",
+      "title": "The Next-Generation Query Planner",
+      "authors": [
+        "SQLite project"
+      ],
+      "url": "https://www.sqlite.org/queryplanner-ng.html",
+      "edition": "unversioned public documentation",
+      "sections_checked": "N Nearest Neighbors or N3 Algorithm",
+      "license_note": "SQLite site terms",
+      "verification_status": "verified_section_inspected",
+      "accessed": "2026-12-16",
+      "response_sha256": "806a712529c7cdd9567b546a946963dc8a24c93be4659f85b2f56800c1b065c9"
+    },
+    {
+      "id": "SRC-LLVM-PHI-191",
+      "type": "reference",
+      "title": "LLVM Language Reference Manual",
+      "authors": [
+        "LLVM contributors"
+      ],
+      "url": "https://releases.llvm.org/19.1.0/docs/LangRef.html",
+      "edition": "19.1.0",
+      "sections_checked": "phi Instruction and edge uses",
+      "license_note": "LLVM documentation terms",
+      "verification_status": "verified_section_inspected",
+      "accessed": "2026-12-16",
+      "response_sha256": "b53f5eae48a579818158df580ef99d3dd4ae6b2cbc62373bda1b329e081d344e"
+    },
+    {
+      "id": "SRC-CMU-SEARCH-15281",
+      "type": "reference",
+      "title": "Search course notes",
+      "authors": [
+        "Carnegie Mellon 15-281 course staff"
+      ],
+      "url": "https://www.cs.cmu.edu/~./15281/coursenotes/search/",
+      "edition": "course website snapshot",
+      "sections_checked": "Informed search and consistent heuristics",
+      "license_note": "Reference only",
+      "verification_status": "verified_section_inspected",
+      "accessed": "2026-12-16",
+      "response_sha256": "7086350e53d04f4e2095fe4908b4079962a0540db6665e48d2a2de5bb08ee625"
+    },
+    {
+      "id": "SRC-TORCH-SDPA-26",
+      "type": "reference",
+      "title": "Scaled dot-product attention",
+      "authors": [
+        "PyTorch contributors"
+      ],
+      "url": "https://docs.pytorch.org/docs/2.6/generated/torch.nn.functional.scaled_dot_product_attention.html",
+      "edition": "2.6",
+      "sections_checked": "enable_gqa and backend notes",
+      "license_note": "PyTorch documentation terms",
+      "verification_status": "verified_section_inspected",
+      "accessed": "2026-12-16",
+      "response_sha256": "f291a07849cf7a6f2090026f49feb10279b144dfe1d04ae68c9a9dd245093fa0"
+    },
+    {
+      "id": "SRC-NVIDIA-REDUCTION-HARRIS",
+      "type": "reference",
+      "title": "Optimizing Parallel Reduction in CUDA",
+      "authors": [
+        "Mark Harris"
+      ],
+      "url": "https://developer.download.nvidia.com/assets/cuda/files/reduction.pdf",
+      "edition": "public tutorial PDF",
+      "sections_checked": "Slides 1\u20132 and sequential addressing reduction",
+      "license_note": "Reference only",
+      "verification_status": "verified_section_inspected",
+      "accessed": "2026-12-16",
+      "response_sha256": "61f208f463a432d3d1822a802458336c2d1d0047c393416e9ab6a1e3332b5256"
+    },
+    {
+      "id": "SRC-FAISS-FLAT-190",
+      "type": "reference",
+      "title": "Faiss IndexFlat.cpp",
+      "authors": [
+        "Faiss contributors"
+      ],
+      "url": "https://raw.githubusercontent.com/facebookresearch/faiss/v1.9.0/faiss/IndexFlat.cpp",
+      "edition": "v1.9.0",
+      "sections_checked": "IndexFlat::search and metric-specific dispatch",
+      "license_note": "MIT repository",
+      "verification_status": "verified_section_inspected",
+      "accessed": "2026-12-16",
+      "response_sha256": "ca522e9336e496bf3c3669064ff5a044cfb4a16ed0bf914e5ac73d03910aabd9"
+    },
+    {
+      "id": "SRC-BIOPYTHON-PAIRWISE-185",
+      "type": "reference",
+      "title": "Pairwise sequence alignment",
+      "authors": [
+        "Biopython contributors"
+      ],
+      "url": "https://biopython.org/docs/1.85/Tutorial/chapter_pairwise.html",
+      "edition": "1.85",
+      "sections_checked": "PairwiseAligner and local mode",
+      "license_note": "Biopython documentation terms",
+      "verification_status": "verified_section_inspected",
+      "accessed": "2026-12-16",
+      "response_sha256": "6d02c43ea79ec6fc190c2131f85967f56b83d0617029dae7157e8120be59bc69"
+    },
+    {
+      "id": "SRC-PBRT4-BVH",
+      "type": "reference",
+      "title": "Bounding Volume Hierarchies",
+      "authors": [
+        "Matt Pharr",
+        "Wenzel Jakob",
+        "Greg Humphreys"
+      ],
+      "url": "https://pbr-book.org/4ed/Primitives_and_Intersection_Acceleration/Bounding_Volume_Hierarchies",
+      "edition": "4th ed.",
+      "sections_checked": "Surface Area Heuristic and BVHAggregate",
+      "license_note": "Reference only",
+      "verification_status": "verified_section_inspected",
+      "accessed": "2026-12-16",
+      "response_sha256": "48426be3354da99481c807c4a78a7731703177a51fc69fc37c65f4dccdecd740"
+    },
+    {
+      "id": "SRC-NIST-FIPS203",
+      "type": "reference",
+      "title": "Module-Lattice-Based Key-Encapsulation Mechanism Standard",
+      "authors": [
+        "National Institute of Standards and Technology"
+      ],
+      "url": "https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.203.pdf",
+      "edition": "2024-08-13",
+      "sections_checked": "Title, abstract and introduce ML-KEM interface",
+      "license_note": "Reference only",
+      "verification_status": "verified_section_inspected",
+      "accessed": "2026-12-16",
+      "response_sha256": "fe1f12f32a7e44ec9fdebbf400cda843a40b506dee676725234dc6f7923b6cac",
+      "doi": "10.6028/NIST.FIPS.203"
+    },
+    {
+      "id": "SRC-ATCODER-ABC193-E",
+      "type": "reference",
+      "title": "ABC193 E \u2014 Oversleeping",
+      "authors": [
+        "AtCoder"
+      ],
+      "url": "https://atcoder.jp/contests/abc193/tasks/abc193_e?lang=en",
+      "edition": "contest task",
+      "sections_checked": "English task semantics, constraints and outputs",
+      "license_note": "Statement referenced, original solution",
+      "verification_status": "verified_section_inspected",
+      "accessed": "2026-12-16",
+      "response_sha256": "436e6df9c57c010a561d8f12a70f75605fa2b14258563e198be82562ed1da160"
+    },
+    {
+      "id": "SRC-CSES-2189",
+      "type": "reference",
+      "title": "CSES \u2014 Point Location Test",
+      "authors": [
+        "CSES"
+      ],
+      "url": "https://cses.fi/problemset/task/2189",
+      "edition": "problem set task",
+      "sections_checked": "Input, output and coordinate limits",
+      "license_note": "Statement referenced, original solution",
+      "verification_status": "verified_section_inspected",
+      "accessed": "2026-12-16",
+      "response_sha256": "927d54d74362ab39a38424fda8aeb5d408e30bd27ba594e829fdda73df7e0ccc"
+    },
+    {
+      "id": "SRC-ASTRO-COLLECTIONS",
+      "type": "reference",
+      "title": "Content Collections",
+      "authors": [
+        "Astro contributors"
+      ],
+      "url": "https://docs.astro.build/en/guides/content-collections/",
+      "edition": "live documentation",
+      "sections_checked": "Build-time content collections and loaders",
+      "license_note": "Reference only",
+      "verification_status": "verified_section_inspected",
+      "accessed": "2026-12-16",
+      "response_sha256": "f59304ac1294592deba58c54b51e99d8deb824dc42f4fe1a11acde7cc39e6e1a"
+    },
+    {
+      "id": "SRC-PAGEFIND-DOCS",
+      "type": "reference",
+      "title": "Pagefind Documentation",
+      "authors": [
+        "Pagefind contributors"
+      ],
+      "url": "https://pagefind.app/docs/",
+      "edition": "live documentation",
+      "sections_checked": "Static indexed search and chunked loading overview",
+      "license_note": "Reference only",
+      "verification_status": "verified_section_inspected",
+      "accessed": "2026-12-16",
+      "response_sha256": "ce6d13dd4e7e9f494fe5b48f76b7fe990ba925813d1ed90858c2e265805902cf"
+    },
+    {
+      "id": "SRC-PG-NBTREE-174",
+      "type": "reference",
+      "title": "PostgreSQL nbtree README",
+      "authors": [
+        "PostgreSQL contributors"
+      ],
+      "url": "https://raw.githubusercontent.com/postgres/postgres/REL_17_4/src/backend/access/nbtree/README",
+      "edition": "REL_17_4",
+      "sections_checked": "Page-level read locking and concurrent traversal",
+      "license_note": "PostgreSQL License",
+      "verification_status": "verified_section_inspected",
+      "accessed": "2026-12-16",
+      "response_sha256": "456440d9b6c65e94b065b10bcdd387ae400008778192aa92833c5b58ebfeb1ad"
+    },
+    {
+      "id": "SRC-RFC2328",
+      "type": "reference",
+      "title": "OSPF Version 2",
+      "authors": [
+        "John Moy"
+      ],
+      "url": "https://www.rfc-editor.org/rfc/rfc2328.html",
+      "edition": "RFC 2328",
+      "sections_checked": "Link-state database and routing table calculation",
+      "license_note": "RFC repository terms",
+      "verification_status": "verified_section_inspected",
+      "accessed": "2026-12-16",
+      "response_sha256": "c95eb691ee50aad3cbb27f1d3aa1a4c72832814b63412b532a22723e88ab8742"
+    },
+    {
+      "id": "SRC-LAMPORT-CLOCKS-1978",
+      "type": "reference",
+      "title": "Time, Clocks, and the Ordering of Events in a Distributed System",
+      "authors": [
+        "Leslie Lamport"
+      ],
+      "url": "https://lamport.azurewebsites.net/pubs/time-clocks.pdf",
+      "edition": "1978",
+      "sections_checked": "Happened before and Clock Condition",
+      "license_note": "Reference only",
+      "verification_status": "verified_section_inspected",
+      "accessed": "2026-12-16",
+      "response_sha256": "c55e7cab4230aa3d7126748a149b2db6f0d7a67296d5eccfdd50a210299a96b2"
+    },
+    {
+      "id": "SRC-V6-PRIMALITY",
+      "type": "reference",
+      "title": "Primality tests",
+      "authors": [
+        "CP-Algorithms contributors"
+      ],
+      "url": "https://cp-algorithms.com/algebra/primality_tests.html",
+      "license_note": "Reference only. No third-party source copied.",
+      "edition": "live editorial reference",
+      "sections_checked": "Deterministic variant, 64-bit seven-base bound",
+      "verification_status": "verified_section_inspected",
+      "accessed": "2026-12-16",
+      "response_sha256": "ab15b5d352ba22d9ad6a3298435ed69c4b1f02f88ecb22dd4388b33038d11dc3"
+    },
+    {
+      "id": "SRC-V6-SAGE-ROOTS",
+      "type": "reference",
+      "title": "SageMath modular integer implementation",
+      "authors": [
+        "SageMath contributors"
+      ],
+      "url": "https://raw.githubusercontent.com/sagemath/sage/10.6/src/sage/rings/finite_rings/integer_mod.pyx",
+      "license_note": "Reference only. No third-party source copied.",
+      "edition": "10.6",
+      "sections_checked": "Prime-modulus square root and Tonelli\u2013Shanks branches",
+      "verification_status": "verified_section_inspected",
+      "accessed": "2026-12-16",
+      "response_sha256": "4082633f581f11d8d30d699451fb098449f647d6812bb4cf6769bb13457c7fe3"
+    },
+    {
+      "id": "SRC-V6-SCIPY-CG",
+      "type": "reference",
+      "title": "SciPy conjugate gradient",
+      "authors": [
+        "SciPy contributors"
+      ],
+      "url": "https://docs.scipy.org/doc/scipy-1.15.2/reference/generated/scipy.sparse.linalg.cg.html",
+      "license_note": "Reference only. No third-party source copied.",
+      "edition": "1.15.2",
+      "sections_checked": "SPD operator precondition and norm-based termination",
+      "verification_status": "verified_section_inspected",
+      "accessed": "2026-12-16",
+      "response_sha256": "927dee33d8ada69af564be7049b6fdafd778ec081ebfc92187cd1d3e0d1da9cc"
+    },
+    {
+      "id": "SRC-V6-PG-JOIN",
+      "type": "reference",
+      "title": "PostgreSQL join relation search",
+      "authors": [
+        "PostgreSQL contributors"
+      ],
+      "url": "https://raw.githubusercontent.com/postgres/postgres/REL_17_4/src/backend/optimizer/path/joinrels.c",
+      "license_note": "Reference only. No third-party source copied.",
+      "edition": "REL_17_4",
+      "sections_checked": "join_search_one_level, join clauses and bushy plans",
+      "verification_status": "verified_section_inspected",
+      "accessed": "2026-12-16",
+      "response_sha256": "9075ed7bbf66574a513047792b0efd69ffddec8f0731f5eb6b299d451a3663c3"
+    },
+    {
+      "id": "SRC-V6-LLVM-PHI",
+      "type": "reference",
+      "title": "LLVM Language Reference",
+      "authors": [
+        "LLVM contributors"
+      ],
+      "url": "https://raw.githubusercontent.com/llvm/llvm-project/llvmorg-19.1.7/llvm/docs/LangRef.rst",
+      "license_note": "Reference only. No third-party source copied.",
+      "edition": "llvmorg-19.1.7",
+      "sections_checked": "phi predecessor-edge operand usages",
+      "verification_status": "verified_section_inspected",
+      "accessed": "2026-12-16",
+      "response_sha256": "8666db25c70b9d694318c6a9f6b459c62d775ff4dd0e51641a8810de8d6315d5"
+    },
+    {
+      "id": "SRC-V6-RAFT",
+      "type": "reference",
+      "title": "In Search of an Understandable Consensus Algorithm",
+      "authors": [
+        "Diego Ongaro",
+        "John Ousterhout"
+      ],
+      "url": "https://raft.github.io/raft.pdf",
+      "license_note": "Reference only. No third-party source copied.",
+      "edition": "extended paper",
+      "sections_checked": "Section 5.4, election restriction and committing older-term entries",
+      "verification_status": "verified_section_inspected",
+      "accessed": "2026-12-16",
+      "response_sha256": "5a5c679b6a7c88007faeff8c3eef19a77e9e5caa8bd7390922584fe8ecf0ce1f"
+    },
+    {
+      "id": "SRC-V6-PAXOS",
+      "type": "reference",
+      "title": "Paxos Made Simple",
+      "authors": [
+        "Leslie Lamport"
+      ],
+      "url": "https://lamport.azurewebsites.net/pubs/paxos-simple.pdf",
+      "license_note": "Reference only. No third-party source copied.",
+      "edition": "2001",
+      "sections_checked": "Section 2.2, highest numbered accepted proposal",
+      "verification_status": "verified_section_inspected",
+      "accessed": "2026-12-16",
+      "response_sha256": "c83b5141257730d6fd20097ef17ebd02a02dfcb1809bad5873b7739659bb3f2b"
+    },
+    {
+      "id": "SRC-V6-PG-WAL",
+      "type": "reference",
+      "title": "Introduction to Write-Ahead Logging",
+      "authors": [
+        "PostgreSQL contributors"
+      ],
+      "url": "https://www.postgresql.org/docs/17/wal-intro.html",
+      "license_note": "Reference only. No third-party source copied.",
+      "edition": "17",
+      "sections_checked": "Log-before-data ordering and crash recovery",
+      "verification_status": "verified_section_inspected",
+      "accessed": "2026-12-16",
+      "response_sha256": "ff6b2d64cfccd13a6328c57bb98da1967e348718085b05914c2046869d67ffe0"
+    },
+    {
+      "id": "SRC-V6-HNSW",
+      "type": "reference",
+      "title": "Efficient and robust approximate nearest neighbor search using HNSW graphs",
+      "authors": [
+        "Yury Malkov",
+        "Dmitry Yashunin"
+      ],
+      "url": "https://arxiv.org/abs/1603.09320",
+      "license_note": "Reference only. No third-party source copied.",
+      "edition": "arXiv:1603.09320",
+      "sections_checked": "Abstract, hierarchy of navigable proximity graphs",
+      "verification_status": "verified_section_inspected",
+      "accessed": "2026-12-16",
+      "response_sha256": "516f3b519e8617d52c79c7afb146db4f6393b8280b30acf24a7db1f9c8c83b5c"
+    },
+    {
+      "id": "SRC-V6-CUDA",
+      "type": "reference",
+      "title": "CUDA C++ Programming Guide",
+      "authors": [
+        "NVIDIA"
+      ],
+      "url": "https://docs.nvidia.com/cuda/archive/12.6.0/cuda-c-programming-guide/index.html",
+      "license_note": "Reference only. No third-party source copied.",
+      "edition": "12.6.0",
+      "sections_checked": "SIMT Architecture and Global Memory coalescing rules",
+      "verification_status": "verified_section_inspected",
+      "accessed": "2026-12-16",
+      "response_sha256": "b177b2349ce70a2db8ea81f066991e68aacc88515993e373ff7ba38f19a994e9"
+    },
+    {
+      "id": "SRC-V6-BWT",
+      "type": "reference",
+      "title": "A Block-sorting Lossless Data Compression Algorithm",
+      "authors": [
+        "Michael Burrows",
+        "David Wheeler"
+      ],
+      "url": "https://www.cs.jhu.edu/~langmea/resources/burrows_wheeler.pdf",
+      "license_note": "Reference only. No third-party source copied.",
+      "edition": "Digital SRC report 124, 1994",
+      "sections_checked": "Title and introduction, reversible block sorting",
+      "verification_status": "verified_section_inspected",
+      "accessed": "2026-12-16",
+      "response_sha256": "b957dfba7aeedcd658811cd483830eb12233223c57612f7463dbb953338d8f3a"
+    },
+    {
+      "id": "SRC-V6-RRT",
+      "type": "reference",
+      "title": "Sampling-based Algorithms for Optimal Motion Planning",
+      "authors": [
+        "Sertac Karaman",
+        "Emilio Frazzoli"
+      ],
+      "url": "https://arxiv.org/abs/1105.1186",
+      "license_note": "Reference only. No third-party source copied.",
+      "edition": "arXiv:1105.1186",
+      "sections_checked": "Abstract, asymptotically optimal variants and caveats",
+      "verification_status": "verified_section_inspected",
+      "accessed": "2026-12-16",
+      "response_sha256": "f7409ddaeb4b19ff032956a99f24e713e60842915fc48a3b298c9ef7169f678f"
+    },
+    {
+      "id": "SRC-V6-QPE",
+      "type": "reference",
+      "title": "Quantum phase estimation procedure",
+      "authors": [
+        "IBM Quantum Learning"
+      ],
+      "url": "https://quantum.cloud.ibm.com/learning/en/courses/fundamentals-of-quantum-algorithms/phase-estimation-and-factoring/phase-estimation-procedure",
+      "license_note": "Reference only. No third-party source copied.",
+      "edition": "live course documentation",
+      "sections_checked": "Low-precision warm-up and controlled operations",
+      "verification_status": "verified_section_inspected",
+      "accessed": "2026-12-16",
+      "response_sha256": "c0283841f7761fe7a88a47b06708885a7de4ab99638b1dd42526b334b6902849"
+    },
+    {
+      "id": "SRC-V6-CSES-EDIT",
+      "type": "reference",
+      "title": "Edit Distance",
+      "authors": [
+        "CSES"
+      ],
+      "url": "https://cses.fi/problemset/task/1639",
+      "license_note": "Reference only. No third-party source copied.",
+      "edition": "task 1639",
+      "sections_checked": "Official statement, symbols, allowed operations and bounds",
+      "verification_status": "verified_section_inspected",
+      "accessed": "2026-12-16",
+      "response_sha256": "48b69801f3469601cf3202a6d5b152ca3e420dc13c0f9c4b6de4bd02bfd46847"
+    },
+    {
+      "id": "SRC-V6-KATTIS-PRIME",
+      "type": "reference",
+      "title": "Prime Sieve",
+      "authors": [
+        "Kattis"
+      ],
+      "url": "https://open.kattis.com/problems/primesieve",
+      "license_note": "Reference only. No third-party source copied.",
+      "edition": "primesieve",
+      "sections_checked": "Official input/output constraints and memory limit",
+      "verification_status": "verified_section_inspected",
+      "accessed": "2026-12-16",
+      "response_sha256": "3f0565b6d47e234969407ad2cbc6d0ab6bfee734142eb4c570d77ff0fe0aabc0"
+    },
+    {
+      "id": "SRC-V6-ATCODER-NTT",
+      "type": "reference",
+      "title": "Convolution",
+      "authors": [
+        "AtCoder"
+      ],
+      "url": "https://atcoder.jp/contests/practice2/tasks/practice2_f?lang=en",
+      "license_note": "Reference only. No third-party source copied.",
+      "edition": "practice2_f",
+      "sections_checked": "Official English statement and constraints",
+      "verification_status": "verified_section_inspected",
+      "accessed": "2026-12-16",
+      "response_sha256": "332238e80cd2ff0511854a5c6007f53d3eab1a8dbb4ff89d252ceb22f2d157a6"
+    },
+    {
+      "id": "src.cooley_tukey_1965_fft",
+      "title": "An Algorithm for the Machine Calculation of Complex Fourier Series",
+      "authors": [
+        "J. W. Cooley",
+        "J. W. Tukey"
+      ],
+      "year": 1965,
+      "venue": "Mathematics of Computation 19:297-301",
+      "url": "https://www.cs.jhu.edu/~misha/ReadingSeminar/Papers/Cooley65.pdf",
+      "verification_status": "verified_v10"
+    },
+    {
+      "id": "src.michael_scott_1996_queue",
+      "title": "Simple, Fast, and Practical Non-Blocking and Blocking Concurrent Queue Algorithms",
+      "authors": [
+        "M. M. Michael",
+        "M. L. Scott"
+      ],
+      "year": 1996,
+      "venue": "ACM PODC 1996",
+      "url": "https://www.cs.rochester.edu/u/scott/papers/1996_PODC_queues.pdf",
+      "verification_status": "verified_v10"
+    },
+    {
+      "id": "src.cytron_1991_ssa",
+      "title": "Efficiently Computing Static Single Assignment Form and the Control Dependence Graph",
+      "authors": [
+        "R. Cytron",
+        "J. Ferrante",
+        "B. K. Rosen",
+        "M. N. Wegman",
+        "F. K. Zadeck"
+      ],
+      "year": 1991,
+      "venue": "ACM TOPLAS 13(4):451-490",
+      "url": "https://www.cs.utexas.edu/~pingali/CS380C/2010/papers/ssaCytron.pdf",
+      "verification_status": "verified_v10"
+    },
+    {
+      "id": "src.selinger_1979_systemr",
+      "title": "Access Path Selection in a Relational Database Management System",
+      "authors": [
+        "P. G. Selinger",
+        "M. M. Astrahan",
+        "D. D. Chamberlin",
+        "R. A. Lorie",
+        "T. G. Price"
+      ],
+      "year": 1979,
+      "venue": "ACM SIGMOD 1979",
+      "url": "https://www.semanticscholar.org/paper/Access-path-selection-in-a-relational-database-Selinger-Astrahan/7def002796277facffe02aa09e3a1bb101ec0785",
+      "verification_status": "verified_v10"
+    },
+    {
+      "id": "src.su_2021_rope",
+      "title": "RoFormer: Enhanced Transformer with Rotary Position Embedding",
+      "authors": [
+        "J. Su",
+        "Y. Lu",
+        "S. Pan",
+        "A. Murtadha",
+        "B. Wen",
+        "Y. Liu"
+      ],
+      "year": 2021,
+      "venue": "arXiv:2104.09864",
+      "url": "https://arxiv.org/abs/2104.09864",
+      "verification_status": "verified_v10"
+    },
+    {
+      "id": "src.ainslie_2023_gqa",
+      "title": "GQA: Training Generalized Multi-Query Transformer Models from Multi-Head Checkpoints",
+      "authors": [
+        "J. Ainslie",
+        "J. Lee-Thorp",
+        "M. de Jong",
+        "Y. Zemlyanskiy",
+        "F. Lebron",
+        "S. Sanghai"
+      ],
+      "year": 2023,
+      "venue": "EMNLP 2023 / arXiv:2305.13245",
+      "url": "https://arxiv.org/abs/2305.13245",
+      "verification_status": "verified_v10"
+    },
+    {
+      "id": "src.nist_fips_203_mlkem",
+      "title": "FIPS 203: Module-Lattice-Based Key-Encapsulation Mechanism Standard (ML-KEM)",
+      "authors": [
+        "National Institute of Standards and Technology (NIST)"
+      ],
+      "year": 2024,
+      "venue": "NIST FIPS 203 (August 13, 2024)",
+      "url": "https://csrc.nist.gov/pubs/fips/203/final",
+      "verification_status": "verified_v10"
+    },
+    {
+      "id": "src.karaman_frazzoli_2011_rrtstar",
+      "title": "Sampling-based Algorithms for Optimal Motion Planning (RRT*)",
+      "authors": [
+        "S. Karaman",
+        "E. Frazzoli"
+      ],
+      "year": 2011,
+      "venue": "IJRR / arXiv:1105.1186",
+      "url": "https://arxiv.org/abs/1105.1186",
+      "verification_status": "verified_v10"
+    }
+  ]
+}

@@ -1,0 +1,410 @@
+{
+  "_meta": {
+    "project": "DSA Universe",
+    "schema_version": "1.0.0",
+    "generated_date": "2026-12-16",
+    "implementation_freedom_policy": "00_START_HERE/MASTER_PROJECT_SPECIFICATION.md#creative-and-implementation-freedom",
+    "license_note": "Original structured metadata; external URLs point to verified primary sources.",
+    "version": "v6-audit-continuation"
+  },
+  "visualizations": [
+    {
+      "id": "VIZ-ARRAY-MEMORY-001",
+      "engine": "LinearMemoryEngine",
+      "target_entity": "DS-ARRAY-001",
+      "title": "Array Byte-Address & Cache-Line Lab",
+      "supports_prediction": true,
+      "supports_failure_mode": true,
+      "reduced_motion_mode": "instant_highlight"
+    },
+    {
+      "id": "VIZ-LL-POINTER-001",
+      "engine": "PointerGraphEngine",
+      "target_entity": "DS-LINKED-LIST-001",
+      "title": "Scattered Heap Nodes & Pointer Rewiring Lab",
+      "supports_prediction": true,
+      "supports_failure_mode": true,
+      "reduced_motion_mode": "instant_highlight"
+    },
+    {
+      "id": "VIZ-BSEARCH-DISCOVERY-001",
+      "engine": "LinearMemoryEngine",
+      "target_entity": "ALG-SEARCH-BINARY-001",
+      "title": "Binary Search Halving Discovery Studio",
+      "supports_prediction": true,
+      "supports_failure_mode": true,
+      "reduced_motion_mode": "instant_highlight"
+    },
+    {
+      "id": "VIZ-REC-CALLSTACK-001",
+      "engine": "TreeHeapEngine",
+      "target_entity": "PARADIGM-RECURSION-001",
+      "title": "Synchronized Recursion Tree & Call-Stack Lab",
+      "supports_prediction": true,
+      "supports_failure_mode": true,
+      "reduced_motion_mode": "instant_highlight"
+    },
+    {
+      "id": "VIZ-GRAPH-DIJKSTRA-001",
+      "engine": "GraphTraversalEngine",
+      "target_entity": "ALG-GRAPH-DIJKSTRA-001",
+      "title": "Dijkstra Wavefront & Negative-Edge Trap Lab",
+      "supports_prediction": true,
+      "supports_failure_mode": true,
+      "reduced_motion_mode": "instant_highlight"
+    },
+    {
+      "id": "VIZ-DP-TABLE-001",
+      "engine": "DPTableEngine",
+      "target_entity": "PARADIGM-DP-001",
+      "title": "DP Subproblem DAG & Space Compression Lab",
+      "supports_prediction": true,
+      "supports_failure_mode": true,
+      "reduced_motion_mode": "instant_highlight"
+    },
+    {
+      "id": "VIZ-SEGTREE-001",
+      "engine": "TreeHeapEngine",
+      "target_entity": "DS-TREE-SEGMENT-001",
+      "title": "Segment Tree Range Decomposition & Lazy Push Lab",
+      "supports_prediction": true,
+      "supports_failure_mode": false,
+      "reduced_motion_mode": "instant_highlight"
+    },
+    {
+      "id": "VIZ-AI-HNSW-001",
+      "engine": "GraphTraversalEngine",
+      "target_entity": "AI-VEC-HNSW-001",
+      "title": "HNSW Multi-Layer Proximity Graph Explorer",
+      "supports_prediction": false,
+      "supports_failure_mode": false,
+      "reduced_motion_mode": "instant_highlight"
+    },
+    {
+      "id": "VIZ-AI-FLASH-001",
+      "engine": "MatrixTilingEngine",
+      "target_entity": "AI-ATTN-FLASH-001",
+      "title": "FlashAttention GPU SRAM vs. HBM Tiling Lab",
+      "supports_prediction": true,
+      "supports_failure_mode": false,
+      "reduced_motion_mode": "instant_highlight"
+    },
+    {
+      "id": "VIZ-COMPLEXITY-001",
+      "engine": "ComplexityPlotter",
+      "target_entity": "MATH-ASYMPTOTIC-001",
+      "title": "Empirical Operations & Asymptotic Crossover Lab",
+      "supports_prediction": true,
+      "supports_failure_mode": false,
+      "reduced_motion_mode": "instant_highlight"
+    },
+    {
+      "id": "VIZ-RESEARCH-CONGRUENCE-001",
+      "engine": "Deterministic trace state machine",
+      "title": "Euclid and congruence merging lab",
+      "target_entity": "MATH-CONGRUENCE-001",
+      "slug": "congruence",
+      "spec_path": "08_INTERACTIVE_EXPERIENCES/RESEARCH_LABS.md",
+      "supports_prediction": true,
+      "supports_failure_mode": true,
+      "reduced_motion_mode": "instant_state_swap"
+    },
+    {
+      "id": "VIZ-RESEARCH-CONVOLUTION-001",
+      "engine": "Deterministic trace state machine",
+      "title": "Polynomial convolution and NTT lab",
+      "target_entity": "MATH-CONVOLUTION-001",
+      "slug": "convolution",
+      "spec_path": "08_INTERACTIVE_EXPERIENCES/RESEARCH_LABS.md",
+      "supports_prediction": true,
+      "supports_failure_mode": true,
+      "reduced_motion_mode": "instant_state_swap"
+    },
+    {
+      "id": "VIZ-RESEARCH-TURN-001",
+      "engine": "Deterministic trace state machine",
+      "title": "Orientation and monotone chain hull lab",
+      "target_entity": "MATH-ORIENTATION-001",
+      "slug": "turn",
+      "spec_path": "08_INTERACTIVE_EXPERIENCES/RESEARCH_LABS.md",
+      "supports_prediction": true,
+      "supports_failure_mode": true,
+      "reduced_motion_mode": "instant_state_swap"
+    },
+    {
+      "id": "VIZ-RESEARCH-NUMERIC-BRACKET-001",
+      "engine": "Deterministic trace state machine",
+      "title": "Numerical bisection and stability lab",
+      "target_entity": "MATH-BISECTION-ROOT-001",
+      "slug": "numeric-bracket",
+      "spec_path": "08_INTERACTIVE_EXPERIENCES/RESEARCH_LABS.md",
+      "supports_prediction": true,
+      "supports_failure_mode": true,
+      "reduced_motion_mode": "instant_state_swap"
+    },
+    {
+      "id": "VIZ-RESEARCH-REDUCTION-DIRECTION-001",
+      "engine": "Deterministic trace state machine",
+      "title": "Reductions and certificates lab",
+      "target_entity": "MATH-REDUCTION-DIRECTION-001",
+      "slug": "reduction-direction",
+      "spec_path": "08_INTERACTIVE_EXPERIENCES/RESEARCH_LABS.md",
+      "supports_prediction": true,
+      "supports_failure_mode": true,
+      "reduced_motion_mode": "instant_state_swap"
+    },
+    {
+      "id": "VIZ-RESEARCH-CLOCK-001",
+      "engine": "Deterministic trace state machine",
+      "title": "CLOCK and page replacement lab",
+      "target_entity": "SYS-CACHE-CLOCK-001",
+      "slug": "clock",
+      "spec_path": "08_INTERACTIVE_EXPERIENCES/RESEARCH_LABS.md",
+      "supports_prediction": true,
+      "supports_failure_mode": true,
+      "reduced_motion_mode": "instant_state_swap"
+    },
+    {
+      "id": "VIZ-RESEARCH-JOIN-ORDER-001",
+      "engine": "Deterministic trace state machine",
+      "title": "Join ordering with physical properties lab",
+      "target_entity": "SYS-QUERY-SUBSETS-001",
+      "slug": "join-order",
+      "spec_path": "08_INTERACTIVE_EXPERIENCES/RESEARCH_LABS.md",
+      "supports_prediction": true,
+      "supports_failure_mode": true,
+      "reduced_motion_mode": "instant_state_swap"
+    },
+    {
+      "id": "VIZ-RESEARCH-SSA-MERGE-001",
+      "engine": "Deterministic trace state machine",
+      "title": "SSA merge and liveness lab",
+      "target_entity": "SYS-SSA-MERGE-001",
+      "slug": "ssa-merge",
+      "spec_path": "08_INTERACTIVE_EXPERIENCES/RESEARCH_LABS.md",
+      "supports_prediction": true,
+      "supports_failure_mode": true,
+      "reduced_motion_mode": "instant_state_swap"
+    },
+    {
+      "id": "VIZ-RESEARCH-INFORMED-SEARCH-001",
+      "engine": "Deterministic trace state machine",
+      "title": "A* search with reopening lab",
+      "target_entity": "AI-SEARCH-ASTAR-001",
+      "slug": "informed-search",
+      "spec_path": "08_INTERACTIVE_EXPERIENCES/RESEARCH_LABS.md",
+      "supports_prediction": true,
+      "supports_failure_mode": true,
+      "reduced_motion_mode": "instant_state_swap"
+    },
+    {
+      "id": "VIZ-RESEARCH-RETRIEVAL-001",
+      "engine": "Deterministic trace state machine",
+      "title": "Exact vector search and metric choice lab",
+      "target_entity": "AI-VEC-EXACT-TOPK-001",
+      "slug": "retrieval",
+      "spec_path": "08_INTERACTIVE_EXPERIENCES/RESEARCH_LABS.md",
+      "supports_prediction": true,
+      "supports_failure_mode": true,
+      "reduced_motion_mode": "instant_state_swap"
+    },
+    {
+      "id": "VIZ-RESEARCH-TREE-REDUCTION-001",
+      "engine": "Deterministic trace state machine",
+      "title": "Pairwise reduction and GPU work/span lab",
+      "target_entity": "AI-GPU-TREE-REDUCTION-001",
+      "slug": "tree-reduction",
+      "spec_path": "08_INTERACTIVE_EXPERIENCES/RESEARCH_LABS.md",
+      "supports_prediction": true,
+      "supports_failure_mode": true,
+      "reduced_motion_mode": "instant_state_swap"
+    },
+    {
+      "id": "VIZ-RESEARCH-ATTENTION-GROUPS-001",
+      "engine": "Deterministic trace state machine",
+      "title": "Grouped attention and shared KV lab",
+      "target_entity": "AI-ATTN-GROUPS-001",
+      "slug": "attention-groups",
+      "spec_path": "08_INTERACTIVE_EXPERIENCES/RESEARCH_LABS.md",
+      "supports_prediction": true,
+      "supports_failure_mode": true,
+      "reduced_motion_mode": "instant_state_swap"
+    },
+    {
+      "id": "VIZ-RESEARCH-LOCAL-ALIGNMENT-001",
+      "engine": "Deterministic trace state machine",
+      "title": "Local alignment score lab",
+      "target_entity": "SPEC-ALIGN-LOCAL-001",
+      "slug": "local-alignment",
+      "spec_path": "08_INTERACTIVE_EXPERIENCES/RESEARCH_LABS.md",
+      "supports_prediction": true,
+      "supports_failure_mode": true,
+      "reduced_motion_mode": "instant_state_swap"
+    },
+    {
+      "id": "VIZ-RESEARCH-HIERARCHY-001",
+      "engine": "Deterministic trace state machine",
+      "title": "Bounding volume hierarchies and SAH lab",
+      "target_entity": "SPEC-BVH-SAH-001",
+      "slug": "hierarchy",
+      "spec_path": "08_INTERACTIVE_EXPERIENCES/RESEARCH_LABS.md",
+      "supports_prediction": true,
+      "supports_failure_mode": true,
+      "reduced_motion_mode": "instant_state_swap"
+    },
+    {
+      "id": "VIZ-V6-PRIME-WINDOW",
+      "engine": "Deterministic trace state machine",
+      "title": "Prime window",
+      "target_entity": "MATH-PRIME-SIEVE-001",
+      "slug": "prime-window",
+      "spec_path": "08_INTERACTIVE_EXPERIENCES/V6_LAB_CONTRACTS.md",
+      "supports_prediction": true,
+      "supports_failure_mode": true,
+      "reduced_motion_mode": "instant_state_swap"
+    },
+    {
+      "id": "VIZ-V6-MODULAR-ROOT",
+      "engine": "Deterministic trace state machine",
+      "title": "Modular root",
+      "target_entity": "MATH-FIELD-ROOT-001",
+      "slug": "modular-root",
+      "spec_path": "08_INTERACTIVE_EXPERIENCES/V6_LAB_CONTRACTS.md",
+      "supports_prediction": true,
+      "supports_failure_mode": true,
+      "reduced_motion_mode": "instant_state_swap"
+    },
+    {
+      "id": "VIZ-V6-COMPLEX-FFT",
+      "engine": "Deterministic trace state machine",
+      "title": "Complex FFT",
+      "target_entity": "MATH-COMPLEX-FFT-001",
+      "slug": "complex-fft",
+      "spec_path": "08_INTERACTIVE_EXPERIENCES/V6_LAB_CONTRACTS.md",
+      "supports_prediction": true,
+      "supports_failure_mode": true,
+      "reduced_motion_mode": "instant_state_swap"
+    },
+    {
+      "id": "VIZ-V6-SUBSET-TRANSFORM",
+      "engine": "Deterministic trace state machine",
+      "title": "Subset transform",
+      "target_entity": "MATH-SUBSET-ZETA-001",
+      "slug": "subset-transform",
+      "spec_path": "08_INTERACTIVE_EXPERIENCES/V6_LAB_CONTRACTS.md",
+      "supports_prediction": true,
+      "supports_failure_mode": true,
+      "reduced_motion_mode": "instant_state_swap"
+    },
+    {
+      "id": "VIZ-V6-CROSSING-SEGMENTS",
+      "engine": "Deterministic trace state machine",
+      "title": "Crossing segments",
+      "target_entity": "MATH-SEGMENT-PREDICATE-001",
+      "slug": "crossing-segments",
+      "spec_path": "08_INTERACTIVE_EXPERIENCES/V6_LAB_CONTRACTS.md",
+      "supports_prediction": true,
+      "supports_failure_mode": true,
+      "reduced_motion_mode": "instant_state_swap"
+    },
+    {
+      "id": "VIZ-V6-DUAL-CERTIFICATE",
+      "engine": "Deterministic trace state machine",
+      "title": "Dual certificate",
+      "target_entity": "MATH-DUAL-CERTIFICATE-001",
+      "slug": "dual-certificate",
+      "spec_path": "08_INTERACTIVE_EXPERIENCES/V6_LAB_CONTRACTS.md",
+      "supports_prediction": true,
+      "supports_failure_mode": true,
+      "reduced_motion_mode": "instant_state_swap"
+    },
+    {
+      "id": "VIZ-V6-STABLE-LOGISTIC",
+      "engine": "Deterministic trace state machine",
+      "title": "Learning and decisions",
+      "target_entity": "AI-LOGISTIC-LOSS-001",
+      "slug": "stable-logistic",
+      "spec_path": "08_INTERACTIVE_EXPERIENCES/V6_LAB_CONTRACTS.md",
+      "supports_prediction": true,
+      "supports_failure_mode": true,
+      "reduced_motion_mode": "instant_state_swap"
+    },
+    {
+      "id": "VIZ-V6-JOIN-ORDER",
+      "engine": "Deterministic trace state machine",
+      "title": "Join ordering with physical properties reference trace",
+      "target_entity": "SYS-QUERY-SUBSETS-001",
+      "slug": "join-order",
+      "spec_path": "08_INTERACTIVE_EXPERIENCES/V6_LAB_CONTRACTS.md",
+      "supports_prediction": true,
+      "supports_failure_mode": true,
+      "reduced_motion_mode": "instant_state_swap"
+    },
+    {
+      "id": "VIZ-V6-PHI-LIVENESS",
+      "engine": "Deterministic trace state machine",
+      "title": "SSA merge and liveness reference trace",
+      "target_entity": "SYS-SSA-MERGE-001",
+      "slug": "phi-liveness",
+      "spec_path": "08_INTERACTIVE_EXPERIENCES/V6_LAB_CONTRACTS.md",
+      "supports_prediction": true,
+      "supports_failure_mode": true,
+      "reduced_motion_mode": "instant_state_swap"
+    },
+    {
+      "id": "VIZ-V6-FILTERED-TOP-K",
+      "engine": "Deterministic trace state machine",
+      "title": "Exact vector search and metric choice reference trace",
+      "target_entity": "AI-VEC-EXACT-TOPK-001",
+      "slug": "filtered-top-k",
+      "spec_path": "08_INTERACTIVE_EXPERIENCES/V6_LAB_CONTRACTS.md",
+      "supports_prediction": true,
+      "supports_failure_mode": true,
+      "reduced_motion_mode": "instant_state_swap"
+    },
+    {
+      "id": "VIZ-V6-GROUPED-ATTENTION",
+      "engine": "Deterministic trace state machine",
+      "title": "Grouped attention and shared KV reference trace",
+      "target_entity": "AI-ATTN-GROUPS-001",
+      "slug": "grouped-attention",
+      "spec_path": "08_INTERACTIVE_EXPERIENCES/V6_LAB_CONTRACTS.md",
+      "supports_prediction": true,
+      "supports_failure_mode": true,
+      "reduced_motion_mode": "instant_state_swap"
+    },
+    {
+      "id": "VIZ-V6-AFFINE-TRACEBACK",
+      "engine": "Deterministic trace state machine",
+      "title": "Local alignment score reference trace",
+      "target_entity": "SPEC-ALIGN-LOCAL-001",
+      "slug": "affine-traceback",
+      "spec_path": "08_INTERACTIVE_EXPERIENCES/V6_LAB_CONTRACTS.md",
+      "supports_prediction": true,
+      "supports_failure_mode": true,
+      "reduced_motion_mode": "instant_state_swap"
+    },
+    {
+      "id": "VIZ-V6-BOX-HIERARCHY",
+      "engine": "Deterministic trace state machine",
+      "title": "Bounding volume hierarchies and SAH reference trace",
+      "target_entity": "SPEC-BVH-SAH-001",
+      "slug": "box-hierarchy",
+      "spec_path": "08_INTERACTIVE_EXPERIENCES/V6_LAB_CONTRACTS.md",
+      "supports_prediction": true,
+      "supports_failure_mode": true,
+      "reduced_motion_mode": "instant_state_swap"
+    },
+    {
+      "id": "VIZ-V6-COMPRESSION-NEIGHBORHOOD",
+      "engine": "Deterministic trace state machine",
+      "title": "Compression neighborhood",
+      "target_entity": "SPEC-BWT-REFERENCE-001",
+      "slug": "compression-neighborhood",
+      "spec_path": "08_INTERACTIVE_EXPERIENCES/V6_LAB_CONTRACTS.md",
+      "supports_prediction": true,
+      "supports_failure_mode": true,
+      "reduced_motion_mode": "instant_state_swap"
+    }
+  ]
+}

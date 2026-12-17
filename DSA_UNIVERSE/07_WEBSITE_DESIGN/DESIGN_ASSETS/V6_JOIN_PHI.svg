@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 650 275" role="img" aria-labelledby="title desc">
+  <title id="title">Join prefixes and edge-specific phi inputs</title>
+  <desc id="desc">On the left two tables join before a third is added. On the right a cold path carries a, a hot path carries b, and the selected edge determines the phi operand.</desc>
+  <rect x="2" y="2" width="646" height="271" rx="12" fill="#f8fafc" stroke="#94a3b8"/>
+  <g font-family="system-ui,sans-serif" font-size="15" fill="#172554">
+    <text x="24" y="32" font-weight="700">Join order</text>
+    <text x="340" y="32" font-weight="700">SSA liveness</text>
+    <text x="30" y="76">Table 0</text><text x="126" y="76">Table 1</text><text x="224" y="150">Table 2</text>
+    <text x="61" y="150">Prefix {0,1}</text><text x="101" y="223">Full plan</text>
+    <text x="354" y="76">Cold</text><text x="569" y="76">Hot</text>
+    <text x="394" y="119">a</text><text x="543" y="119">b</text>
+    <text x="398" y="199">φ selects by incoming edge</text>
+  </g>
+  <g fill="none" stroke="#1e40af" stroke-width="2.5" stroke-linecap="round">
+    <path d="M 62 86 L 102 129 M 153 86 L 107 129 M 113 158 L 140 202 M 237 158 L 145 202"/>
+    <path d="M 374 86 L 469 168 M 591 86 L 475 168"/>
+  </g>
+  <path d="M 315 50 V 234" fill="none" stroke="#94a3b8" stroke-dasharray="5 5"/>
+</svg>

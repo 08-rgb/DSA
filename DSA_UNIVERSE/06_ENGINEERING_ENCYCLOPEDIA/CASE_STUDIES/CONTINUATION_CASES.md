@@ -1,0 +1,17 @@
+# Implementation evidence from the continuation
+
+Sources and checked versions live in [the source registry](../../11_STRUCTURED_DATA/sources.json). “Verified implementation” means the cited code path was inspected. “Documented behavior” means the public project documentation states the behavior. The educational harness executes the companion snippets and fixtures.
+
+| Case | Evidence and specific claim | Workload and boundary |
+|---|---|---|
+| CASE-SYMPY-CRT-001 | **Verified implementation.** SymPy 1.13.3 `sympy/ntheory/modular.py`, `crt`, `solve_congruence`, `crt1` and `crt2`. The checked fast path tests a computed result against inputs and falls back on general congruence solving when the test fails. | Repeated residues against fixed coprime moduli can reuse factors. Without the coprime guarantee use the general checked path. No package-level performance measurements. |
+| CASE-SQLITE-NGQP-001 | **Documented behavior.** SQLite's NGQP guide, section “The N Nearest Neighbors or ‘N3’ Algorithm.” It retains multiple partial paths instead of a single greedy nearest-neighbor choice. | More retained paths improve candidate diversity while requiring more search effort. Do not infer the exact planner result for a query without evaluating its schema and statistics. |
+| CASE-LLVM-PHI-001 | **Documented behavior.** LLVM 19.1 LangRef, “phi Instruction.” The selection uses the incoming predecessor, and uses of incoming values occur on the edge. | This gives optimizers a model for data flowing over different paths. It does not promise a machine-level phi instruction or a fixed lowering. |
+| CASE-FAISS-FLAT-001 | **Verified implementation.** Faiss v1.9.0 `faiss/IndexFlat.cpp`, `IndexFlat::search`, including `knn_inner_product` and `knn_L2sqr` dispatch. | Exact flat search offers a recall baseline and consumes raw vector storage. The cited branch represents CPU flat index behavior. No latency numbers measured. |
+| CASE-TORCH-GQA-001 | **Documented behavior.** PyTorch 2.6 functional scaled-dot-product attention reference, `enable_gqa` pseudocode and documented constraints. | Group sharing is an attention semantics choice. The pseudocode expresses repeated K/V; optimized implementations can avoid materialization. Backend/device support and actual memory gains need measurement. |
+| CASE-BIOPYTHON-LOCAL-001 | **Documented behavior.** Biopython 1.85 pairwise alignment tutorial names algorithms, scoring APIs and local mode. | Flexible scoring behavior can differ from the educational score-only linear implementation. Use exact penalty settings when comparing. |
+| CASE-PBRT-BVH-001 | **Code and documented design.** PBRT 4e, “The Surface Area Heuristic” and `BVHAggregate` build and traversal fragments, by Matt Pharr, Wenzel Jakob and Greg Humphreys. | Bucket-based splitting limits candidate evaluation. Documented heuristics depend on object/ray distributions. The example cost calculation is educational, with no timing claims. |
+
+Related existing case SYS-LINUX-EEVDF-001 has independent release evidence in Linux v6.12's scheduler documentation. The checkpoint avoids introducing a second canonical case ID. NVIDIA's Mark Harris tutorial is tutorial evidence for the reduction stages and records historical devices, rather than measuring the new Python snippet or a current GPU.
+
+[Creative and Implementation Freedom](../../00_START_HERE/MASTER_PROJECT_SPECIFICATION.md#creative-and-implementation-freedom)

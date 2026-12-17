@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 220" role="img" aria-label="Binary Search halving search space to find 72 in 2 comparisons">
+  <title>Binary Search Halving Progression</title>
+  <rect width="760" height="220" rx="12" fill="#FAF9F6" stroke="#E5E7EB"/>
+  <text x="28" y="34" font-family="Georgia, serif" font-size="18" font-weight="700" fill="#111827">Binary Search Discovery: Target = 72 (Found in 2 Probes)</text>
+  <text x="28" y="64" font-family="sans-serif" font-size="12" font-weight="600" fill="#4B5563">Step 1: Inspect mid = 4 (value 36 &lt; 72) → Discard left half [0..4]</text>
+  <g font-family="monospace" font-size="13" text-anchor="middle">
+    <rect x="28" y="74" width="66" height="36" rx="4" fill="#F3F4F6" stroke="#D1D5DB"/><text x="61" y="97" fill="#9CA3AF">4</text>
+    <rect x="98" y="74" width="66" height="36" rx="4" fill="#F3F4F6" stroke="#D1D5DB"/><text x="131" y="97" fill="#9CA3AF">12</text>
+    <rect x="168" y="74" width="66" height="36" rx="4" fill="#F3F4F6" stroke="#D1D5DB"/><text x="201" y="97" fill="#9CA3AF">19</text>
+    <rect x="238" y="74" width="66" height="36" rx="4" fill="#F3F4F6" stroke="#D1D5DB"/><text x="271" y="97" fill="#9CA3AF">25</text>
+    <rect x="308" y="74" width="66" height="36" rx="4" fill="#EDE9FE" stroke="#7C3AED" stroke-width="2"/><text x="341" y="97" font-weight="700" fill="#5B21B6">36</text>
+    <rect x="378" y="74" width="66" height="36" rx="4" fill="#FFFFFF" stroke="#7C3AED"/><text x="411" y="97" fill="#111827">48</text>
+    <rect x="448" y="74" width="66" height="36" rx="4" fill="#FFFFFF" stroke="#7C3AED"/><text x="481" y="97" fill="#111827">59</text>
+    <rect x="518" y="74" width="66" height="36" rx="4" fill="#FFFFFF" stroke="#7C3AED"/><text x="551" y="97" fill="#111827">72</text>
+    <rect x="588" y="74" width="66" height="36" rx="4" fill="#FFFFFF" stroke="#7C3AED"/><text x="621" y="97" fill="#111827">84</text>
+    <rect x="658" y="74" width="66" height="36" rx="4" fill="#FFFFFF" stroke="#7C3AED"/><text x="691" y="97" fill="#111827">96</text>
+  </g>
+  <text x="28" y="142" font-family="sans-serif" font-size="12" font-weight="600" fill="#059669">Step 2: Remaining [5..9] → Inspect mid = 7 (value 72 == 72) → MATCH!</text>
+  <g font-family="monospace" font-size="13" text-anchor="middle">
+    <rect x="378" y="152" width="66" height="36" rx="4" fill="#FFFFFF" stroke="#CBD5E1"/><text x="411" y="175" fill="#4B5563">48</text>
+    <rect x="448" y="152" width="66" height="36" rx="4" fill="#FFFFFF" stroke="#CBD5E1"/><text x="481" y="175" fill="#4B5563">59</text>
+    <rect x="518" y="152" width="66" height="36" rx="4" fill="#D1FAE5" stroke="#059669" stroke-width="2.5"/><text x="551" y="175" font-weight="700" fill="#065F46">72 ✓</text>
+    <rect x="588" y="152" width="66" height="36" rx="4" fill="#FFFFFF" stroke="#CBD5E1"/><text x="621" y="175" fill="#4B5563">84</text>
+    <rect x="658" y="152" width="66" height="36" rx="4" fill="#FFFFFF" stroke="#CBD5E1"/><text x="691" y="175" fill="#4B5563">96</text>
+  </g>
+</svg>

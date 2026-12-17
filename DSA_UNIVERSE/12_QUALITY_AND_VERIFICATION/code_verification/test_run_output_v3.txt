@@ -1,0 +1,26 @@
+test_19_combinatorics_and_probability (__main__.TestDSAUniverseV3PhasesAToF.test_19_combinatorics_and_probability) ... ok
+test_20_bit_manipulation_and_recurrences (__main__.TestDSAUniverseV3PhasesAToF.test_20_bit_manipulation_and_recurrences) ... ok
+test_21_circular_buffer_and_csr_matrix (__main__.TestDSAUniverseV3PhasesAToF.test_21_circular_buffer_and_csr_matrix) ... ok
+test_22_monotonic_stack_and_queue (__main__.TestDSAUniverseV3PhasesAToF.test_22_monotonic_stack_and_queue) ... ok
+test_23_dary_heap_and_bitset_dp (__main__.TestDSAUniverseV3PhasesAToF.test_23_dary_heap_and_bitset_dp) ... ok
+test_24_search_family_suite (__main__.TestDSAUniverseV3PhasesAToF.test_24_search_family_suite) ... ok
+test_25_shell_bucket_bitonic_sorts (__main__.TestDSAUniverseV3PhasesAToF.test_25_shell_bucket_bitonic_sorts) ... ok
+test_26_sequence_patterns_and_order_stats (__main__.TestDSAUniverseV3PhasesAToF.test_26_sequence_patterns_and_order_stats) ... ok
+test_27_rabin_karp_z_manacher (__main__.TestDSAUniverseV3PhasesAToF.test_27_rabin_karp_z_manacher) ... ok
+test_28_backtracking_and_mitm (__main__.TestDSAUniverseV3PhasesAToF.test_28_backtracking_and_mitm) ... ok
+test_29_greedy_huffman_and_advanced_dp (__main__.TestDSAUniverseV3PhasesAToF.test_29_greedy_huffman_and_advanced_dp) ... ok
+test_30_randomized_approx_streaming (__main__.TestDSAUniverseV3PhasesAToF.test_30_randomized_approx_streaming) ... ok
+test_31_treap_split_merge (__main__.TestDSAUniverseV3PhasesAToF.test_31_treap_split_merge) ... ok
+test_32_trie_and_suffix_array (__main__.TestDSAUniverseV3PhasesAToF.test_32_trie_and_suffix_array) ... ok
+test_33_sparse_table_and_persistent_segtree (__main__.TestDSAUniverseV3PhasesAToF.test_33_sparse_table_and_persistent_segtree) ... ok
+test_34_kdtree_nearest_neighbor (__main__.TestDSAUniverseV3PhasesAToF.test_34_kdtree_nearest_neighbor) ... ok
+test_35_graph_core_topo_bipartite (__main__.TestDSAUniverseV3PhasesAToF.test_35_graph_core_topo_bipartite) ... ok
+test_36_floyd_prim_dinic_matching (__main__.TestDSAUniverseV3PhasesAToF.test_36_floyd_prim_dinic_matching) ... ok
+test_37_bridges_eulerian_pagerank (__main__.TestDSAUniverseV3PhasesAToF.test_37_bridges_eulerian_pagerank) ... ok
+test_38_lca_binary_lifting (__main__.TestDSAUniverseV3PhasesAToF.test_38_lca_binary_lifting) ... ok
+
+----------------------------------------------------------------------
+Ran 20 tests in 0.005s
+
+OK
+Python version: 3.11.2

@@ -1,0 +1,41 @@
+---
+/**
+ * Honest status badges: maturity level, code-verification status and
+ * coverage status — surfaced on every entity page per the V10 handoff
+ * ("Honest Badges" mandatory standard).
+ */
+interface Props {
+  maturity?: number;
+  verification?: string;
+  status?: string;
+  extra?: Array<{ text: string; cls?: string; title?: string }>;
+}
+const { maturity, verification, status, extra = [] } = Astro.props;
+
+const verifMap: Record<string, { cls: string; label: string; title: string }> = {
+  verified_executed: { cls: 'ok', label: 'verified_executed', title: 'Code executed locally in the verification harness' },
+  partially_verified: { cls: 'warn', label: 'partially_verified', title: 'Some code executed locally; exact snippet equivalence not established' },
+  reviewed_unexecuted: { cls: '', label: 'reviewed_unexecuted', title: 'Code reviewed by hand but not executed in this package' },
+  verification_pending: { cls: 'warn', label: 'verification_pending', title: 'Verification pass still pending for this record' },
+  not_applicable: { cls: '', label: 'no code', title: 'Narrative or registry record without executable code claims' },
+};
+
+const verif = verification ? verifMap[verification] : undefined;
+const maturityLabel = maturity !== undefined ? `Maturity ${maturity}/8` : null;
+const maturityTitle =
+  maturity !== undefined
+    ? ['Discovered', 'Mapped', 'Sourced', 'Researched', 'Partially authored', 'Fully authored', 'Technically reviewed', 'Specified for presentation', 'Implementation-ready'][maturity] ?? ''
+    : undefined;
+---
+<span class="badges" style="display:inline-flex;gap:0.4rem;flex-wrap:wrap;">
+  {maturityLabel && (
+    <span class="badge accent" title={maturityTitle}>{maturityLabel}</span>
+  )}
+  {verif && (
+    <span class={`badge ${verif.cls}`} title={verif.title}>{verif.label}</span>
+  )}
+  {status && <span class="badge" title="Coverage status tracked in COVERAGE_REPORT.md">{status.replaceAll('_', ' ')}</span>}
+  {extra.map((e) => (
+    <span class={`badge ${e.cls ?? ''}`} title={e.title}>{e.text}</span>
+  ))}
+</span>

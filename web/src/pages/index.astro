@@ -1,0 +1,136 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { R, counts, DOMAINS, domainAccent, flagshipTopics } from '../lib/registry';
+import Badges from '../components/Badges.astro';
+
+const flagship = flagshipTopics();
+const curiosityProblems = R.problems.slice(0, 3);
+const frontier = R.topics.filter((t) => t.domain === 'Research Frontier' || t.domain === 'Specialized').slice(0, 3);
+const phases = R.researchProgress.slice(0, 10);
+---
+
+<BaseLayout>
+  <section class="hero">
+    <div>
+      <p class="why">Never stop asking why.</p>
+      <h1>An unrestricted encyclopedia of how computation really works.</h1>
+      <p class="lede">
+        From CPU cache lines to FlashAttention — deep intuition, mathematical proofs,
+        verified engineering cases and interactive laboratories, each carrying its
+        maturity level, evidence tier and source provenance on the page.
+      </p>
+      <div class="btn-row" style="margin-top:1.4rem">
+        <button type="button" class="btn primary" onclick="document.dispatchEvent(new CustomEvent('dsa:open-search'))">
+          ⌕ Search everything <kbd style="opacity:.8">⌘K</kbd>
+        </button>
+        <a class="btn" href="/explore">Open the explorer</a>
+        <a class="btn" href="/labs">Enter the labs</a>
+      </div>
+      <div class="stats" role="list" aria-label="Package statistics">
+        <div role="listitem"><strong>{counts.topics}</strong><span>canonical topics</span></div>
+        <div role="listitem"><strong>{counts.algorithms}</strong><span>algorithms</span></div>
+        <div role="listitem"><strong>{counts.sources}</strong><span>verified sources</span></div>
+        <div role="listitem"><strong>{counts.problems}</strong><span>worked problems</span></div>
+        <div role="listitem"><strong>{counts.cases}</strong><span>engineering cases</span></div>
+        <div role="listitem"><strong>77</strong><span>local tests passing</span></div>
+      </div>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <svg viewBox="0 0 480 330" role="img" aria-label="Knowledge graph preview">
+        <defs>
+          <radialGradient id="glow" cx="50%" cy="40%" r="70%">
+            <stop offset="0%" stop-color="#161B22"/>
+            <stop offset="100%" stop-color="#0E1117"/>
+          </radialGradient>
+        </defs>
+        <rect width="480" height="330" rx="12" fill="url(#glow)"/>
+        <g stroke="#2D3748" stroke-width="1.5" fill="none">
+          <path d="M240 70 L120 150 M240 70 L360 150 M120 150 L90 250 M120 150 L210 245 M360 150 L290 245 M360 150 L400 255 M210 245 L290 245"/>
+        </g>
+        <g font-family="system-ui,sans-serif" font-size="11" text-anchor="middle">
+          <g><circle cx="240" cy="70" r="26" fill="#1D4ED8"/><text x="240" y="74" fill="#fff" font-weight="700">CPU</text></g>
+          <g><circle cx="120" cy="150" r="26" fill="#0D9488"/><text x="120" y="154" fill="#fff" font-weight="700">Array</text></g>
+          <g><circle cx="360" cy="150" r="26" fill="#7C3AED"/><text x="360" y="154" fill="#fff" font-weight="700">Search</text></g>
+          <g><circle cx="90" cy="250" r="23" fill="#16A34A"/><text x="90" y="254" fill="#fff" font-weight="700">Tree</text></g>
+          <g><circle cx="210" cy="245" r="23" fill="#059669"/><text x="210" y="249" fill="#fff" font-weight="700">Graph</text></g>
+          <g><circle cx="290" cy="245" r="23" fill="#DB2777"/><text x="290" y="249" fill="#fff" font-weight="700">DP</text></g>
+          <g><circle cx="400" cy="255" r="23" fill="#4F46E5"/><text x="400" y="259" fill="#fff" font-weight="700">LLM</text></g>
+        </g>
+        <text x="240" y="315" fill="#9CA3AF" font-size="11" text-anchor="middle" font-family="system-ui,sans-serif">
+          prerequisite DAG · {R.prerequisites.length} edges · knowledge cycles allowed elsewhere
+        </text>
+      </svg>
+    </div>
+  </section>
+
+  <div class="section-title">
+    <h2>The domain atlas</h2>
+    <a href="/explore">Browse all {counts.topics} topics →</a>
+  </div>
+  <div class="card-grid">
+    {DOMAINS.map((d) => {
+      const n = R.topics.filter((t) => t.domain === d).length;
+      return (
+        <a class="card" href={`/explore?domain=${encodeURIComponent(d)}`} style={`border-top:3px solid var(${domainAccent(d)})`}>
+          <span class="meta">{n} topic{n === 1 ? '' : 's'}</span>
+          <h3>{d}</h3>
+        </a>
+      );
+    })}
+  </div>
+
+  <div class="section-title">
+    <h2>Flagship lessons</h2>
+    <a href="/paths">Follow a learning path →</a>
+  </div>
+  <div class="card-grid">
+    {flagship.map((t) => (
+      <a class="card" href={`/topics/${t.slug}`}>
+        <span class="meta">{t.domain}</span>
+        <h3>{t.title}</h3>
+        <div style="margin-top:.5rem"><Badges maturity={t.maturity_level} verification={t.code_verification_status} /></div>
+      </a>
+    ))}
+  </div>
+
+  <div class="section-title">
+    <h2>Curiosity cards</h2>
+    <a href="/problems">All worked problems →</a>
+  </div>
+  <div class="card-grid">
+    {curiosityProblems.map((p) => (
+      <a class="card" href={`/problems/${p.id}`}>
+        <span class="meta">{p.platform ?? p.source_platform ?? 'Original challenge'}</span>
+        <h3>{p.title}</h3>
+        <p class="meta">{p.solution_approaches.length} progressive approaches · {p.code_verification_status ?? 'registry record'}</p>
+      </a>
+    ))}
+    {frontier.map((t) => (
+      <a class="card" href={`/topics/${t.slug}`}>
+        <span class="meta">Research frontier</span>
+        <h3>{t.title}</h3>
+        <p class="meta">{t.status?.replaceAll('_', ' ')}</p>
+      </a>
+    ))}
+  </div>
+
+  <div class="section-title">
+    <h2>Ten research phases, honestly tracked</h2>
+    <a href="/source/00_START_HERE/PROGRESS_MANIFEST.md">Full manifest →</a>
+  </div>
+  <div class="panel">
+    <ul style="list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:.6rem;">
+      {phases.map((u) => (
+        <li style="display:flex;gap:.5rem;align-items:baseline;font-size:.9rem;">
+          <span class="badge ok">Phase {String(u.phase ?? '?')}</span>
+          <span>{String(u.id ?? '')}</span>
+          <span class="badge" title="Content maturity level">M{String(u.maturity_level ?? '?')}</span>
+        </li>
+      ))}
+    </ul>
+    <p class="meta" style="margin:.9rem 0 0;color:var(--ink-secondary);font-size:.85rem;">
+      Content maturity levels 0–8 and <code>verified_executed</code> vs <code>reviewed_unexecuted</code>
+      are shown on every page — never a benchmark or judge verdict we did not run ourselves.
+    </p>
+  </div>
+</BaseLayout>

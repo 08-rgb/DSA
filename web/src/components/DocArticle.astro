@@ -1,0 +1,46 @@
+---
+/**
+ * Renders a compiled document: panelized sections (for the mode switcher),
+ * TOC-anchored headings and the collapsible Creative & Implementation
+ * Freedom appendix (preserved verbatim, never dropped).
+ */
+import type { CompiledDoc } from '../lib/types';
+
+interface Props {
+  doc: CompiledDoc;
+  showAnchors?: boolean;
+}
+
+const { doc, showAnchors = true } = Astro.props;
+---
+
+<article class="doc">
+  {doc.sections.map((sec) => (
+    <section
+      id={sec.id ?? undefined}
+      class={`sec-${sec.kind}`}
+      data-section-kind={sec.kind}
+      set:html={sec.html}
+    />
+  ))}
+  {showAnchors && (
+    <script is:inline>
+      // Add hover/focus "§" anchors to h2 headings inside .doc.
+      document.querySelectorAll('.doc section > h2[id]').forEach(function (h) {
+        if (h.querySelector('.sec-anchor')) return;
+        var a = document.createElement('a');
+        a.className = 'sec-anchor';
+        a.href = '#' + h.id;
+        a.textContent = '§';
+        a.setAttribute('aria-label', 'Link to section: ' + h.textContent);
+        h.appendChild(a);
+      });
+    </script>
+  )}
+  {doc.freedomHtml && (
+    <details class="freedom">
+      <summary>Creative &amp; Implementation Freedom policy (preserved from the source document)</summary>
+      <div set:html={doc.freedomHtml} />
+    </details>
+  )}
+</article>

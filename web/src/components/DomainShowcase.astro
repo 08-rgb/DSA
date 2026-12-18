@@ -1,0 +1,46 @@
+---
+/**
+ * Shared domain-showcase page frame: eyebrow + lede + filtered topic cards
+ * + optional extra slot. Used by /math, /ai, /frontier (and similar).
+ */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Badges from './Badges.astro';
+import { R, domainAccent } from '../lib/registry';
+
+interface Props {
+  title: string;
+  eyebrow: string;
+  lede: string;
+  filter: (t: (typeof R.topics)[number]) => boolean;
+  emptyNote?: string;
+}
+
+const { title, eyebrow, lede, filter, emptyNote } = Astro.props;
+const topics = R.topics.filter(filter);
+---
+
+<BaseLayout title={title} description={lede}>
+  <header class="page-head">
+    <p class="eyebrow">{eyebrow}</p>
+    <h1>{title}</h1>
+    <p class="lede">{lede}</p>
+  </header>
+
+  <slot />
+
+  {topics.length > 0 ? (
+    <div class="card-grid">
+      {topics.map((t) => (
+        <a class="card" href={`/topics/${t.slug}`} style={`border-top:3px solid var(${domainAccent(t.domain)})`}>
+          <span class="meta">{t.domain}{t.status ? ` · ${t.status.replaceAll('_', ' ')}` : ''}</span>
+          <h3>{t.title}</h3>
+          <div style="margin-top:.5rem">
+            <Badges maturity={t.maturity_level} verification={t.code_verification_status} />
+          </div>
+        </a>
+      ))}
+    </div>
+  ) : (
+    <p class="meta" style="color:var(--ink-secondary)">{emptyNote ?? 'No records yet.'}</p>
+  )}
+</BaseLayout>

@@ -1,0 +1,28 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import KnowledgeGraph from '../components/graph/KnowledgeGraph';
+import { counts } from '../lib/registry';
+---
+
+<BaseLayout title="Knowledge Graph Explorer" description="Interactive ego-centric graph of all canonical topics, algorithms, prerequisite paths and relationships.">
+  <header class="page-head">
+    <p class="eyebrow">Knowledge Graph Explorer</p>
+    <h1>Every concept, connected</h1>
+    <p class="lede">
+      {counts.topics} topics and {counts.algorithms} algorithms with {counts.prerequisites}
+      prerequisite edges (a validated DAG — no circular dependencies) plus {counts.relationships}
+      conceptual relationships where cycles are allowed and expected. Click a node for its ego
+      neighborhood and trace prerequisites upward.
+    </p>
+  </header>
+  <KnowledgeGraph client:visible />
+  <div class="callout" style="margin-top:1.5rem">
+    <h3>Why two graphs?</h3>
+    <p class="meta" style="margin:.3rem 0 0">
+      The <strong>prerequisite DAG</strong> must stay acyclic (validated by
+      <code>scripts/validate.mjs</code> at every build) because it defines safe learning order.
+      The <strong>conceptual relationship graph</strong> (<code>uses</code>, <code>alternative-to</code>,
+      <code>generalization-of</code>…) may form rich cycles — reality is not a tree.
+    </p>
+  </div>
+</BaseLayout>

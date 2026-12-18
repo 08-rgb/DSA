@@ -1,0 +1,52 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { R, counts, sourceById } from '../lib/registry';
+
+const evidenceTiers = [...new Set(R.cases.map((c) => c.evidence_status))].sort();
+---
+
+<BaseLayout title="Engineering Museum" description="Verified production case studies and source-code archaeology with evidence-tier badges.">
+  <header class="page-head">
+    <p class="eyebrow">Engineering Museum</p>
+    <h1>{counts.cases} verified engineering cases</h1>
+    <p class="lede">
+      Real systems, real mechanisms — each case carries its evidence tier
+      ({evidenceTiers.join(', ')}) and links to the primary source that documents it.
+      Claims stay bounded by what the source actually says.
+    </p>
+  </header>
+
+  <div class="filters" role="group" aria-label="Evidence tiers">
+    <span class="chip active" style="cursor:default">All tiers</span>
+    {evidenceTiers.map((t) => <span class="chip" style="cursor:default">{t}</span>)}
+  </div>
+
+  <div class="card-grid">
+    {R.cases.map((c) => {
+      const src = sourceById(c.source_ids?.[0] ?? '');
+      return (
+        <a class="card" href={`/cases/${c.id}`}>
+          <span class="meta"><code>{c.id}</code></span>
+          <h3 style="font-size:1.02rem">{c.title}</h3>
+          <p class="meta" style="display:flex;gap:.4rem;flex-wrap:wrap;margin-top:.5rem">
+            <span class={`badge ${c.evidence_status === 'inherited' ? '' : 'ok'}`} title="Evidence tier">{c.evidence_status}</span>
+            {src && <span class="badge" title="Primary source">{src.year ?? src.type}</span>}
+          </p>
+          <p class="meta" style="margin:.5rem 0 0">Open the case dossier →</p>
+        </a>
+      );
+    })}
+  </div>
+
+  <div class="callout" style="margin-top:2rem">
+    <h3>Evidence tiers, honestly applied</h3>
+    <p class="meta" style="margin:.3rem 0 0">
+      <code>verified_implementation</code> — we inspected the cited source ourselves ·
+      <code>documented_decision</code> — the decision is documented by the project ·
+      <code>technical_inference</code> — reasoned from primary facts ·
+      <code>educational_simplification</code> — simplified for teaching, labeled as such ·
+      <code>hypothetical</code> — a thought experiment ·
+      <code>unverified_gap</code> — flagged as unknown. Nothing is promoted between tiers.
+    </p>
+  </div>
+</BaseLayout>

@@ -1,0 +1,127 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { R, lookup, sourcesFor } from '../../../lib/registry';
+import { getDoc } from '../../../lib/docs';
+import type { ProblemRecord } from '../../../lib/types';
+
+export function getStaticPaths() {
+  return R.problems.map((p) => ({ params: { id: p.id }, props: { problem: p } }));
+}
+
+const { problem } = Astro.props as { problem: ProblemRecord };
+
+// Approach labels in this registry embed their complexity, e.g.
+// "Brute Force O(n^2)" — parse it verbatim (never invent one).
+const approaches = (problem.solution_approaches ?? []).map((label) => {
+  const m = label.match(/O\([^)]*\)(?:\s*\/\s*O\([^)]*\))?/);
+  const complexity = m ? m[0] : null;
+  const name = complexity ? label.replace(complexity, '').trim().replace(/\s*[·\-–]\s*$/, '') : label;
+  return { name, complexity, label };
+});
+
+const doc = problem.solution_path ? getDoc(problem.solution_path) : problem.file ? getDoc(problem.file) : null;
+const sources = sourcesFor(problem.source_ids ?? []);
+const topics = (problem.topics ?? []).map((t) => lookup(t)).filter(Boolean);
+---
+
+<BaseLayout title={`${problem.title} — solutions`} description={`Side-by-side complexity comparison of solution approaches for ${problem.title}.`}>
+  <nav class="breadcrumbs" aria-label="Breadcrumb">
+    <a href="/">Home</a><span class="sep">/</span>
+    <a href="/problems">Problems</a><span class="sep">/</span>
+    <a href={`/problems/${problem.id}`}>{problem.id}</a><span class="sep">/</span>
+    <span aria-current="page">solutions</span>
+  </nav>
+
+  <header class="page-head">
+    <p class="eyebrow">Solution Explorer</p>
+    <h1>{problem.title} — brute force → optimal</h1>
+    <p class="lede">
+      Complexity strings are parsed <em>verbatim</em> from the registry's ordered approach
+      labels; the synchronized source document is linked, not duplicated.
+    </p>
+  </header>
+
+  <div class="rail">
+    <div>
+      <div class="card-grid" style="grid-template-columns:repeat(auto-fill,minmax(230px,1fr))">
+        {approaches.map((a, i) => (
+          <div class="card" style={i === approaches.length - 1 ? 'border-color:var(--status-success)' : undefined}>
+            <span class="meta">Approach {i + 1} of {approaches.length}{i === approaches.length - 1 ? ' · optimal' : i === 0 ? ' · baseline' : ''}</span>
+            <h3 style="font-size:1rem">{a.name}</h3>
+            {a.complexity ? (
+              <p class="meta" style="display:flex;gap:.4rem;flex-wrap:wrap;margin-top:.4rem">
+                {a.complexity.split(' / ').map((c) => <span class="badge accent">{c}</span>)}
+              </p>
+            ) : (
+              <p class="meta">complexity not stated in registry (left blank on purpose)</p>
+            )}
+          </div>
+        ))}
+      </div>
+
+      <table style="margin-top:1.6rem">
+        <caption class="meta" style="caption-side:bottom;text-align:left;color:var(--ink-secondary);padding-top:.5rem">
+          Ordered as recorded in <code>problems.json</code> — the ladder moves from naive to optimal.
+        </caption>
+        <thead>
+          <tr><th>#</th><th>Approach</th><th>Complexity (verbatim)</th></tr>
+        </thead>
+        <tbody>
+          {approaches.map((a, i) => (
+            <tr>
+              <td>{i + 1}</td>
+              <td>{a.name}</td>
+              <td><code>{a.complexity ?? '—'}</code></td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+
+      {doc && (
+        <section style="margin-top:2rem">
+          <div class="section-title" style="margin-top:0">
+            <h2>Synchronized source document</h2>
+          </div>
+          <p class="meta" style="color:var(--ink-secondary)">
+            Full worked reasoning: <a href={`/source/${problem.solution_path ?? problem.file}`}>{doc.title}</a>
+          </p>
+          <article class="doc">
+            {doc.sections.slice(0, 8).map((sec) => (
+              <section id={sec.id ?? undefined} class={`sec-${sec.kind}`} set:html={sec.html} />
+            ))}
+          </article>
+        </section>
+      )}
+    </div>
+
+    <aside>
+      <section class="panel">
+        <h2>Problem</h2>
+        <div class="btn-row">
+          <a class="btn" href={`/problems/${problem.id}`}>Back to challenge</a>
+        </div>
+        <dl class="fact-list" style="margin-top:.8rem">
+          <dt>Id</dt><dd><code>{problem.id}</code></dd>
+          <dt>Platform</dt><dd>{problem.platform ?? problem.source_platform ?? 'Original'}</dd>
+          <dt>Verification</dt><dd><code>{problem.code_verification_status ?? 'registry_record'}</code></dd>
+        </dl>
+      </section>
+      {topics.length > 0 && (
+        <section class="panel">
+          <h2>Topics</h2>
+          <div style="display:flex;flex-wrap:wrap;gap:.4rem">
+            {topics.map((t) => <a class="chip" href={t!.route}>{t!.title}</a>)}
+          </div>
+        </section>
+      )}
+      {sources.length > 0 && (
+        <section class="panel">
+          <h2>Sources</h2>
+          <ul style="list-style:none;margin:0;padding:0;font-size:.85rem">
+            {sources.map((s) => <li style="margin:.4rem 0">{s.url ? <a href={s.url} rel="noopener" target="_blank">{s.title}</a> : s.title}</li>)}
+          </ul>
+        </section>
+      )}
+    </aside>
+  </div>
+</BaseLayout>

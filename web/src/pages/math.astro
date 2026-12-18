@@ -1,0 +1,30 @@
+---
+import DomainShowcase from '../components/DomainShowcase.astro';
+import { R, counts } from '../lib/registry';
+
+const proofFiles = [
+  { path: '03_EDUCATIONAL_CONTENT/MATHEMATICS/PROOF_ENCYCLOPEDIA.md', label: 'Proof encyclopedia — 8 canonical proof engines' },
+  { path: '02_KNOWLEDGE_ARCHITECTURE/COMPARATIVE_DECISION_ENCYCLOPEDIA.md', label: 'Comparative decision matrices with flip thresholds' },
+];
+const mathCount = R.topics.filter((t) => t.domain === 'Mathematics').length;
+---
+
+<DomainShowcase
+  title="Math Knowledge Base"
+  eyebrow="Mathematics"
+  lede={`${mathCount} mathematics topics — theorems, inductions, recurrences, FFT/NTT, geometry, NP-reductions — every formula rendered with KaTeX and every proof labeled with its engine.`}
+  filter={(t) => t.domain === 'Mathematics'}
+>
+  <div class="card-grid" style="margin-bottom:1.6rem">
+    {proofFiles.map((f) => (
+      <a class="card" href={`/source/${f.path}`}>
+        <span class="meta">Source document</span>
+        <h3 style="font-size:1rem">{f.label}</h3>
+      </a>
+    ))}
+    <a class="card" href="/algorithms">
+      <span class="meta">Catalog</span>
+      <h3 style="font-size:1rem">Algorithms with stated complexity ({counts.algorithms})</h3>
+    </a>
+  </div>
+</DomainShowcase>

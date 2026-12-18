@@ -1,0 +1,247 @@
+---
+/**
+ * Canonical topic lesson view: honest badges, mode switcher, panelized
+ * document, lab island, and side rail (TOC, reference sheet, relations,
+ * problems, sources). Shared by /topics/:slug and /topics/:slug/:sub.
+ */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import DocArticle from './DocArticle.astro';
+import Toc from './Toc.astro';
+import Badges from './Badges.astro';
+import ModeSwitcher from './ui/ModeSwitcher';
+import BookmarkButton from './ui/BookmarkButton';
+import MemoryLab from './labs/MemoryLab';
+import GraphLab from './labs/GraphLab';
+import DPLab from './labs/DPLab';
+import BinarySearchLab from './labs/BinarySearchLab';
+import {
+  R, domainAccent, topicIds, relationshipsFor, prerequisitesFor,
+  problemsFor, visualizationsFor, sourcesFor, lookup,
+} from '../lib/registry';
+import { getDoc } from '../lib/docs';
+import type { TopicRecord } from '../lib/types';
+
+interface Props {
+  topic: TopicRecord;
+  focusSub?: string;
+}
+
+const { topic, focusSub } = Astro.props;
+const doc = getDoc(topic.contentFile);
+const ids = topicIds(topic);
+const rels = relationshipsFor(ids);
+const prereqs = prerequisitesFor(ids);
+const problems = problemsFor(ids);
+const viz = visualizationsFor(ids);
+const sources = sourcesFor(topic.source_ids);
+
+// Incoming/outgoing prerequisite edges (the strict DAG).
+const prereqIn = R.prerequisites.filter((p) => ids.has(p.target));
+const prereqOut = R.prerequisites.filter((p) => ids.has(p.source));
+
+// Implemented lab islands are keyed by canonical visualization id.
+const IMPLEMENTED = new Set([
+  'VIZ-ARRAY-MEMORY-001',
+  'VIZ-BSEARCH-DISCOVERY-001',
+  'VIZ-GRAPH-DIJKSTRA-001',
+  'VIZ-DP-TABLE-001',
+]);
+const labViz = viz.find((v) => IMPLEMENTED.has(v.id)) ?? null;
+
+const focusHeading = focusSub ? doc?.headings.find((h) => h.id === focusSub) : undefined;
+const relatedChips = rels
+  .map((r) => {
+    const otherId = ids.has(r.source) ? r.target : r.source;
+    const entry = lookup(otherId);
+    return entry ? { ...entry, relation: r.relation, outgoing: ids.has(r.source) } : null;
+  })
+  .filter((x): x is NonNullable<typeof x> => Boolean(x))
+  .slice(0, 14);
+
+const accent = domainAccent(topic.domain);
+---
+
+<BaseLayout title={topic.title} description={`${topic.title} — canonical DSA Universe topic (${topic.domain}). Maturity ${topic.maturity_level}/8, ${topic.code_verification_status}.`} accent={accent}>
+  <nav class="breadcrumbs" aria-label="Breadcrumb">
+    <a href="/">Home</a><span class="sep">/</span>
+    <a href="/explore">Explore</a><span class="sep">/</span>
+    <a href={`/explore?domain=${encodeURIComponent(topic.domain)}`}>{topic.domain}</a><span class="sep">/</span>
+    <span aria-current="page">{topic.title}</span>
+  </nav>
+
+  <header class="page-head">
+    <div style="display:flex;justify-content:space-between;gap:1rem;align-items:flex-start;flex-wrap:wrap;">
+      <div>
+        <p class="eyebrow" style={`color:var(${accent})`}>{topic.kind.replace('-', ' ')} · {topic.domain}</p>
+        <h1>{topic.title}</h1>
+        <div style="display:flex;gap:.5rem;align-items:center;flex-wrap:wrap;margin-top:.6rem">
+          <code class="badge">{topic.id}</code>
+          {(topic.code_ids ?? []).map((cid) => <code class="badge" title="Canonical alias id">{cid}</code>)}
+          <Badges
+            maturity={topic.maturity_level}
+            verification={topic.code_verification_status}
+            status={topic.status}
+          />
+          <BookmarkButton client:load route={`/topics/${topic.slug}`} title={topic.title} kind="topic" />
+        </div>
+      </div>
+    </div>
+    {topic.maturity_note && (
+      <p class="meta" style="color:var(--ink-secondary);margin:.7rem 0 0;font-size:.88rem;max-width:75ch" title="Honest maturity note from the registry">
+        {topic.maturity_note}
+      </p>
+    )}
+    {topic.code_verification_note && (
+      <p class="meta" style="color:var(--ink-secondary);margin:.3rem 0 0;font-size:.85rem;max-width:75ch">
+        {topic.code_verification_note}
+      </p>
+    )}
+  </header>
+
+  <ModeSwitcher client:load />
+
+  {focusSub && focusHeading && (
+    <div class="callout" role="status">
+      <p class="meta" style="margin:0">
+        Focused subtopic: <strong>{focusHeading.text}</strong> —
+        <a href={`/topics/${topic.slug}`}>show the full lesson</a>
+        {doc && <span> · <a href={`/topics/${topic.slug}`}>full lesson</a></span>}
+      </p>
+    </div>
+  )}
+
+  <div class="rail" data-mode-root data-mode="discovery">
+    <div>
+      {/* Interactive lab (implemented engines only — otherwise a spec card below) */}
+      {labViz?.id === 'VIZ-ARRAY-MEMORY-001' && <MemoryLab client:visible />}
+      {labViz?.id === 'VIZ-GRAPH-DIJKSTRA-001' && <GraphLab client:visible />}
+      {labViz?.id === 'VIZ-DP-TABLE-001' && <DPLab client:visible />}
+      {labViz?.id === 'VIZ-BSEARCH-DISCOVERY-001' && <BinarySearchLab client:visible />}
+
+      {!labViz && viz.length > 0 && (
+        <div class="lab">
+          <div class="lab-head">
+            <h3>{viz[0]!.title}</h3>
+            <span class="badge warn" title="Interaction contract exists; lab island not yet implemented in this milestone">specified · not yet implemented</span>
+          </div>
+          <p class="meta" style="color:var(--ink-secondary);font-size:.88rem;margin:.2rem 0 .8rem">
+            Engine <code>{viz[0]!.engine}</code> — deterministic trace state machine per the visualization
+            registry. The full interaction contract lives in the source archive.
+          </p>
+          <div class="btn-row">
+            {viz[0]!.spec_path && (
+              <a class="btn" href={`/source/${viz[0]!.spec_path}`}>Read the lab contract</a>
+            )}
+            <a class="btn" href="/labs">All laboratories</a>
+          </div>
+        </div>
+      )}
+
+      {doc ? (
+        <DocArticle doc={doc} />
+      ) : (
+        <div class="callout warn">
+          <h3>Catalog record</h3>
+          <p class="meta" style="margin:.3rem 0 0">
+            This registry record has no single authored unit yet (coverage status
+            <code> {topic.status}</code>). The canonical explanation will land here when the unit
+            is authored — meanwhile browse related topics below.
+          </p>
+        </div>
+      )}
+    </div>
+
+    <aside>
+      {doc && <Toc headings={doc.headings} />}
+
+      <section class="panel" aria-label="Reference sheet">
+        <h2>Reference sheet</h2>
+        <dl class="fact-list">
+          <dt>Canonical id</dt><dd><code>{topic.id}</code></dd>
+          {topic.aliases.length > 0 && (<><dt>Also known as</dt><dd>{topic.aliases.join(' · ')}</dd></>)}
+          <dt>Domain</dt><dd><a href={`/explore?domain=${encodeURIComponent(topic.domain)}`}>{topic.domain}</a></dd>
+          <dt>Maturity</dt><dd>{topic.maturity_level}/8</dd>
+          <dt>Code</dt><dd><code>{topic.code_verification_status}</code></dd>
+          <dt>Coverage</dt><dd>{topic.status.replaceAll('_', ' ')}</dd>
+          {topic.inherited_v3_maturity_level !== undefined && (
+            <><dt>V3 inherited</dt><dd>M{topic.inherited_v3_maturity_level} · <code>{topic.inherited_v3_code_status}</code></dd></>
+          )}
+        </dl>
+      </section>
+
+      {prereqs.length > 0 && (
+        <section class="panel" aria-label="Prerequisites">
+          <h2>Prerequisite DAG</h2>
+          <ul style="list-style:none;margin:0;padding:0;font-size:.88rem">
+            {prereqIn.map((p) => (
+              <li style="margin:.4rem 0">
+                ← <a href={`/topics/${lookup(p.source)?.slug ?? ''}`}>{lookup(p.source)?.title ?? p.source}</a>
+                {p.reason && <div class="meta" style="color:var(--ink-secondary);font-size:.8rem">{p.reason}</div>}
+              </li>
+            ))}
+            {prereqOut.slice(0, 6).map((p) => (
+              <li style="margin:.4rem 0">
+                → <a href={`/topics/${lookup(p.target)?.slug ?? ''}`}>{lookup(p.target)?.title ?? p.target}</a>
+              </li>
+            ))}
+          </ul>
+          <p class="meta" style="margin:.6rem 0 0;font-size:.78rem;color:var(--ink-secondary)">
+            Acyclic by validation; conceptual cycles live in the knowledge graph, not this DAG.
+          </p>
+        </section>
+      )}
+
+      {relatedChips.length > 0 && (
+        <section class="panel" aria-label="Related entities">
+          <h2>Relationships</h2>
+          <div style="display:flex;flex-wrap:wrap;gap:.4rem">
+            {relatedChips.map((r) => (
+              <a class="chip" href={r.route} title={`${r.outgoing ? 'Outgoing' : 'Incoming'} ${r.relation}`}>
+                <span style="opacity:.65;font-size:.72rem">{r.relation}</span> {r.title}
+              </a>
+            ))}
+          </div>
+        </section>
+      )}
+
+      {problems.length > 0 && (
+        <section class="panel" aria-label="Mapped problems">
+          <h2>Mapped problems</h2>
+          <ul style="list-style:none;margin:0;padding:0;font-size:.88rem">
+            {problems.slice(0, 8).map((p) => (
+              <li style="margin:.35rem 0"><a href={`/problems/${p.id}`}>{p.title}</a></li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      {sources.length > 0 && (
+        <section class="panel" aria-label="Sources">
+          <h2>Primary sources</h2>
+          <ul style="list-style:none;margin:0;padding:0;font-size:.85rem">
+            {sources.slice(0, 6).map((s) => (
+              <li style="margin:.4rem 0">
+                {s.url ? <a href={s.url} rel="noopener" target="_blank">{s.title}</a> : <span>{s.title}</span>}
+                <span class="meta" style="color:var(--ink-secondary)"> · {s.year ?? s.type}</span>
+              </li>
+            ))}
+          </ul>
+          <a class="meta" href="/papers" style="font-size:.82rem">Research library →</a>
+        </section>
+      )}
+    </aside>
+  </div>
+
+  <script is:inline define:vars={{ focusSub }}>
+    if (focusSub) {
+      const el = document.getElementById(focusSub);
+      if (el) {
+        el.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+        el.style.outline = '3px solid var(--focus-ring)';
+        el.style.outlineOffset = '6px';
+        el.style.borderRadius = '8px';
+        setTimeout(() => { el.style.outline = ''; }, 2600);
+      }
+    }
+  </script>
+</BaseLayout>

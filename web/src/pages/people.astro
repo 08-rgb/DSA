@@ -1,0 +1,37 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { R, counts, sourceById } from '../lib/registry';
+---
+
+<BaseLayout title="Contributor Directory" description="Canonical profiles of real engineers and researchers cited by DSA Universe.">
+  <header class="page-head">
+    <p class="eyebrow">Contributor Directory</p>
+    <h1>{counts.people} documented contributors</h1>
+    <p class="lede">
+      Real people, each contribution traceable to a verified source in the research library —
+      biographies stay bounded by what the sources document.
+    </p>
+  </header>
+
+  <div class="card-grid">
+    {R.people.map((p) => (
+      <div class="card">
+        <span class="meta"><code>{p.id}</code></span>
+        <h3>{p.name}</h3>
+        <ul style="margin:.5rem 0 0;padding-left:1.1rem;font-size:.9rem;color:var(--ink-secondary)">
+          {(p.documented_contributions ?? []).map((c) => <li style="margin:.25rem 0">{c}</li>)}
+        </ul>
+        <div class="meta" style="display:flex;gap:.4rem;flex-wrap:wrap;margin-top:.6rem">
+          {(p.sources ?? []).map((sid) => {
+            const s = sourceById(sid);
+            return s ? (
+              s.url
+                ? <a class="badge ok" href={s.url} rel="noopener" target="_blank" title={s.title}>{s.year ?? 'source'} ↗</a>
+                : <span class="badge" title={s.title}>{s.year ?? 'source'}</span>
+            ) : null;
+          })}
+        </div>
+      </div>
+    ))}
+  </div>
+</BaseLayout>

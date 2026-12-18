@@ -1,0 +1,48 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { LEARNING_PATHS, pathStepRoute } from '../lib/registry';
+---
+
+<BaseLayout title="Learning Paths" description="Non-restricting curated lenses over the knowledge graph — fork, switch or ignore at any time.">
+  <header class="page-head">
+    <p class="eyebrow">Optional Learning Paths</p>
+    <h1>Lenses, not lanes</h1>
+    <p class="lede">
+      Seven curated sequences transcribed from <code>LEARNING_PATHS.md</code>. Paths are
+      non-restrictive: enter, switch, fork, or ignore them — the graph underneath never bends to
+      the path. Progress is stored locally in your browser.
+    </p>
+  </header>
+
+  <div class="card-grid" style="grid-template-columns:repeat(auto-fill,minmax(330px,1fr))">
+    {LEARNING_PATHS.map((p) => (
+      <div class="card">
+        <span class="meta"><code>{p.id}</code></span>
+        <h3>{p.name}</h3>
+        <p class="meta">{p.goal}</p>
+        <ol style="list-style:none;margin:.8rem 0 0;padding:0;display:flex;flex-wrap:wrap;gap:.4rem">
+          {p.steps.map((step, i) => {
+            const route = pathStepRoute(step);
+            return (
+              <li style="display:flex;gap:.4rem;align-items:center">
+                <span class="badge" title={`Step ${i + 1}`}>{i + 1}</span>
+                {route
+                  ? <a class="chip" href={route} title="Matched to a canonical topic">{step}</a>
+                  : <span class="chip" style="cursor:default;opacity:.85" title="No canonical topic matched this label exactly — shown verbatim from LEARNING_PATHS.md">{step}</span>}
+              </li>
+            );
+          })}
+        </ol>
+      </div>
+    ))}
+  </div>
+
+  <div class="callout" style="margin-top:1.6rem">
+    <h3>Honest matching</h3>
+    <p class="meta" style="margin:.3rem 0 0">
+      Step labels link to canonical topics only when the label confidently matches one
+      (≥ 60% keyword overlap). Unmatched labels stay as plain chips rather than guessing —
+      the source wording is never rewritten.
+    </p>
+  </div>
+</BaseLayout>

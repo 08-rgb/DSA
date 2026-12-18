@@ -1,0 +1,48 @@
+---
+/** Table-of-contents side panel with scroll-spy (vanilla, tiny). */
+interface Props {
+  headings: Array<{ id: string; text: string; level: number }>;
+  title?: string;
+}
+const { headings, title = 'On this page' } = Astro.props;
+const shown = headings.filter((h) => h.level === 2 || h.level === 3);
+---
+{shown.length > 0 && (
+  <nav class="panel" aria-label={title}>
+    <h2>{title}</h2>
+    <ul class="toc" data-toc>
+      {shown.map((h) => (
+        <li>
+          <a href={`#${h.id}`} class={h.level === 3 ? 'lvl3' : undefined} data-toc-link={h.id}>
+            {h.text}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </nav>
+)}
+<script is:inline>
+  (function () {
+    var links = Array.prototype.slice.call(document.querySelectorAll('[data-toc-link]'));
+    if (!links.length || !('IntersectionObserver' in window)) return;
+    var map = new Map();
+    links.forEach(function (a) {
+      var el = document.getElementById(a.getAttribute('data-toc-link'));
+      if (el) map.set(el, a);
+    });
+    var current = null;
+    var io = new IntersectionObserver(
+      function (entries) {
+        entries.forEach(function (e) {
+          if (e.isIntersecting) {
+            if (current) current.classList.remove('active');
+            current = map.get(e.target);
+            if (current) current.classList.add('active');
+          }
+        });
+      },
+      { rootMargin: '-15% 0px -70% 0px' }
+    );
+    map.forEach(function (_a, el) { io.observe(el); });
+  })();
+</script>

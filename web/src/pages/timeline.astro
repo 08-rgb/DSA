@@ -1,0 +1,63 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { R } from '../lib/registry';
+
+// Historical timeline derived strictly from verified source years.
+const dated = R.sources
+  .filter((s) => typeof s.year === 'number' && s.year >= 1900)
+  .sort((a, b) => a.year! - b.year! || a.title.localeCompare(b.title));
+const years = [...new Set(dated.map((s) => s.year!))];
+const span = years.length ? `${years[0]}–${years[years.length - 1]}` : '';
+
+const decadeSet = [...new Set(years.map((y) => Math.floor(y / 10) * 10))].sort((a, b) => a - b);
+const groups = decadeSet.map((decade) => ({
+  decade,
+  items: dated.filter((s) => Math.floor(s.year! / 10) * 10 === decade),
+}));
+---
+
+<BaseLayout title="Historical Timeline" description={`Chronological computing milestones ${span}, sourced from the verified research library.`}>
+  <header class="page-head">
+    <p class="eyebrow">Historical Timeline</p>
+    <h1>Milestones {span}</h1>
+    <p class="lede">
+      Every entry is a verified source record — {dated.length} dated documents across
+      {years.length} distinct years. Dates come from the registry, not memory.
+    </p>
+  </header>
+
+  <div class="filters" role="group" aria-label="Jump to decade">
+    {groups.map((g) => <a class="chip" href={`#dec-${g.decade}`}>{g.decade}s</a>)}
+  </div>
+
+  {groups.map((g) => (
+    <>
+      <div class="section-title" id={`dec-${g.decade}`} style={{ scrollMarginTop: '5.5rem' }}>
+        <h2>{g.decade}s</h2>
+        <span class="meta" style={{ color: 'var(--ink-secondary)' }}>{g.items.length} sources</span>
+      </div>
+      <ul class="timeline">
+        {g.items.map((s) => (
+          <li>
+            <span class="year">{s.year}</span>{' '}
+            <strong>{s.title}</strong>
+            <div class="meta" style={{ color: 'var(--ink-secondary)' }}>
+              {(s.authors ?? []).join(', ')}{s.venue ? ` — ${s.venue}` : ''}
+            </div>
+            <div class="meta" style={{ display: 'flex', gap: '.4rem', flexWrap: 'wrap', marginTop: '.3rem' }}>
+              <span class={`badge ${s.verification_status.includes('verified') ? 'ok' : 'warn'}`}>{s.verification_status.replaceAll('_', ' ')}</span>
+              <span class="badge">{s.type}</span>
+              <a class="badge" href="/papers">library entry</a>
+              {s.url && <a class="badge" href={s.url} rel="noopener" target="_blank">open ↗</a>}
+            </div>
+          </li>
+        ))}
+      </ul>
+    </>
+  ))}
+
+  <p class="meta" style={{ color: 'var(--ink-secondary)', marginTop: '2rem' }}>
+    Also see <a href="/people">contributor profiles</a> and the
+    <a href="/frontier">research frontier</a> for open questions beyond the record.
+  </p>
+</BaseLayout>

@@ -1,0 +1,41 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Explorer from '../components/ui/Explorer';
+import { R, counts } from '../lib/registry';
+
+const items = [
+  ...R.topics.map((t) => ({
+    id: t.id,
+    slug: t.slug,
+    title: t.title,
+    domain: t.domain,
+    kind: 'topic' as const,
+    maturity: t.maturity_level,
+    verification: t.code_verification_status,
+    status: t.status,
+  })),
+  ...R.algorithms.map((a) => ({
+    id: a.id,
+    slug: a.slug,
+    title: a.title,
+    domain: a.family,
+    kind: 'algorithm' as const,
+    maturity: 5,
+    verification: 'reviewed_unexecuted',
+    status: a.status,
+  })),
+];
+---
+
+<BaseLayout title="Encyclopedia Explorer" description="Browse all canonical DSA Universe topics and algorithms by domain, maturity and verification status.">
+  <header class="page-head">
+    <p class="eyebrow">Encyclopedia Explorer</p>
+    <h1>Browse the canonical registry</h1>
+    <p class="lede">
+      {counts.topics} topics and {counts.algorithms} algorithms from the V10 package — filter by
+      domain, content maturity (0–8) and honest code-verification status. Every record links to
+      its single canonical explanation.
+    </p>
+  </header>
+  <Explorer items={items} client:visible />
+</BaseLayout>

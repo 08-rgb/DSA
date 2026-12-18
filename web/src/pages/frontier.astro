@@ -1,0 +1,26 @@
+---
+import DomainShowcase from '../components/DomainShowcase.astro';
+import { R } from '../lib/registry';
+
+const frontier = R.topics.filter((t) => ['Research Frontier', 'Specialized', 'Quantum Computing'].includes(t.domain));
+const openCount = frontier.filter((t) => t.status.includes('planned') || t.maturity_level < 5).length;
+---
+
+<DomainShowcase
+  title="Research Frontier"
+  eyebrow="Open questions & specialized computing"
+  lede={`${frontier.length} frontier topics — quantum, learning-augmented, privacy, and long-tail specialized chapters. Status badges distinguish Established material from planned expansion (${openCount} still ramping up); open conjectures are never presented as settled.`}
+  filter={(t) => ['Research Frontier', 'Specialized', 'Quantum Computing'].includes(t.domain)}
+>
+  <div class="card-grid" style="margin-bottom:1.6rem">
+    <a class="card" href="/papers">
+      <span class="meta">Evidence</span>
+      <h3 style="font-size:1rem">Primary sources behind the frontier</h3>
+    </a>
+    <a class="card" href="/source/12_QUALITY_AND_VERIFICATION/REMAINING_RESEARCH.md">
+      <span class="meta">Honest gaps</span>
+      <h3 style="font-size:1rem">Remaining research register</h3>
+      <p class="meta">What the package itself lists as still open.</p>
+    </a>
+  </div>
+</DomainShowcase>

@@ -7,7 +7,7 @@ import react from '@astrojs/react';
 // accepts any host/origin header the preview proxy sends.
 export default defineConfig({
   integrations: [react()],
-  server: { host: true, port: 4321 },
+  server: { host: true, port: 4321, allowedHosts: true },
   vite: {
     server: { host: true, allowedHosts: true },
     build: { cssMinify: true },

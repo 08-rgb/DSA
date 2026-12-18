@@ -1,0 +1,88 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import MemoryLab from '../../components/labs/MemoryLab';
+import { R, counts } from '../../lib/registry';
+
+const IMPLEMENTED = new Set(['VIZ-ARRAY-MEMORY-001', 'VIZ-BSEARCH-DISCOVERY-001', 'VIZ-GRAPH-DIJKSTRA-001', 'VIZ-DP-TABLE-001']);
+const implemented = R.visualizations.filter((v) => IMPLEMENTED.has(v.id));
+const speced = R.visualizations.filter((v) => !IMPLEMENTED.has(v.id));
+const engines = [...new Set(R.visualizations.map((v) => v.engine))].sort();
+---
+
+<BaseLayout title="Interactive Laboratories" description="Hub for all DSA Universe deterministic client-side laboratories and their interaction contracts.">
+  <header class="page-head">
+    <p class="eyebrow">Interactive Laboratories</p>
+    <h1>Scientific lab, in your browser</h1>
+    <p class="lede">
+      {counts.visualizations} visualization records across {engines.length} config-driven engines —
+      deterministic client-side simulations with zero mandatory backend. Implemented studios are
+      playable below; the rest expose their signed interaction contracts until built.
+    </p>
+  </header>
+
+  <div class="section-title" style="margin-top:0">
+    <h2>Playable now</h2>
+    <span class="meta" style="color:var(--ink-secondary)">{implemented.length} studios</span>
+  </div>
+  <div class="card-grid">
+    <div class="card">
+      <span class="meta">LinearMemoryEngine · VIZ-ARRAY-MEMORY-001</span>
+      <h3>Array Byte-Address & Resize Lab</h3>
+      <p class="meta">Append/resize trace with exact copy counts, L1 cache-line overlay and the left-to-right insert overwrite failure mode.</p>
+      <a class="btn" href="/topics/arrays" style="margin-top:.6rem">Launch on the Arrays topic →</a>
+    </div>
+    <div class="card">
+      <span class="meta">Deterministic trace · VIZ-BSEARCH-DISCOVERY-001</span>
+      <h3>Binary Search Guided Discovery</h3>
+      <p class="meta">Prediction-before-reveal gate, interval halving visualization and the missing-+1 infinite-loop failure mode.</p>
+      <a class="btn" href="/algorithms/binary-search" style="margin-top:.6rem">Launch on Binary Search →</a>
+    </div>
+    <div class="card">
+      <span class="meta">GraphTraversalEngine · VIZ-GRAPH-DIJKSTRA-001</span>
+      <h3>BFS · DFS · Dijkstra Studio</h3>
+      <p class="meta">Frontier/settle states with distance table, relaxation narration and greedy-settlement invariant callouts.</p>
+      <a class="btn" href={`/topics/${R.topics.find((t) => /graph/i.test(t.title))?.slug ?? 'foundations'}`} style="margin-top:.6rem">Launch on the graph topic →</a>
+    </div>
+    <div class="card">
+      <span class="meta">DPTableEngine · VIZ-DP-TABLE-001</span>
+      <h3>DP Table Lab (Edit Distance)</h3>
+      <p class="meta">Cell-by-cell fill with diagonal/up/left backtrace arrows and O(|a|·|b|) cost model.</p>
+      <a class="btn" href={`/topics/${R.topics.find((t) => /dynamic programming/i.test(t.title))?.slug ?? 'foundations'}`} style="margin-top:.6rem">Launch on DP →</a>
+    </div>
+  </div>
+
+  <div class="section-title">
+    <h2>Live demo — Memory Lab</h2>
+  </div>
+  <MemoryLab client:visible />
+
+  <div class="section-title">
+    <h2>Specified interaction contracts</h2>
+    <span class="meta" style="color:var(--ink-secondary)">{speced.length} records</span>
+  </div>
+  <div class="card-grid">
+    {speced.map((v) => (
+      <div class="card">
+        <span class="meta"><code>{v.id}</code> · {v.engine}</span>
+        <h3 style="font-size:1rem">{v.title}</h3>
+        <p class="meta" style="display:flex;gap:.35rem;flex-wrap:wrap;margin-top:.4rem">
+          {v.supports_prediction && <span class="badge" title="Supports prediction-before-reveal">prediction</span>}
+          {v.supports_failure_mode && <span class="badge warn" title="Supports failure mode">failure mode</span>}
+          <span class="badge" title="Reduced-motion behavior">{v.reduced_motion_mode?.replaceAll('_', ' ') ?? 'instant'}</span>
+        </p>
+        {v.spec_path && <a class="btn" href={`/source/${v.spec_path}`} style="margin-top:.6rem;font-size:.85rem">Read contract →</a>}
+      </div>
+    ))}
+  </div>
+
+  <div class="section-title">
+    <h2>Engine registry</h2>
+  </div>
+  <div class="panel">
+    <ol style="margin:0;padding-left:1.2rem;font-size:.92rem">
+      {engines.map((e) => (
+        <li style="margin:.35rem 0"><code>{e}</code> — {R.visualizations.filter((v) => v.engine === e).length} record(s)</li>
+      ))}
+    </ol>
+  </div>
+</BaseLayout>

@@ -1,0 +1,131 @@
+---
+import '@fontsource-variable/inter';
+import '@fontsource-variable/newsreader';
+import '@fontsource-variable/jetbrains-mono';
+import '../generated/tokens.css';
+import '../styles/global.css';
+import ThemeToggle from '../components/ui/ThemeToggle';
+import CommandPalette from '../components/ui/CommandPalette';
+import { counts } from '../lib/registry';
+
+interface Props {
+  title?: string;
+  description?: string;
+  accent?: string;
+}
+
+const { title, description = 'DSA Universe — an unrestricted, curiosity-first encyclopedia of data structures, algorithms, systems engineering and computational knowledge. Never stop asking why.', accent } = Astro.props;
+const fullTitle = title ? `${title} · DSA Universe` : 'DSA Universe — Never stop asking why.';
+const path = Astro.url.pathname;
+const nav = [
+  { href: '/explore', label: 'Explore' },
+  { href: '/algorithms', label: 'Algorithms' },
+  { href: '/problems', label: 'Problems' },
+  { href: '/labs', label: 'Labs' },
+  { href: '/graph', label: 'Graph' },
+  { href: '/engineering', label: 'Engineering' },
+  { href: '/papers', label: 'Papers' },
+];
+const isCurrent = (href: string) => path === href || path.startsWith(href + '/');
+---
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta name="generator" content={Astro.generator} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <title>{fullTitle}</title>
+    <script is:inline>
+      // Apply saved theme before first paint to avoid a flash.
+      (function () {
+        var t = localStorage.getItem('dsa-theme');
+        if (t !== 'light' && t !== 'dark') {
+          t = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        }
+        document.documentElement.dataset.theme = t;
+        var m = localStorage.getItem('dsa-mode');
+        if (m) document.documentElement.dataset.mode = m;
+      })();
+    </script>
+    {accent && <style is:inline set:html={`html { --page-accent: var(${accent}); }`} />}
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div class="shell">
+      <header class="site-header">
+        <div class="container bar">
+          <a class="brand" href="/">
+            DSA Universe
+            <span class="tagline">Never stop asking why.</span>
+          </a>
+          <nav class="main-nav" aria-label="Primary">
+            {nav.map((n) => (
+              <a href={n.href} aria-current={isCurrent(n.href) ? 'page' : undefined}>{n.label}</a>
+            ))}
+          </nav>
+          <div class="header-actions">
+            <button
+              type="button"
+              class="search-button"
+              aria-label="Search DSA Universe (Command K)"
+              onclick="document.dispatchEvent(new CustomEvent('dsa:open-search'))"
+            >
+              <span aria-hidden="true">⌕</span> Search <kbd>⌘K</kbd>
+            </button>
+            <ThemeToggle client:load />
+          </div>
+        </div>
+      </header>
+      <main id="main" class="main">
+        <div class="container">
+          <slot />
+        </div>
+      </main>
+      <footer class="site-footer">
+        <div class="container cols">
+          <div>
+            <h2>DSA Universe</h2>
+            <p>
+              A curiosity-first encyclopedia and scientific lab. {counts.topics} canonical topics,
+              {counts.sources} verified primary sources, {counts.problems} worked problems —
+              every claim carries its evidence tier.
+            </p>
+            <p><em>Never stop asking why.</em></p>
+          </div>
+          <div>
+            <h2>Encyclopedia</h2>
+            <ul>
+              <li><a href="/explore">Topic explorer</a></li>
+              <li><a href="/algorithms">Algorithm catalog</a></li>
+              <li><a href="/structures">Structures matrix</a></li>
+              <li><a href="/math">Math knowledge base</a></li>
+              <li><a href="/graph">Knowledge graph</a></li>
+            </ul>
+          </div>
+          <div>
+            <h2>Practice & labs</h2>
+            <ul>
+              <li><a href="/problems">Problem encyclopedia</a></li>
+              <li><a href="/labs">Interactive laboratories</a></li>
+              <li><a href="/paths">Learning paths</a></li>
+              <li><a href="/collections">Personal collections</a></li>
+            </ul>
+          </div>
+          <div>
+            <h2>Research</h2>
+            <ul>
+              <li><a href="/papers">Research library</a></li>
+              <li><a href="/engineering">Engineering museum</a></li>
+              <li><a href="/timeline">Historical timeline</a></li>
+              <li><a href="/frontier">Research frontier</a></li>
+              <li><a href="/source/README.md">Source archive</a></li>
+            </ul>
+          </div>
+        </div>
+      </footer>
+    </div>
+    <CommandPalette client:load />
+  </body>
+</html>

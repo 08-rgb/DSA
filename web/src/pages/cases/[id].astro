@@ -1,0 +1,89 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import DocArticle from '../../components/DocArticle.astro';
+import Toc from '../../components/Toc.astro';
+import { R, sourceById } from '../../lib/registry';
+import { getDoc } from '../../lib/docs';
+import type { CaseRecord } from '../../lib/types';
+
+export function getStaticPaths() {
+  return R.cases.map((c) => ({ params: { id: c.id }, props: { caseRec: c } }));
+}
+
+const { caseRec } = Astro.props as { caseRec: CaseRecord };
+const doc = getDoc(caseRec.content_path);
+const sources = (caseRec.source_ids ?? []).map((s) => sourceById(s)).filter(Boolean);
+
+// Find the section that most closely names this case (titles are shared with
+// the compendium headings) so the reader lands near the right dossier.
+const needle = caseRec.title.replace(/`[^`]*`/g, '').toLowerCase().split(/[^a-z0-9]+/).filter((w) => w.length > 3);
+let focusId: string | undefined;
+if (doc && needle.length) {
+  let best = 0;
+  for (const h of doc.headings) {
+    const text = h.text.toLowerCase();
+    const score = needle.filter((w) => text.includes(w)).length;
+    if (score > best) {
+      best = score;
+      focusId = h.id;
+    }
+  }
+  if (best === 0) focusId = undefined;
+}
+---
+
+<BaseLayout title={caseRec.title} description={`Engineering case: ${caseRec.title} — evidence tier ${caseRec.evidence_status}.`}>
+  <nav class="breadcrumbs" aria-label="Breadcrumb">
+    <a href="/">Home</a><span class="sep">/</span>
+    <a href="/engineering">Engineering</a><span class="sep">/</span>
+    <span aria-current="page">{caseRec.id}</span>
+  </nav>
+
+  <header class="page-head">
+    <p class="eyebrow">Engineering case · {caseRec.evidence_status}</p>
+    <h1 set:html={caseRec.title} />
+    <div style="display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.5rem">
+      <code class="badge">{caseRec.id}</code>
+      <span class="badge ok" title="Evidence tier">{caseRec.evidence_status}</span>
+      {sources.map((s) => (
+        s!.url
+          ? <a class="chip" href={s!.url} rel="noopener" target="_blank">Primary source ↗</a>
+          : <span class="chip" style="cursor:default">{s!.title}</span>
+      ))}
+    </div>
+    {focusId && (
+      <p class="meta" style="color:var(--ink-secondary);margin:.6rem 0 0">
+        Jump to: <a href={`#${focusId}`}>matched section in the case compendium</a>
+      </p>
+    )}
+  </header>
+
+  <div class="rail">
+    <div>
+      {doc ? <DocArticle doc={doc} /> : <div class="callout warn">Content file missing.</div>}
+    </div>
+    <aside>
+      {doc && <Toc headings={doc.headings} title="Compendium contents" />}
+      <section class="panel">
+        <h2>Case facts</h2>
+        <dl class="fact-list">
+          <dt>Evidence</dt><dd>{caseRec.evidence_status}</dd>
+          <dt>Sources</dt><dd>{(caseRec.source_ids ?? []).length}</dd>
+          <dt>Document</dt><dd><a href={`/source/${caseRec.content_path}`}>view source doc</a></dd>
+        </dl>
+      </section>
+    </aside>
+  </div>
+
+  <script is:inline define:vars={{ focusId }}>
+    if (focusId) {
+      const el = document.getElementById(focusId);
+      if (el) {
+        el.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+        el.style.outline = '3px solid var(--focus-ring)';
+        el.style.outlineOffset = '6px';
+        setTimeout(() => { el.style.outline = ''; }, 2600);
+      }
+    }
+  </script>
+</BaseLayout>

@@ -141,6 +141,22 @@ export function buildIdIndex({ topics, algorithms, problems, sources, cases, peo
 /* Markdown → HTML (KaTeX + highlight.js + anchor ids + link rewrite)  */
 /* ------------------------------------------------------------------ */
 
+/** Section kind for the mode switcher (h2 heading text heuristic). */
+export function classifyHeading(text) {
+  const h = String(text).toLowerCase();
+  const has = (...words) => words.some((w) => h.includes(w));
+  if (has('engineering case', 'case study', 'real-world', 'real world', 'production', 'in the wild', 'deployed at', 'systems case', 'source-code archaeology', 'source code archaeology')) {
+    return 'engineering';
+  }
+  if (has('proof', 'theorem', 'lemma', 'corollary', 'lower bound', 'open problem', 'conjecture', 'research frontier', 'derivation', 'amortized analysis', 'correctness', 'invariant proof')) {
+    return 'research';
+  }
+  if (has('complexity', 'reference', 'api', 'implementation', 'pseudocode', 'definition', 'invariant', 'structural variant', 'operations', 'trade-off', 'tradeoff', 'when to use', 'comparison', 'decision', 'layout', 'variants', 'mapping', 'cheat sheet', 'summary table')) {
+    return 'reference';
+  }
+  return 'narrative';
+}
+
 function makeRenderer() {
   const md = new MarkdownIt({
     html: true,
@@ -277,13 +293,55 @@ export function compileDoc(absPath) {
 
   const env = { currentRel: rel };
   const headings = extractHeadings(md, body);
-  const html = md.render(body, env);
   const freedomHtml = freedom ? md.render(freedom, env) : '';
 
   const h1Match = body.match(/^#\s+(.+)$/m);
   const title = h1Match ? h1Match[1].replace(/`/g, '').trim() : path.basename(rel, '.md');
 
-  return { path: rel, title, html, freedomHtml, headings, sha256 };
+  // Panelize: split the token stream at h2 boundaries so the site's mode
+  // switcher can show/hide narrative vs reference vs engineering vs research
+  // sections without a page reload. The document h1 is dropped (pages render
+  // the canonical registry title as the single <h1>).
+  const tokens = md.parse(body, env);
+  const stripped = [];
+  let skippedH1 = false;
+  for (let i = 0; i < tokens.length; i++) {
+    const t = tokens[i];
+    if (!skippedH1 && t.type === 'heading_open' && t.tag === 'h1') {
+      skippedH1 = true;
+      i += 2; // skip h1 open + inline + close
+      continue;
+    }
+    stripped.push(t);
+  }
+
+  const chunks = [];
+  let cur = [];
+  for (const t of stripped) {
+    if (t.type === 'heading_open' && t.tag === 'h2') {
+      if (cur.length) chunks.push(cur);
+      cur = [t];
+    } else {
+      cur.push(t);
+    }
+  }
+  if (cur.length) chunks.push(cur);
+
+  const sections = chunks.map((chunk) => {
+    const first = chunk[0];
+    const isH2 = first && first.type === 'heading_open' && first.tag === 'h2';
+    const headingId = isH2 ? first.attrGet('id') : 'overview';
+    const headingText = isH2 && chunk[1] && chunk[1].type === 'inline' ? plainText(chunk[1]) : '';
+    const html = md.renderer.render(chunk, md.options, env);
+    return {
+      id: headingId || 'section',
+      title: headingText,
+      kind: headingText ? classifyHeading(headingText) : 'narrative',
+      html,
+    };
+  });
+
+  return { path: rel, title, sections, headings, freedomHtml, sha256 };
 }
 
 /* ------------------------------------------------------------------ */
@@ -575,4 +633,5 @@ function emit(regs, docs) {
   emitTokensCss(regs.designTokens);
   const manifest = Object.keys(docs).filter((k) => docs[k]).sort();
   emitJson('docs-manifest.json', manifest);
+  emitJson('file-manifest.json', allArchiveFiles());
 }

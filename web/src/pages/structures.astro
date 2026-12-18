@@ -1,0 +1,59 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { R, counts } from '../lib/registry';
+
+const DS_DOMAINS = new Set(['Data Structures', 'Advanced Data Structures', 'Trees', 'Graphs']);
+const structures = R.topics.filter((t) => DS_DOMAINS.has(t.domain));
+---
+
+<BaseLayout title="Structures Matrix" description="Interactive ADT-to-implementation catalog with honest maturity and verification columns.">
+  <header class="page-head">
+    <p class="eyebrow">Data Structure Explorer</p>
+    <h1>Structures matrix</h1>
+    <p class="lede">
+      {structures.length} structure topics × honest columns. Complexity numbers live inside the
+      canonical units (and the algorithm catalog) — this matrix deliberately shows only
+      registry-backed facts: maturity, verification, coverage and links.
+    </p>
+  </header>
+
+  <div style="overflow-x:auto">
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">Structure / topic</th>
+          <th scope="col">Domain</th>
+          <th scope="col">Maturity</th>
+          <th scope="col">Code verification</th>
+          <th scope="col">Coverage</th>
+          <th scope="col">Unit</th>
+        </tr>
+      </thead>
+      <tbody>
+        {structures.map((t) => (
+          <tr>
+            <td>
+              <strong>{t.title}</strong>
+              <div class="meta" style="color:var(--ink-secondary)"><code>{t.id}</code></div>
+            </td>
+            <td>{t.domain}</td>
+            <td><span class="badge accent">M{t.maturity_level}/8</span></td>
+            <td><span class={`badge ${t.code_verification_status === 'verified_executed' ? 'ok' : t.code_verification_status === 'verification_pending' ? 'warn' : ''}`}>{t.code_verification_status}</span></td>
+            <td class="meta">{t.status.replaceAll('_', ' ')}</td>
+            <td><a class="chip" href={`/topics/${t.slug}`}>open →</a></td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+
+  <div class="section-title">
+    <h2>Complexity reference lives in the algorithm catalog</h2>
+  </div>
+  <p class="meta" style="color:var(--ink-secondary);max-width:75ch">
+    For worst-case time / auxiliary space per algorithm (with assumptions), see the
+    <a href="/algorithms">algorithm encyclopedia</a> — {counts.algorithms} records with
+    registry-stated bounds. For side-by-side workload comparisons with flip thresholds, read the
+    <a href="/source/02_KNOWLEDGE_ARCHITECTURE/COMPARATIVE_DECISION_ENCYCLOPEDIA.md">comparative decision encyclopedia</a>.
+  </p>
+</BaseLayout>

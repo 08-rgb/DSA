@@ -1,0 +1,16 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import FullSearch from '../components/ui/FullSearch';
+---
+
+<BaseLayout title="Universal Search" description="Full-page faceted search across every canonical DSA Universe entity and alias.">
+  <header class="page-head">
+    <p class="eyebrow">Universal Search</p>
+    <h1>Find anything in the universe</h1>
+    <p class="lede">
+      Titles, aliases, canonical ids, author names, algorithm families — one BM25-style index
+      over every registry entity. Also available anywhere with <kbd>⌘K</kbd>.
+    </p>
+  </header>
+  <FullSearch client:load initialQuery={Astro.url.searchParams.get('q') ?? ''} />
+</BaseLayout>

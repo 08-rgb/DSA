@@ -5,7 +5,12 @@ package main
 
 import "fmt"
 
-func dijkstra(n int, adj [][]struct{ to, w int }, src int) []int {
+// edge is a package-level named type: Go treats a named struct type and an
+// identical anonymous struct type as DIFFERENT types, so main's [][]edge must
+// not be passed as [][]struct{ to, w int } (this broke the first CI run).
+type edge struct{ to, w int }
+
+func dijkstra(n int, adj [][]edge, src int) []int {
 	const inf = int(1e9)
 	dist := make([]int, n)
 	used := make([]bool, n)
@@ -36,7 +41,6 @@ func dijkstra(n int, adj [][]struct{ to, w int }, src int) []int {
 func main() {
 	// Fixture graph (same shape as the V10 test-graph): 0->1 (7), 0->2 (9),
 	// 0->3 (14), 1->2 (10), 1->4 (15), 2->3 (11), 2->5 (2), 3->5 (9), 4->5 (6)
-	type edge struct{ to, w int }
 	adj := make([][]edge, 6)
 	add := func(u, v, w int) { adj[u] = append(adj[u], edge{v, w}) }
 	add(0, 1, 7)

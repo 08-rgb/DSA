@@ -13,6 +13,7 @@
     "build": "astro build",
     "preview": "astro preview --host 0.0.0.0",
     "test": "vitest run",
+    "pretest": "node scripts/compile.mjs",
     "check": "astro check"
   },
   "dependencies": {

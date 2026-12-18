@@ -33,7 +33,8 @@ jobs:
       - uses: actions/setup-go@v5
         with:
           go-version: 'stable'
-      - uses: actions/setup-java@v4
+          cache: false  # single-file runners, no go.sum in repo
+      - uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: '21'
@@ -75,7 +76,7 @@ jobs:
         run: npm ci
       - name: Validate registries
         run: node scripts/validate.mjs
-      - name: Unit tests (Vitest)
-        run: npx vitest run
+      - name: Unit tests (Vitest — pretest compiles content)
+        run: npm test
       - name: Build (prebuild compiles content → astro build)
         run: npm run build

@@ -1338,7 +1338,7 @@
       "id": "MATH-SUBSET-ZETA-001",
       "type": "topic",
       "slug": "subset-transform",
-      "title": "Subset zeta and M\u00f6bius inversion",
+      "title": "Subset zeta and Möbius inversion",
       "aliases": [],
       "domain": "Mathematics",
       "status": "partially_authored",
@@ -1438,7 +1438,7 @@
       "id": "SPEC-BWT-REFERENCE-001",
       "type": "topic",
       "slug": "reversible-neighborhood",
-      "title": "Burrows\u2013Wheeler transform and LF inversion",
+      "title": "Burrows–Wheeler transform and LF inversion",
       "aliases": [],
       "domain": "Specialized",
       "status": "partially_authored",
@@ -1572,6 +1572,64 @@
       "maturity_level": 7,
       "code_verification_status": "verified_executed",
       "file": "03_EDUCATIONAL_CONTENT/RESEARCH_FRONTIER/GRAPHICS_ROBOTICS_BIOINFORMATICS_QUANTUM_UNIT.md"
+    },
+    {
+      "id": "ZK-PROOFS-001",
+      "slug": "zero-knowledge-proofs",
+      "title": "Zero-Knowledge Proofs (Schnorr Identification & ZK Arguments)",
+      "domain": "Research Frontier",
+      "status": "comprehensive_overview",
+      "content_path": "03_EDUCATIONAL_CONTENT/RESEARCH_FRONTIER/ZK_PROOFS_INTERACTIVE_UNIT.md",
+      "maturity_level": 5,
+      "code_verification_status": "verified_executed",
+      "sources": [
+        "SRC-PAPER-GMR-1989",
+        "SRC-PAPER-SCHNORR-1989",
+        "SRC-PAPER-GMW-1986"
+      ]
+    },
+    {
+      "id": "GIS-SPATIAL-INDEX-001",
+      "slug": "spatial-indexing-gis",
+      "title": "GIS & Spatial Indexing (Point Quadtrees, R-Trees, k-NN Pruning)",
+      "domain": "Advanced Data Structures",
+      "status": "comprehensive_overview",
+      "content_path": "03_EDUCATIONAL_CONTENT/ADVANCED_DATA_STRUCTURES/GIS_SPATIAL_INDEXING_UNIT.md",
+      "maturity_level": 5,
+      "code_verification_status": "verified_executed",
+      "sources": [
+        "SRC-PAPER-FINKEL-BENTLEY-1974",
+        "src.guttman_1984_rtree",
+        "SRC-BOOK-SAMET-1989"
+      ]
+    },
+    {
+      "id": "FIN-OPTION-PRICING-001",
+      "slug": "option-pricing-crr",
+      "title": "Computational Finance: Binomial Trees & Black–Scholes Convergence",
+      "domain": "Scientific Computing",
+      "status": "comprehensive_overview",
+      "content_path": "03_EDUCATIONAL_CONTENT/SCIENTIFIC_COMPUTING/OPTION_PRICING_TREES_UNIT.md",
+      "maturity_level": 5,
+      "code_verification_status": "verified_executed",
+      "sources": [
+        "SRC-PAPER-BLACK-SCHOLES-1973",
+        "SRC-PAPER-CRR-1979"
+      ]
+    },
+    {
+      "id": "FV-LEAN4-001",
+      "slug": "formal-verification-lean4",
+      "title": "Formal Verification in Lean 4 (Inductive Proofs & Trusted Kernels)",
+      "domain": "Research Frontier",
+      "status": "comprehensive_overview",
+      "content_path": "03_EDUCATIONAL_CONTENT/RESEARCH_FRONTIER/FORMAL_VERIFICATION_LEAN4_UNIT.md",
+      "maturity_level": 5,
+      "code_verification_status": "reviewed_unexecuted",
+      "sources": [
+        "SRC-PAPER-LEAN4-2021",
+        "SRC-PAPER-LAMPORT-1994"
+      ]
     }
   ]
 }

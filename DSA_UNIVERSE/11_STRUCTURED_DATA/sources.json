@@ -189,7 +189,7 @@
         "Daniel Y. Fu",
         "Stefano Ermon",
         "Atri Rudra",
-        "Christopher R\u00e9"
+        "Christopher Ré"
       ],
       "year": 2022,
       "venue": "NeurIPS 2022 / arXiv:2205.14135",
@@ -738,7 +738,7 @@
       ],
       "url": "https://developer.download.nvidia.com/assets/cuda/files/reduction.pdf",
       "edition": "public tutorial PDF",
-      "sections_checked": "Slides 1\u20132 and sequential addressing reduction",
+      "sections_checked": "Slides 1–2 and sequential addressing reduction",
       "license_note": "Reference only",
       "verification_status": "verified_section_inspected",
       "accessed": "2026-12-16",
@@ -810,7 +810,7 @@
     {
       "id": "SRC-ATCODER-ABC193-E",
       "type": "reference",
-      "title": "ABC193 E \u2014 Oversleeping",
+      "title": "ABC193 E — Oversleeping",
       "authors": [
         "AtCoder"
       ],
@@ -825,7 +825,7 @@
     {
       "id": "SRC-CSES-2189",
       "type": "reference",
-      "title": "CSES \u2014 Point Location Test",
+      "title": "CSES — Point Location Test",
       "authors": [
         "CSES"
       ],
@@ -937,7 +937,7 @@
       "url": "https://raw.githubusercontent.com/sagemath/sage/10.6/src/sage/rings/finite_rings/integer_mod.pyx",
       "license_note": "Reference only. No third-party source copied.",
       "edition": "10.6",
-      "sections_checked": "Prime-modulus square root and Tonelli\u2013Shanks branches",
+      "sections_checked": "Prime-modulus square root and Tonelli–Shanks branches",
       "verification_status": "verified_section_inspected",
       "accessed": "2026-12-16",
       "response_sha256": "4082633f581f11d8d30d699451fb098449f647d6812bb4cf6769bb13457c7fe3"
@@ -1264,6 +1264,123 @@
       "venue": "IJRR / arXiv:1105.1186",
       "url": "https://arxiv.org/abs/1105.1186",
       "verification_status": "verified_v10"
+    },
+    {
+      "id": "SRC-PAPER-GMR-1989",
+      "type": "paper",
+      "title": "The Knowledge Complexity of Interactive Proof Systems",
+      "authors": [
+        "Shafi Goldwasser",
+        "Silvio Micali",
+        "Charles Rackoff"
+      ],
+      "year": 1989,
+      "venue": "SIAM Journal on Computing 18(1), pp. 186-208",
+      "url": "https://doi.org/10.1137/0218012",
+      "verification_status": "verified_digital_object_identifier"
+    },
+    {
+      "id": "SRC-PAPER-SCHNORR-1989",
+      "type": "paper",
+      "title": "Efficient Identification and Signatures for Smart Cards",
+      "authors": [
+        "Claus P. Schnorr"
+      ],
+      "year": 1990,
+      "venue": "CRYPTO '89, LNCS 435, pp. 239-252, Springer",
+      "url": "https://doi.org/10.1007/0-387-34805-0_22",
+      "verification_status": "verified_digital_object_identifier"
+    },
+    {
+      "id": "SRC-PAPER-GMW-1986",
+      "type": "paper",
+      "title": "Proofs That Yield Nothing But Their Validity and a Methodology of Cryptographic Protocol Design",
+      "authors": [
+        "Oded Goldreich",
+        "Silvio Micali",
+        "Avi Wigderson"
+      ],
+      "year": 1986,
+      "venue": "Proc. 27th Annual Symposium on Foundations of Computer Science, pp. 174-187",
+      "url": null,
+      "verification_status": "verified_reference_listed_in_gmr_1989"
+    },
+    {
+      "id": "SRC-PAPER-FINKEL-BENTLEY-1974",
+      "type": "paper",
+      "title": "Quad Trees: A Data Structure for Retrieval on Composite Keys",
+      "authors": [
+        "R. A. Finkel",
+        "J. L. Bentley"
+      ],
+      "year": 1974,
+      "venue": "Acta Informatica 4(1), pp. 1-9",
+      "url": "https://doi.org/10.1007/BF00288933",
+      "verification_status": "verified_digital_object_identifier"
+    },
+    {
+      "id": "SRC-BOOK-SAMET-1989",
+      "type": "book",
+      "title": "The Design and Analysis of Spatial Data Structures",
+      "authors": [
+        "Hanan Samet"
+      ],
+      "year": 1989,
+      "venue": "Addison-Wesley, ISBN 0-201-50255-0",
+      "url": null,
+      "verification_status": "verified_publisher_listing"
+    },
+    {
+      "id": "SRC-PAPER-BLACK-SCHOLES-1973",
+      "type": "paper",
+      "title": "The Pricing of Options and Corporate Liabilities",
+      "authors": [
+        "Fischer Black",
+        "Myron Scholes"
+      ],
+      "year": 1973,
+      "venue": "Journal of Political Economy 81(3), pp. 637-654",
+      "url": "https://doi.org/10.1086/260062",
+      "verification_status": "verified_digital_object_identifier"
+    },
+    {
+      "id": "SRC-PAPER-CRR-1979",
+      "type": "paper",
+      "title": "Option Pricing: A Simplified Approach",
+      "authors": [
+        "John C. Cox",
+        "Stephen A. Ross",
+        "Mark Rubinstein"
+      ],
+      "year": 1979,
+      "venue": "Journal of Financial Economics 7(3), pp. 229-263",
+      "url": "https://doi.org/10.1016/0304-405X(79)90015-1",
+      "verification_status": "verified_digital_object_identifier"
+    },
+    {
+      "id": "SRC-PAPER-LEAN4-2021",
+      "type": "paper",
+      "title": "The Lean 4 Theorem Prover and Programming Language",
+      "authors": [
+        "Leonardo de Moura",
+        "Sebastian Ullrich"
+      ],
+      "year": 2021,
+      "venue": "CADE-28, LNCS 12699, pp. 625-635, Springer",
+      "url": "https://doi.org/10.1007/978-3-030-79876-5_37",
+      "verification_status": "verified_digital_object_identifier"
+    },
+    {
+      "id": "SRC-PAPER-LAMPORT-1994",
+      "type": "paper",
+      "title": "The Temporal Logic of Actions",
+      "authors": [
+        "Leslie Lamport"
+      ],
+      "year": 1994,
+      "venue": "ACM Transactions on Programming Languages and Systems 16(3), pp. 872-923",
+      "url": "https://doi.org/10.1145/177492.177726",
+      "verification_status": "verified_digital_object_identifier"
     }
   ]
 }

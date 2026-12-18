@@ -589,6 +589,48 @@
       "code_verification_status": "verified_executed",
       "test_case": "test_v9_02_bvh_kalman_smith_waterman_fmindex_grover",
       "external_judge_verdict": "unverified_locally_tested_only"
+    },
+    {
+      "id": "PROB-V11-K01",
+      "title": "Schnorr transcript accept/reject verifier",
+      "source_platform": "DSA Universe Original",
+      "canonical_topic_id": "ZK-PROOFS-001",
+      "file": "05_PROBLEM_ENCYCLOPEDIA/V11_LONG_TAIL_CHALLENGES.md",
+      "code_verification_status": "verified_executed",
+      "test_case": "test_v11_long_tail.TestSchnorrZK",
+      "external_judge_verdict": "unverified_locally_tested_only",
+      "solution_approaches": [
+        "algebraic verification of g^s = u*y^e mod p",
+        "range-check e and s before exponentiation"
+      ]
+    },
+    {
+      "id": "PROB-V11-K02",
+      "title": "Quadtree k-NN exactness against brute force (degenerate inputs)",
+      "source_platform": "DSA Universe Original",
+      "canonical_topic_id": "GIS-SPATIAL-INDEX-001",
+      "file": "05_PROBLEM_ENCYCLOPEDIA/V11_LONG_TAIL_CHALLENGES.md",
+      "code_verification_status": "verified_executed",
+      "test_case": "test_v11_long_tail.TestSpatialIndex",
+      "external_judge_verdict": "unverified_locally_tested_only",
+      "solution_approaches": [
+        "quadrant pruning with half-plane mindist invariant",
+        "collinear worst-case input handling"
+      ]
+    },
+    {
+      "id": "PROB-V11-K03",
+      "title": "CRR → Black–Scholes convergence certificate",
+      "source_platform": "DSA Universe Original",
+      "canonical_topic_id": "FIN-OPTION-PRICING-001",
+      "file": "05_PROBLEM_ENCYCLOPEDIA/V11_LONG_TAIL_CHALLENGES.md",
+      "code_verification_status": "verified_executed",
+      "test_case": "test_v11_long_tail.TestOptionPricing",
+      "external_judge_verdict": "unverified_locally_tested_only",
+      "solution_approaches": [
+        "rolling-layer backward induction O(n) space",
+        "error table across n = 4..1024 vs math.erf closed form"
+      ]
     }
   ]
 }

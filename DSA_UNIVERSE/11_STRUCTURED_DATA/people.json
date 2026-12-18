@@ -102,6 +102,72 @@
       "sources": [
         "SRC-PAPER-HNSW-2018"
       ]
+    },
+    {
+      "id": "PPL-GOLDWASSER-001",
+      "name": "Shafi Goldwasser",
+      "documented_contributions": [
+        "Zero-knowledge interactive proofs (GMR 1985/1989)",
+        "Knowledge complexity of proofs"
+      ],
+      "sources": [
+        "SRC-PAPER-GMR-1989"
+      ]
+    },
+    {
+      "id": "PPL-MICALI-001",
+      "name": "Silvio Micali",
+      "documented_contributions": [
+        "Zero-knowledge interactive proofs (GMR)",
+        "ZK protocol methodology (GMW 1986)"
+      ],
+      "sources": [
+        "SRC-PAPER-GMR-1989",
+        "SRC-PAPER-GMW-1986"
+      ]
+    },
+    {
+      "id": "PPL-SCHNORR-001",
+      "name": "Claus P. Schnorr",
+      "documented_contributions": [
+        "Schnorr identification protocol (1989)",
+        "Schnorr signature family (1991)"
+      ],
+      "sources": [
+        "SRC-PAPER-SCHNORR-1989"
+      ]
+    },
+    {
+      "id": "PPL-SAMET-001",
+      "name": "Hanan Samet",
+      "documented_contributions": [
+        "Spatial data structures: quadtrees, octrees, R-trees (1989)"
+      ],
+      "sources": [
+        "SRC-BOOK-SAMET-1989"
+      ]
+    },
+    {
+      "id": "PPL-LAMPORT-001",
+      "name": "Leslie Lamport",
+      "documented_contributions": [
+        "Temporal Logic of Actions / TLA (1994)",
+        "Lamport's bakery algorithm (1974)"
+      ],
+      "sources": [
+        "SRC-PAPER-LAMPORT-1994"
+      ]
+    },
+    {
+      "id": "PPL-DE-MOURA-001",
+      "name": "Leonardo de Moura",
+      "documented_contributions": [
+        "Lean theorem prover (2015)",
+        "Lean 4: prover + programming language (2021)"
+      ],
+      "sources": [
+        "SRC-PAPER-LEAN4-2021"
+      ]
     }
   ]
 }

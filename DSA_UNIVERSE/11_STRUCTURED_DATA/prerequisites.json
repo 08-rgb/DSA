@@ -257,6 +257,26 @@
       "source": "SPEC-ALIGN-LOCAL-001",
       "target": "SPEC-BWT-REFERENCE-001",
       "reason": "Introduces the text search and alphabet model used in the companion index discussion."
+    },
+    {
+      "source": "MATH-PRIME-SIEVE-001",
+      "target": "ZK-PROOFS-001",
+      "reason": "Prime fields and prime-order subgroups underpin discrete-log identification protocols"
+    },
+    {
+      "source": "DS-SPATIAL-TREES-001",
+      "target": "GIS-SPATIAL-INDEX-001",
+      "reason": "Interval/kd/quadtree fundamentals are the theory this applied GIS unit builds on"
+    },
+    {
+      "source": "MATH-DISCRETE-001",
+      "target": "FIN-OPTION-PRICING-001",
+      "reason": "Probability (binomial model, normal CDF) is the mathematical substrate of option pricing"
+    },
+    {
+      "source": "MATH-DISCRETE-001",
+      "target": "FV-LEAN4-001",
+      "reason": "Induction and logic are the proof principles formalized by the theorem prover"
     }
   ]
 }

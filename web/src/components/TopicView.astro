@@ -14,6 +14,10 @@ import MemoryLab from './labs/MemoryLab';
 import GraphLab from './labs/GraphLab';
 import DPLab from './labs/DPLab';
 import BinarySearchLab from './labs/BinarySearchLab';
+import SortingLab from './labs/SortingLab';
+import HashingLab from './labs/HashingLab';
+import TreeLab from './labs/TreeLab';
+import AttentionLab from './labs/AttentionLab';
 import {
   R, domainAccent, topicIds, relationshipsFor, prerequisitesFor,
   problemsFor, visualizationsFor, sourcesFor, lookup,
@@ -45,6 +49,7 @@ const IMPLEMENTED = new Set([
   'VIZ-BSEARCH-DISCOVERY-001',
   'VIZ-GRAPH-DIJKSTRA-001',
   'VIZ-DP-TABLE-001',
+  'VIZ-SORT-MERGE-001', 'VIZ-SORT-QUICK-001', 'VIZ-SORT-TIM-001', 'VIZ-HASH-PROBE-001', 'VIZ-BTREE-SPLIT-001', 'VIZ-AI-FLASH-001',
 ]);
 const labViz = viz.find((v) => IMPLEMENTED.has(v.id)) ?? null;
 
@@ -72,7 +77,7 @@ const accent = domainAccent(topic.domain);
   <header class="page-head">
     <div style="display:flex;justify-content:space-between;gap:1rem;align-items:flex-start;flex-wrap:wrap;">
       <div>
-        <p class="eyebrow" style={`color:var(${accent})`}>{topic.kind.replace('-', ' ')} · {topic.domain}</p>
+        <p class="eyebrow" style={`color:color-mix(in srgb, var(${accent}) 68%, var(--ink-primary))`}>{topic.kind.replace('-', ' ')} · {topic.domain}</p>
         <h1>{topic.title}</h1>
         <div style="display:flex;gap:.5rem;align-items:center;flex-wrap:wrap;margin-top:.6rem">
           <code class="badge">{topic.id}</code>
@@ -117,6 +122,12 @@ const accent = domainAccent(topic.domain);
       {labViz?.id === 'VIZ-GRAPH-DIJKSTRA-001' && <GraphLab client:visible />}
       {labViz?.id === 'VIZ-DP-TABLE-001' && <DPLab client:visible />}
       {labViz?.id === 'VIZ-BSEARCH-DISCOVERY-001' && <BinarySearchLab client:visible />}
+      {labViz?.id === 'VIZ-SORT-MERGE-001' && <SortingLab client:visible initialAlgo="merge" />}
+      {labViz?.id === 'VIZ-SORT-QUICK-001' && <SortingLab client:visible initialAlgo="quick" />}
+      {labViz?.id === 'VIZ-SORT-TIM-001' && <SortingLab client:visible initialAlgo="timsort" />}
+      {labViz?.id === 'VIZ-HASH-PROBE-001' && <HashingLab client:visible />}
+      {labViz?.id === 'VIZ-BTREE-SPLIT-001' && <TreeLab client:visible />}
+      {labViz?.id === 'VIZ-AI-FLASH-001' && <AttentionLab client:visible />}
 
       {!labViz && viz.length > 0 && (
         <div class="lab">
@@ -197,7 +208,7 @@ const accent = domainAccent(topic.domain);
           <div style="display:flex;flex-wrap:wrap;gap:.4rem">
             {relatedChips.map((r) => (
               <a class="chip" href={r.route} title={`${r.outgoing ? 'Outgoing' : 'Incoming'} ${r.relation}`}>
-                <span style="opacity:.65;font-size:.72rem">{r.relation}</span> {r.title}
+                <span style="font-size:.72rem;color:var(--ink-secondary)">{r.relation}</span> {r.title}
               </a>
             ))}
           </div>

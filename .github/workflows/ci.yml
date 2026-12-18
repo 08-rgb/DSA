@@ -1,0 +1,81 @@
+name: CI
+
+on:
+  push:
+    branches: [main, 'arena/**']
+  pull_request:
+
+jobs:
+  python-tests:
+    name: Python unittest (100 tests)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Run full unittest discovery
+        working-directory: DSA_UNIVERSE/12_QUALITY_AND_VERIFICATION/code_verification
+        # Discovers all test_*.py modules (V1–V11). Locally: 100 tests, 4 honest
+        # skips; on this image g++/rustc/go/javac are present so the
+        # multi-language runners execute for real.
+        run: python -m unittest discover -p 'test_*.py'
+
+  multi-language-runners:
+    name: C++/Rust/Go/Java runners
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: DSA_UNIVERSE/12_QUALITY_AND_VERIFICATION/code_verification/v11_multi_language
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: actions/setup-go@v5
+        with:
+          go-version: 'stable'
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: C++ — binary search fixtures
+        run: |
+          g++ -std=c++17 -O2 binary_search.cpp -o binary_search
+          ./binary_search
+
+      - name: Rust — edit distance fixtures
+        run: |
+          rustc -O --edition 2021 edit_distance.rs -o edit_distance
+          ./edit_distance
+
+      - name: Go — Dijkstra shortest-path fixtures
+        run: |
+          go build -o shortest_path shortest_path.go
+          ./shortest_path
+
+      - name: Java — merge sort fixtures
+        run: |
+          javac MergeSort.java
+          java MergeSort
+
+  web:
+    name: Web — validate, unit tests, build
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: web
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - name: Install dependencies
+        run: npm ci
+      - name: Validate registries
+        run: node scripts/validate.mjs
+      - name: Unit tests (Vitest)
+        run: npx vitest run
+      - name: Build (prebuild compiles content → astro build)
+        run: npm run build

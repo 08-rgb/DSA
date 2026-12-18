@@ -344,22 +344,22 @@ img {
   line-height: 1.6;
 }
 .badge.ok {
-  color: var(--status-success);
+  color: var(--success-text);
   border-color: color-mix(in srgb, var(--status-success) 40%, transparent);
   background: color-mix(in srgb, var(--status-success) 9%, transparent);
 }
 .badge.warn {
-  color: var(--status-warning);
+  color: var(--warning-text);
   border-color: color-mix(in srgb, var(--status-warning) 40%, transparent);
   background: color-mix(in srgb, var(--status-warning) 9%, transparent);
 }
 .badge.err {
-  color: var(--status-error);
+  color: var(--error-text);
   border-color: color-mix(in srgb, var(--status-error) 40%, transparent);
   background: color-mix(in srgb, var(--status-error) 9%, transparent);
 }
 .badge.accent {
-  color: var(--accent, var(--focus-ring));
+  color: var(--accent-text);
   border-color: color-mix(in srgb, var(--accent, var(--focus-ring)) 45%, transparent);
   background: color-mix(in srgb, var(--accent, var(--focus-ring)) 10%, transparent);
 }
@@ -387,7 +387,7 @@ img {
 .chip.active {
   background: var(--focus-ring);
   border-color: var(--focus-ring);
-  color: #fff;
+  color: var(--on-focus-ring);
 }
 
 /* ---------- Cards ---------- */
@@ -432,7 +432,7 @@ a.card:hover {
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--focus-ring);
+  color: var(--accent-text);
   margin: 0 0 0.4rem;
 }
 .page-head p.lede {
@@ -542,7 +542,7 @@ a.card:hover {
 }
 @media (max-width: 1020px) {
   .rail {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
   .rail aside {
     order: -1;
@@ -645,11 +645,11 @@ a.card:hover {
 .btn.primary {
   background: var(--focus-ring);
   border-color: var(--focus-ring);
-  color: #fff;
+  color: var(--on-focus-ring);
 }
 .btn.primary:hover {
   filter: brightness(1.08);
-  color: #fff;
+  color: var(--on-focus-ring);
 }
 .btn:disabled {
   opacity: 0.5;
@@ -691,6 +691,8 @@ a.card:hover {
   background: var(--surface-card);
   padding: 1.1rem 1.2rem;
   margin: 1.5rem 0;
+  max-width: 100%;
+  overflow-x: auto;
 }
 .lab-head {
   display: flex;
@@ -724,6 +726,7 @@ a.card:hover {
 .lab svg {
   display: block;
   max-width: 100%;
+  height: auto;
 }
 .visually-hidden {
   position: absolute;
@@ -1004,4 +1007,48 @@ a.card:hover {
   margin-top: 3rem;
   padding-top: 1.2rem;
   border-top: 1px solid var(--border-subtle);
+}
+
+
+/* ---------- WCAG-safe derived text colors ----------
+   Badge/eyebrow text must hit 4.5:1 against surfaces in BOTH themes, so every
+   status/accent hue is mixed toward --ink-primary (which already flips per
+   theme). Filled focus-ring surfaces (primary buttons, pressed chips) get an
+   explicit on-color that flips in dark mode. */
+:root {
+  --on-focus-ring: #ffffff;
+  --success-text: color-mix(in srgb, var(--status-success) 65%, var(--ink-primary));
+  --warning-text: color-mix(in srgb, var(--status-warning) 60%, var(--ink-primary));
+  --error-text: color-mix(in srgb, var(--status-error) 65%, var(--ink-primary));
+  --accent-text: color-mix(in srgb, var(--accent, var(--focus-ring)) 60%, var(--ink-primary));
+}
+[data-theme='dark'] {
+  --on-focus-ring: #0b1220;
+}
+
+
+/* ---------- Scrollable content regions (WCAG2.2 AA: focusable + contained) ---------- */
+.table-scroll {
+  overflow-x: auto;
+  max-width: 100%;
+  margin: 1.1em 0;
+}
+.table-scroll table {
+  margin: 0;
+}
+pre[tabindex] {
+  outline-offset: 2px;
+}
+
+
+/* ---------- Archive <eq> blocks (custom element passthrough) ---------- */
+eq {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+  margin: 0.8em 0;
+}
+eq[tabindex]:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
 }

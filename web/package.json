@@ -30,9 +30,13 @@
     "react-dom": "^19.0.0"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@sparticuz/chromium": "^158.0.1",
     "@types/markdown-it": "^14.1.2",
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",
+    "axe-core": "^4.14.1",
+    "playwright-core": "^1.66.1",
     "typescript": "^5.7.0",
     "vitest": "^2.1.0"
   }

@@ -3,7 +3,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import MemoryLab from '../../components/labs/MemoryLab';
 import { R, counts } from '../../lib/registry';
 
-const IMPLEMENTED = new Set(['VIZ-ARRAY-MEMORY-001', 'VIZ-BSEARCH-DISCOVERY-001', 'VIZ-GRAPH-DIJKSTRA-001', 'VIZ-DP-TABLE-001']);
+const IMPLEMENTED = new Set(['VIZ-ARRAY-MEMORY-001', 'VIZ-BSEARCH-DISCOVERY-001', 'VIZ-GRAPH-DIJKSTRA-001', 'VIZ-DP-TABLE-001', 'VIZ-SORT-MERGE-001', 'VIZ-SORT-QUICK-001', 'VIZ-SORT-TIM-001', 'VIZ-HASH-PROBE-001', 'VIZ-BTREE-SPLIT-001', 'VIZ-AI-FLASH-001']);
 const implemented = R.visualizations.filter((v) => IMPLEMENTED.has(v.id));
 const speced = R.visualizations.filter((v) => !IMPLEMENTED.has(v.id));
 const engines = [...new Set(R.visualizations.map((v) => v.engine))].sort();
@@ -48,6 +48,30 @@ const engines = [...new Set(R.visualizations.map((v) => v.engine))].sort();
       <h3>DP Table Lab (Edit Distance)</h3>
       <p class="meta">Cell-by-cell fill with diagonal/up/left backtrace arrows and O(|a|·|b|) cost model.</p>
       <a class="btn" href={`/topics/${R.topics.find((t) => /dynamic programming/i.test(t.title))?.slug ?? 'foundations'}`} style="margin-top:.6rem">Launch on DP →</a>
+    </div>
+    <div class="card">
+      <span class="meta">SortingEngine · VIZ-SORT-MERGE-001 / QUICK / TIM</span>
+      <h3>Sorting Lab (Merge · Quick · TimSort)</h3>
+      <p class="meta">Divide/merge windows, pivot partitions and natural-run merging on four fixed presets — no randomness, every step reproducible.</p>
+      <a class="btn" href={`/topics/${R.topics.find((t) => t.id === 'ALG-MERGE-SORT-001')?.slug ?? 'foundations'}`} style="margin-top:.6rem">Launch on Merge Sort →</a>
+    </div>
+    <div class="card">
+      <span class="meta">HashProbeEngine · VIZ-HASH-PROBE-001</span>
+      <h3>Hash Table Probing Lab</h3>
+      <p class="meta">Linear vs Robin Hood vs cuckoo insert traces with a load-factor slider and an honest cuckoo eviction-cycle failure mode.</p>
+      <a class="btn" href={`/topics/${R.topics.find((t) => t.id === 'DS-HASH-TABLE-001')?.slug ?? 'foundations'}`} style="margin-top:.6rem">Launch on Hash Tables →</a>
+    </div>
+    <div class="card">
+      <span class="meta">BTreeSplitEngine · VIZ-BTREE-SPLIT-001</span>
+      <h3>B-Tree Node-Split Lab (order 5)</h3>
+      <p class="meta">Overflow splits at the median, promotions bubbling upward and root splits that grow the tree height.</p>
+      <a class="btn" href={`/topics/${R.topics.find((t) => t.id === 'DS-TREE-BPLUS-001')?.slug ?? 'foundations'}`} style="margin-top:.6rem">Launch on B-Trees →</a>
+    </div>
+    <div class="card">
+      <span class="meta">AttentionTilingEngine · VIZ-AI-FLASH-001</span>
+      <h3>LLM Systems Lab (Attention · KV Cache · Flash)</h3>
+      <p class="meta">Score→softmax→output pass, linear KV-cache growth math and the FlashAttention tile loop with online softmax state.</p>
+      <a class="btn" href={`/topics/${R.topics.find((t) => t.id === 'AI-ATTN-FLASH-001')?.slug ?? 'foundations'}`} style="margin-top:.6rem">Launch on FlashAttention →</a>
     </div>
   </div>
 

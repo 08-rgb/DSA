@@ -166,12 +166,12 @@ function makeRenderer() {
       try {
         if (lang && hljs.getLanguage(lang)) {
           const body = hljs.highlight(code, { language: lang, ignoreIllegals: true }).value;
-          return `<pre class="hljs"><code class="language-${lang}">${body}</code></pre>`;
+          return `<pre class="hljs" tabindex="0"><code class="language-${lang}">${body}</code></pre>`;
         }
       } catch {
         /* fall through to escaped block */
       }
-      return `<pre class="hljs"><code>${md.utils.escapeHtml(code)}</code></pre>`;
+      return `<pre class="hljs" tabindex="0"><code>${md.utils.escapeHtml(code)}</code></pre>`;
     },
   });
   md.use(texmath, {
@@ -332,7 +332,16 @@ export function compileDoc(absPath) {
     const isH2 = first && first.type === 'heading_open' && first.tag === 'h2';
     const headingId = isH2 ? first.attrGet('id') : 'overview';
     const headingText = isH2 && chunk[1] && chunk[1].type === 'inline' ? plainText(chunk[1]) : '';
-    const html = md.renderer.render(chunk, md.options, env);
+    let html = md.renderer.render(chunk, md.options, env);
+    // WCAG 2.2 AA: scrollable content must be keyboard-reachable — wrap every
+    // table in a focusable scroll region (preserves <table> semantics).
+    html = html
+      .replace(/<table>/g, '<div class="table-scroll" role="region" tabindex="0" aria-label="Scrollable data table"><table>')
+      .replace(/<\/table>/g, '</table></div>')
+      // archive <eq> blocks scroll horizontally on narrow screens — keep them focusable
+      .replace(/<eq(?=[\s>])/g, '<eq tabindex="0"')
+      // KaTeX display equations scroll inside .doc — same focusability rule
+      .replace(/<span class="katex-display">/g, '<span class="katex-display" tabindex="0">');
     return {
       id: headingId || 'section',
       title: headingText,

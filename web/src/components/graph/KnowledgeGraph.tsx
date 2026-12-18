@@ -211,7 +211,7 @@ export default function KnowledgeGraph() {
           )}
         </div>
         <div className="graph-canvas">
-          <svg ref={svgRef} viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`Knowledge graph: ${data.nodes.length} nodes, ${data.edges.length} edges. Use the search field and node list for keyboard access.`}>
+          <svg ref={svgRef} viewBox={`0 0 ${W} ${H}`} role="group" aria-label={`Knowledge graph: ${data.nodes.length} nodes, ${data.edges.length} edges. Use the search field and node list for keyboard access.`}>
             <defs>
               <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
                 <path d="M 0 1 L 9 5 L 0 9 z" fill="var(--ink-secondary)" />

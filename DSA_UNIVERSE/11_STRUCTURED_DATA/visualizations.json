@@ -405,6 +405,51 @@
       "supports_prediction": true,
       "supports_failure_mode": true,
       "reduced_motion_mode": "instant_state_swap"
+    },
+    {
+      "id": "VIZ-SORT-MERGE-001",
+      "engine": "SortingEngine",
+      "target_entity": "ALG-MERGE-SORT-001",
+      "title": "Merge Sort Divide & Merge Trace",
+      "supports_prediction": false,
+      "supports_failure_mode": false,
+      "reduced_motion_mode": "instant_highlight"
+    },
+    {
+      "id": "VIZ-SORT-QUICK-001",
+      "engine": "SortingEngine",
+      "target_entity": "ALG-QUICKSORT-001",
+      "title": "Quicksort Pivot Partition Lab",
+      "supports_prediction": false,
+      "supports_failure_mode": false,
+      "reduced_motion_mode": "instant_highlight"
+    },
+    {
+      "id": "VIZ-SORT-TIM-001",
+      "engine": "SortingEngine",
+      "target_entity": "ALG-TIMSORT-001",
+      "title": "TimSort Natural Run Merging Lab",
+      "supports_prediction": false,
+      "supports_failure_mode": false,
+      "reduced_motion_mode": "instant_highlight"
+    },
+    {
+      "id": "VIZ-HASH-PROBE-001",
+      "engine": "HashProbeEngine",
+      "target_entity": "DS-HASH-TABLE-001",
+      "title": "Open-Addressing Probe Lab (Linear / Robin Hood / Cuckoo)",
+      "supports_prediction": false,
+      "supports_failure_mode": true,
+      "reduced_motion_mode": "instant_highlight"
+    },
+    {
+      "id": "VIZ-BTREE-SPLIT-001",
+      "engine": "BTreeSplitEngine",
+      "target_entity": "DS-TREE-BPLUS-001",
+      "title": "B-Tree Node Split Lab (order 5)",
+      "supports_prediction": false,
+      "supports_failure_mode": false,
+      "reduced_motion_mode": "instant_highlight"
     }
   ]
 }

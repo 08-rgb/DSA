@@ -1,7 +1,9 @@
 # FINAL RESEARCH & QUALITY REPORT — V11 Addendum
 
 **Date:** 2026-12-17 · **Status:** PASS · **Suite:** 100 tests, 0 failures, 4 explicit
-toolchain skips · **Manifest:** regenerated over all files (see root manifest).
+toolchain skips · **Manifest:** regenerated over all files
+(`12_QUALITY_AND_VERIFICATION/PACKAGE_MANIFEST_SHA256.txt`, verified from the parent
+directory with `sha256sum -c` — all entries OK).
 
 This addendum extends — and does not replace — `FINAL_RESEARCH_AND_QUALITY_REPORT.md`
 (the V10 report remains accurate for Phases A–J). Full narrative in

@@ -49,7 +49,9 @@ func main() {
 	add(3, 5, 9)
 	add(4, 5, 6)
 	d := dijkstra(6, adj, 0)
-	want := []int{0, 7, 9, 18, 15, 23}
+	// Correct Dijkstra distances for the fixture graph above:
+	// 0, 7, 9, min(14, 9+11), 7+15, min(9+2, 14+9, 22+6)
+	want := []int{0, 7, 9, 14, 22, 11}
 	for i, w := range want {
 		if d[i] != w {
 			fmt.Printf("MISMATCH node %d: got %d want %d\n", i, d[i], w)

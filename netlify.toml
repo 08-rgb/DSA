@@ -1,0 +1,14 @@
+# Netlify — DSA Universe (static Astro site in web/).
+# File-based config overrides any dashboard build settings.
+#
+# base = web  → install + build run inside web/ (full clone stays available,
+#               so the prebuild step can read ../DSA_UNIVERSE content).
+# publish is resolved RELATIVE TO base → publishes web/dist.
+
+[build]
+  base = "web"
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"

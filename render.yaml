@@ -1,0 +1,17 @@
+# Render Blueprint — DSA Universe (static Astro site).
+#
+# The repo root has no package.json (the app lives in web/), but the build
+# also reads ../DSA_UNIVERSE (archive content compiled into the site), so the
+# service stays rooted at the repo root and `cd`s into web/ for npm.
+# staticPublishPath is relative to rootDir (unset → repo root).
+services:
+  - type: web
+    name: dsa-universe
+    runtime: static
+    branch: main
+    # prebuild hook runs scripts/compile.mjs before `astro build`
+    buildCommand: cd web && npm ci && npm run build
+    staticPublishPath: web/dist
+    envVars:
+      - key: NODE_VERSION
+        value: '22'

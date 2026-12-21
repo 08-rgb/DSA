@@ -1254,9 +1254,11 @@ eq[tabindex]:focus-visible {
   margin-bottom: 0.5rem;
 }
 
-/* Card footer: engine/record ids sit below the fold of each card. */
+/* Card footer: engine/record ids sit below the fold of each card.
+   Full opacity — muted colour + smaller size keeps AA contrast (an
+   opacity <1 here fails axe color-contrast in every design mode). */
 .card-foot {
   margin: 0.75rem 0 0;
   font-size: 0.75rem !important;
-  opacity: 0.75;
+  color: var(--ink-secondary);
 }

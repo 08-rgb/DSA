@@ -3,11 +3,14 @@
  * light and dark themes, on the home page, a KaTeX topic page, the knowledge
  * graph, and all four interactive labs.
  *
- * Checks per page × viewport × theme:
+ * Checks per page × viewport × theme × design mode:
  *   1. zero console errors / uncaught page errors
  *   2. zero horizontal document overflow
  *   3. zero WCAG 2.2 AA violations (axe-core: contrast, labels, landmarks…)
  *   4. lab pages: step forward/back/reset/play controls actually advance state
+ *   5. design modes: hybrid runs the full matrix; playful/sleek run a
+ *      contrast-sensitive subset, plus a switcher round-trip check
+ *      (Hybrid → Playful → Sleek → Hybrid via the top button).
  *
  * Usage:  LD_LIBRARY_PATH=/tmp/chromelibs/lib node scripts/visual-qa.mjs
  * (LD_LIBRARY_PATH supplies libnss3/libnspr4 for the bundled chromium.)
@@ -157,6 +160,25 @@ async function checkLabControls(page, ctx) {
   }
 }
 
+async function checkDesignSwitch(page, ctx) {
+  const btn = page.locator('[data-design-switch]');
+  if ((await btn.count()) === 0) { fail('design', `${ctx.pageName}: design switcher button missing`); return; }
+  const read = () => page.evaluate(() => document.documentElement.dataset.design || 'hybrid');
+  const order = ['hybrid', 'playful', 'sleek'];
+  const start = await read();
+  await btn.click(); await page.waitForTimeout(80);
+  const second = await read();
+  await btn.click(); await page.waitForTimeout(80);
+  const third = await read();
+  await btn.click(); await page.waitForTimeout(80);
+  const back = await read();
+  const ok = order.includes(start)
+    && second === order[(order.indexOf(start) + 1) % 3]
+    && third === order[(order.indexOf(start) + 2) % 3]
+    && back === start;
+  if (!ok) fail('design', `${ctx.pageName}: switcher cycle broken: ${start}→${second}→${third}→${back}`);
+}
+
 async function main() {
   if (!process.env.LD_LIBRARY_PATH || !process.env.LD_LIBRARY_PATH.includes('chromelibs')) {
     console.log('hint: run with LD_LIBRARY_PATH=/tmp/chromelibs/lib');
@@ -165,32 +187,50 @@ async function main() {
   const browser = await chromium.launch({ executablePath: exe, args: sparticuz.args, headless: true });
   let axeTotal = 0;
 
-  for (const vp of VIEWPORTS) {
-    const context = await browser.newContext({ viewport: { width: vp.width, height: vp.height } });
-    for (const p of PAGES) {
-      for (const theme of ['light', 'dark']) {
-        const page = await context.newPage();
-        const ctx = { pageName: p.name, viewport: vp.name, theme };
-        const consoleErrs = [];
-        await checkConsole(page, ctx, consoleErrs);
-        try {
-          await page.goto(BASE + p.path, { waitUntil: 'networkidle', timeout: 45000 });
-          await setTheme(page, theme);
-          await page.waitForTimeout(250);
-          await checkOverflow(page, ctx);
-          axeTotal += await checkAxe(page, ctx);
-          if (p.lab) await checkLabControls(page, ctx);
-          if (consoleErrs.length) {
-            for (const e of consoleErrs) fail('console', `${p.name} ${vp.name}/${theme}: ${e}`);
+  const subset = (names) => PAGES.filter((p) => names.includes(p.name));
+  const designRuns = [
+    { design: 'hybrid', pages: PAGES },
+    { design: 'playful', pages: subset(['home', 'topic+katex', 'labs-hub']) },
+    { design: 'sleek', pages: subset(['home', 'topic+katex', 'labs-hub']) },
+  ];
+  for (const dr of designRuns) {
+    for (const vp of VIEWPORTS) {
+      const context = await browser.newContext({ viewport: { width: vp.width, height: vp.height } });
+      await context.addInitScript((d) => {
+        try { localStorage.setItem('dsa-design', d); } catch (e) { /* ignore */ }
+      }, dr.design);
+      for (const p of dr.pages) {
+        for (const theme of ['light', 'dark']) {
+          const page = await context.newPage();
+          const ctx = { pageName: p.name, viewport: vp.name, theme, design: dr.design };
+          const consoleErrs = [];
+          await checkConsole(page, ctx, consoleErrs);
+          try {
+            await page.goto(BASE + p.path, { waitUntil: 'networkidle', timeout: 45000 });
+            const applied = await page.evaluate(() => document.documentElement.dataset.design || 'hybrid');
+            if (applied !== dr.design) {
+              fail('design', `${p.name} ${vp.name}/${theme}: expected data-design=${dr.design}, got ${applied}`);
+            }
+            await setTheme(page, theme);
+            await page.waitForTimeout(250);
+            await checkOverflow(page, ctx);
+            axeTotal += await checkAxe(page, ctx);
+            if (p.lab) await checkLabControls(page, ctx);
+            if (dr.design === 'hybrid' && p.name === 'home' && vp.name === 'mobile' && theme === 'light') {
+              await checkDesignSwitch(page, ctx);
+            }
+            if (consoleErrs.length) {
+              for (const e of consoleErrs) fail('console', `${p.name} ${vp.name}/${theme}: ${e}`);
+            }
+            notes.push(`✓ [${dr.design}] ${p.name} ${vp.name}/${theme}`);
+          } catch (e) {
+            fail('navigation', `[${dr.design}] ${p.name} ${vp.name}/${theme}: ${e.message.split('\n')[0]}`);
           }
-          notes.push(`✓ ${p.name} ${vp.name}/${theme}`);
-        } catch (e) {
-          fail('navigation', `${p.name} ${vp.name}/${theme}: ${e.message.split('\n')[0]}`);
+          await page.close();
         }
-        await page.close();
       }
+      await context.close();
     }
-    await context.close();
   }
   await browser.close();
 

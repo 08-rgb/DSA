@@ -13,8 +13,54 @@ npm install
 npm run dev        # predev compiles registries + content, then serves http://localhost:4321
 npm test           # vitest: engine traces + registry/doc integrity gates
 npm run validate   # standalone registry validator (IDs, refs, DAG, control bytes)
-npm run build      # full SSG (≈870 pages, ~6 s)
+npm run build      # full SSG (≈920 pages, ~10 s)
 ```
+
+## Design modes — 3-phase mobile-first redesign
+
+The front end ships **three switchable design identities**. One button in the
+header (✦, `.design-switch`) cycles **Hybrid → Playful → Sleek → Hybrid**;
+the choice persists in `localStorage['dsa-design']` and is applied to
+`<html data-design>` before first paint (no flash).
+
+| Phase | Mode | Character |
+|---|---|---|
+| 1 | **Hybrid** (default) | Editorial serif (Newsreader) + modern app UI: compact mobile header, fixed bottom tab bar (Home/Explore/Labs/Search/More), full-menu drawer with Escape/focus handling, content-first topic pages. |
+| 2 | **Playful** | Warm cream canvas (`#FFF8EC`), violet accent, Inter at 800 weight, chunky radii (button 12 / card 18), elevated cards — learning-app energy. |
+| 3 | **Sleek** | Cool dark-first palette (`#0B0E14` canvas, hairline borders), indigo gradient accents (header hairline + primary button), tight Inter tracking, compact radii (8/10). |
+
+Shared structural redesign (all modes):
+
+- **Topic pages are content-first** — hero = eyebrow + title + CTAs
+  (*Open the lab* / *Read the lesson* / *Save*); canonical IDs, maturity
+  levels and verification notes are demoted to a *Provenance & maturity*
+  `<details>` block at the bottom of the page (honest, complete, out of the
+  lesson's way).
+- **Mobile rail order** — lab + lesson lead; the reference rail (TOC,
+  relations, problems, sources) follows as "explore further".
+- **Learner-facing copy** — home, explore, graph and labs heads rewritten
+  in learner-speak; lab cards lead with the title, engine/record ids sit in
+  a subtle card footer.
+- **Metadata never disappears** — badges, maturity 0–8 and
+  `verified_executed` vs `reviewed_unexecuted` are unchanged registry facts;
+  only their placement moved.
+
+Implementation map:
+
+- `src/styles/designs.css` — all three token layers, each with separate
+  light/dark blocks (`[data-design='x']:not([data-theme='dark'])` /
+  `[data-design='x'][data-theme='dark']`) so they layer correctly over
+  `tokens.css` and `global.css`. Structural CSS lives in `global.css` and is
+  mode-agnostic — modes only re-declare tokens plus a few signature rules.
+- `src/layouts/BaseLayout.astro` — pre-paint design script, switcher
+  button, bottom tab bar, drawer.
+- `scripts/visual-qa.mjs` — runs the full matrix (12 pages × 2 viewports ×
+  2 themes) for Hybrid and a contrast-sensitive subset (home, topic, labs)
+  for Playful and Sleek, plus a **switcher round-trip check**
+  (Hybrid → Playful → Sleek → Hybrid). Expect `VISUAL QA: ALL CHECKS PASSED`
+  and `Axe violations total: 0` in every mode.
+- `scripts/shots.mjs` — design-review screenshots:
+  `DESIGN=playful node scripts/shots.mjs` → `/tmp/shots/*-playful.png`.
 
 ## Architecture
 
@@ -23,7 +69,9 @@ web/
 ├── scripts/
 │   ├── core.mjs          # load → validate → markdown/KaTeX compile → emit
 │   ├── compile.mjs       # full generation into src/generated/ (gitignored)
-│   └── validate.mjs      # integrity gate, exit 0 = clean
+│   ├── validate.mjs      # integrity gate, exit 0 = clean
+│   ├── visual-qa.mjs     # headless axe/overflow/lab/design-mode audit
+│   └── shots.mjs         # design-review screenshots (DESIGN=<mode>)
 ├── src/
 │   ├── generated/        # registries.json, docs/*.json, tokens.css (build artifacts)
 │   ├── engines/          # PURE deterministic step-trace generators (no DOM)

@@ -5,6 +5,7 @@ import '@fontsource-variable/newsreader';
 import '@fontsource-variable/jetbrains-mono';
 import '../generated/tokens.css';
 import '../styles/global.css';
+import '../styles/designs.css';
 import ThemeToggle from '../components/ui/ThemeToggle';
 import CommandPalette from '../components/ui/CommandPalette';
 import { counts } from '../lib/registry';
@@ -30,7 +31,7 @@ const nav = [
 const isCurrent = (href: string) => path === href || path.startsWith(href + '/');
 ---
 <!doctype html>
-<html lang="en" data-theme="light">
+<html lang="en" data-theme="light" data-design="hybrid">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -48,6 +49,10 @@ const isCurrent = (href: string) => path === href || path.startsWith(href + '/')
         document.documentElement.dataset.theme = t;
         var m = localStorage.getItem('dsa-mode');
         if (m) document.documentElement.dataset.mode = m;
+        var d = localStorage.getItem('dsa-design');
+        if (d === 'hybrid' || d === 'playful' || d === 'sleek') {
+          document.documentElement.dataset.design = d;
+        }
       })();
     </script>
     {accent && <style is:inline set:html={`html { --page-accent: var(${accent}); }`} />}
@@ -67,6 +72,16 @@ const isCurrent = (href: string) => path === href || path.startsWith(href + '/')
             ))}
           </nav>
           <div class="header-actions">
+            <button
+              type="button"
+              class="design-switch"
+              data-design-switch
+              aria-label="Design style: Hybrid. Switch to Playful"
+              title="Design: Hybrid — click for Playful"
+            >
+              <span aria-hidden="true">✦</span>
+              <span class="design-switch-name">Hybrid</span>
+            </button>
             <button
               type="button"
               class="search-button"
@@ -127,6 +142,125 @@ const isCurrent = (href: string) => path === href || path.startsWith(href + '/')
         </div>
       </footer>
     </div>
+
+    {/* Mobile quick navigation — fixed bottom tab bar (≤767px). */}
+    <nav class="tabbar" aria-label="Quick navigation">
+      <a href="/" aria-current={path === '/' ? 'page' : undefined}>
+        <span aria-hidden="true">⌂</span>Home
+      </a>
+      <a href="/explore" aria-current={isCurrent('/explore') ? 'page' : undefined}>
+        <span aria-hidden="true">◎</span>Explore
+      </a>
+      <a href="/labs" aria-current={isCurrent('/labs') ? 'page' : undefined}>
+        <span aria-hidden="true">⚗</span>Labs
+      </a>
+      <button
+        type="button"
+        data-tab-search
+        aria-label="Search DSA Universe"
+        onclick="document.dispatchEvent(new CustomEvent('dsa:open-search'))"
+      >
+        <span aria-hidden="true">⌕</span>Search
+      </button>
+      <button
+        type="button"
+        data-drawer-toggle
+        aria-expanded="false"
+        aria-controls="site-drawer"
+        aria-label="Open full menu"
+      >
+        <span aria-hidden="true">☰</span>More
+      </button>
+    </nav>
+
+    {/* Full menu drawer (mobile) — the complete navigation tree. */}
+    <div class="drawer-backdrop" data-drawer-backdrop hidden></div>
+    <div class="drawer" id="site-drawer" role="dialog" aria-modal="true" aria-label="Site menu" hidden>
+      <div class="drawer-head">
+        <span class="drawer-title">All sections</span>
+        <button type="button" class="icon-button" data-drawer-close aria-label="Close menu">✕</button>
+      </div>
+      <nav class="drawer-nav" aria-label="All sections">
+        {nav.map((n) => (
+          <a href={n.href} aria-current={isCurrent(n.href) ? 'page' : undefined}>{n.label}</a>
+        ))}
+        <span class="drawer-divider" aria-hidden="true"></span>
+        <a href="/structures" aria-current={isCurrent('/structures') ? 'page' : undefined}>Structures</a>
+        <a href="/math" aria-current={isCurrent('/math') ? 'page' : undefined}>Math</a>
+        <a href="/paths" aria-current={isCurrent('/paths') ? 'page' : undefined}>Learning paths</a>
+        <a href="/timeline" aria-current={isCurrent('/timeline') ? 'page' : undefined}>Timeline</a>
+        <a href="/people" aria-current={isCurrent('/people') ? 'page' : undefined}>People</a>
+      </nav>
+      <div class="drawer-actions">
+        <button
+          type="button"
+          class="search-button"
+          aria-label="Search DSA Universe (Command K)"
+          onclick="document.dispatchEvent(new CustomEvent('dsa:open-search'))"
+        >
+          <span aria-hidden="true">⌕</span> Search everything <kbd>⌘K</kbd>
+        </button>
+      </div>
+    </div>
+
     <CommandPalette client:load />
+    <script is:inline>
+      /* Design-mode switcher: one top button cycles Hybrid → Playful → Sleek. */
+      (function () {
+        var order = ['hybrid', 'playful', 'sleek'];
+        var names = { hybrid: 'Hybrid', playful: 'Playful', sleek: 'Sleek' };
+        var btn = document.querySelector('[data-design-switch]');
+        if (!btn) return;
+        function current() {
+          var d = document.documentElement.dataset.design;
+          return order.indexOf(d) >= 0 ? d : 'hybrid';
+        }
+        function paint() {
+          var c = current();
+          var n = order[(order.indexOf(c) + 1) % order.length];
+          btn.setAttribute('aria-label', 'Design style: ' + names[c] + '. Switch to ' + names[n]);
+          btn.title = 'Design: ' + names[c] + ' — click for ' + names[n];
+          var label = btn.querySelector('.design-switch-name');
+          if (label) label.textContent = names[c];
+        }
+        btn.addEventListener('click', function () {
+          var next = order[(order.indexOf(current()) + 1) % order.length];
+          document.documentElement.dataset.design = next;
+          try { localStorage.setItem('dsa-design', next); } catch (e) { /* private mode */ }
+          paint();
+        });
+        paint();
+      })();
+
+      /* Mobile drawer: open/close with focus handling and Escape. */
+      (function () {
+        var drawer = document.getElementById('site-drawer');
+        var backdrop = document.querySelector('[data-drawer-backdrop]');
+        var toggles = document.querySelectorAll('[data-drawer-toggle]');
+        if (!drawer || !backdrop) return;
+        var lastFocus = null;
+        function setOpen(open) {
+          drawer.hidden = !open;
+          backdrop.hidden = !open;
+          toggles.forEach(function (t) { t.setAttribute('aria-expanded', String(open)); });
+          if (open) {
+            lastFocus = document.activeElement;
+            var first = drawer.querySelector('[data-drawer-close], a, button');
+            if (first) first.focus();
+          } else if (lastFocus && lastFocus.focus) {
+            lastFocus.focus();
+          }
+        }
+        toggles.forEach(function (t) {
+          t.addEventListener('click', function () { setOpen(drawer.hidden); });
+        });
+        var closeBtn = drawer.querySelector('[data-drawer-close]');
+        if (closeBtn) closeBtn.addEventListener('click', function () { setOpen(false); });
+        backdrop.addEventListener('click', function () { setOpen(false); });
+        document.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape' && !drawer.hidden) setOpen(false);
+        });
+      })();
+    </script>
   </body>
 </html>

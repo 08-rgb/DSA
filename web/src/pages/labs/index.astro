@@ -9,14 +9,14 @@ const speced = R.visualizations.filter((v) => !IMPLEMENTED.has(v.id));
 const engines = [...new Set(R.visualizations.map((v) => v.engine))].sort();
 ---
 
-<BaseLayout title="Interactive Laboratories" description="Hub for all DSA Universe deterministic client-side laboratories and their interaction contracts.">
+<BaseLayout title="Interactive Laboratories" description="Play, step through, and break deterministic simulations of memory, search, sorting, hashing, trees and attention — all in your browser.">
   <header class="page-head">
     <p class="eyebrow">Interactive Laboratories</p>
-    <h1>Scientific lab, in your browser</h1>
+    <h1>Labs you can pause, rewind, and break</h1>
     <p class="lede">
-      {counts.visualizations} visualization records across {engines.length} config-driven engines —
-      deterministic client-side simulations with zero mandatory backend. Implemented studios are
-      playable below; the rest expose their signed interaction contracts until built.
+      Step through real simulations of memory layouts, searches, sorts, hash collisions,
+      tree splits and transformer attention — every step deterministic, every failure
+      mode reproducible, all running right here in your browser.
     </p>
   </header>
 
@@ -26,52 +26,52 @@ const engines = [...new Set(R.visualizations.map((v) => v.engine))].sort();
   </div>
   <div class="card-grid">
     <div class="card">
-      <span class="meta">LinearMemoryEngine · VIZ-ARRAY-MEMORY-001</span>
-      <h3>Array Byte-Address & Resize Lab</h3>
-      <p class="meta">Append/resize trace with exact copy counts, L1 cache-line overlay and the left-to-right insert overwrite failure mode.</p>
-      <a class="btn" href="/topics/arrays" style="margin-top:.6rem">Launch on the Arrays topic →</a>
+      <h3>Array Byte-Address &amp; Resize Lab</h3>
+      <p class="meta">Append and resize with exact copy counts, an L1 cache-line overlay, and the left-to-right insert overwrite trap.</p>
+      <a class="btn" href="/topics/arrays" style="margin-top:.6rem">Launch on Arrays →</a>
+      <p class="meta card-foot">LinearMemoryEngine · VIZ-ARRAY-MEMORY-001</p>
     </div>
     <div class="card">
-      <span class="meta">Deterministic trace · VIZ-BSEARCH-DISCOVERY-001</span>
       <h3>Binary Search Guided Discovery</h3>
-      <p class="meta">Prediction-before-reveal gate, interval halving visualization and the missing-+1 infinite-loop failure mode.</p>
+      <p class="meta">Predict before each reveal, watch the interval halve — and meet the missing-+1 infinite-loop bug head-on.</p>
       <a class="btn" href="/algorithms/binary-search" style="margin-top:.6rem">Launch on Binary Search →</a>
+      <p class="meta card-foot">Deterministic trace · VIZ-BSEARCH-DISCOVERY-001</p>
     </div>
     <div class="card">
-      <span class="meta">GraphTraversalEngine · VIZ-GRAPH-DIJKSTRA-001</span>
       <h3>BFS · DFS · Dijkstra Studio</h3>
-      <p class="meta">Frontier/settle states with distance table, relaxation narration and greedy-settlement invariant callouts.</p>
-      <a class="btn" href={`/topics/${R.topics.find((t) => /graph/i.test(t.title))?.slug ?? 'foundations'}`} style="margin-top:.6rem">Launch on the graph topic →</a>
+      <p class="meta">Frontier and settled states with a live distance table, relaxation narration, and the greedy-settlement invariant.</p>
+      <a class="btn" href={`/topics/${R.topics.find((t) => /graph/i.test(t.title))?.slug ?? 'foundations'}`} style="margin-top:.6rem">Launch on Graphs →</a>
+      <p class="meta card-foot">GraphTraversalEngine · VIZ-GRAPH-DIJKSTRA-001</p>
     </div>
     <div class="card">
-      <span class="meta">DPTableEngine · VIZ-DP-TABLE-001</span>
       <h3>DP Table Lab (Edit Distance)</h3>
-      <p class="meta">Cell-by-cell fill with diagonal/up/left backtrace arrows and O(|a|·|b|) cost model.</p>
-      <a class="btn" href={`/topics/${R.topics.find((t) => /dynamic programming/i.test(t.title))?.slug ?? 'foundations'}`} style="margin-top:.6rem">Launch on DP →</a>
+      <p class="meta">Fill the table cell by cell, follow the backtrace arrows out of any cell, and see the O(|a|·|b|) cost model emerge.</p>
+      <a class="btn" href={`/topics/${R.topics.find((t) => /dynamic programming/i.test(t.title))?.slug ?? 'foundations'}`} style="margin-top:.6rem">Launch on Dynamic Programming →</a>
+      <p class="meta card-foot">DPTableEngine · VIZ-DP-TABLE-001</p>
     </div>
     <div class="card">
-      <span class="meta">SortingEngine · VIZ-SORT-MERGE-001 / QUICK / TIM</span>
       <h3>Sorting Lab (Merge · Quick · TimSort)</h3>
-      <p class="meta">Divide/merge windows, pivot partitions and natural-run merging on four fixed presets — no randomness, every step reproducible.</p>
+      <p class="meta">Divide-and-merge windows, pivot partitions and natural-run merging on four fixed presets — no randomness, every step reproducible.</p>
       <a class="btn" href={`/topics/${R.topics.find((t) => t.id === 'ALG-MERGE-SORT-001')?.slug ?? 'foundations'}`} style="margin-top:.6rem">Launch on Merge Sort →</a>
+      <p class="meta card-foot">SortingEngine · VIZ-SORT-MERGE-001 / QUICK / TIM</p>
     </div>
     <div class="card">
-      <span class="meta">HashProbeEngine · VIZ-HASH-PROBE-001</span>
       <h3>Hash Table Probing Lab</h3>
-      <p class="meta">Linear vs Robin Hood vs cuckoo insert traces with a load-factor slider and an honest cuckoo eviction-cycle failure mode.</p>
+      <p class="meta">Linear vs Robin Hood vs cuckoo insert traces with a load-factor slider — and an honest cuckoo eviction-cycle failure.</p>
       <a class="btn" href={`/topics/${R.topics.find((t) => t.id === 'DS-HASH-TABLE-001')?.slug ?? 'foundations'}`} style="margin-top:.6rem">Launch on Hash Tables →</a>
+      <p class="meta card-foot">HashProbeEngine · VIZ-HASH-PROBE-001</p>
     </div>
     <div class="card">
-      <span class="meta">BTreeSplitEngine · VIZ-BTREE-SPLIT-001</span>
       <h3>B-Tree Node-Split Lab (order 5)</h3>
-      <p class="meta">Overflow splits at the median, promotions bubbling upward and root splits that grow the tree height.</p>
+      <p class="meta">Overflow splits at the median, promotions bubbling upward, and root splits that grow the tree's height.</p>
       <a class="btn" href={`/topics/${R.topics.find((t) => t.id === 'DS-TREE-BPLUS-001')?.slug ?? 'foundations'}`} style="margin-top:.6rem">Launch on B-Trees →</a>
+      <p class="meta card-foot">BTreeSplitEngine · VIZ-BTREE-SPLIT-001</p>
     </div>
     <div class="card">
-      <span class="meta">AttentionTilingEngine · VIZ-AI-FLASH-001</span>
       <h3>LLM Systems Lab (Attention · KV Cache · Flash)</h3>
-      <p class="meta">Score→softmax→output pass, linear KV-cache growth math and the FlashAttention tile loop with online softmax state.</p>
+      <p class="meta">Score → softmax → output, linear KV-cache growth math, and the FlashAttention tile loop with its online-softmax state.</p>
       <a class="btn" href={`/topics/${R.topics.find((t) => t.id === 'AI-ATTN-FLASH-001')?.slug ?? 'foundations'}`} style="margin-top:.6rem">Launch on FlashAttention →</a>
+      <p class="meta card-foot">AttentionTilingEngine · VIZ-AI-FLASH-001</p>
     </div>
   </div>
 
@@ -81,26 +81,30 @@ const engines = [...new Set(R.visualizations.map((v) => v.engine))].sort();
   <MemoryLab client:visible />
 
   <div class="section-title">
-    <h2>Specified interaction contracts</h2>
-    <span class="meta" style="color:var(--ink-secondary)">{speced.length} records</span>
+    <h2>On the roadmap</h2>
+    <span class="meta" style="color:var(--ink-secondary)">designed &amp; specified · next to be built</span>
   </div>
+  <p class="meta" style="color:var(--ink-secondary);max-width:70ch;margin-top:-.4rem">
+    These {speced.length} labs have full interaction contracts waiting in the archive —
+    prediction gates, failure modes and reduced-motion behavior are already specified.
+  </p>
   <div class="card-grid">
     {speced.map((v) => (
       <div class="card">
-        <span class="meta"><code>{v.id}</code> · {v.engine}</span>
-        <h3 style="font-size:1rem">{v.title}</h3>
+        <h3 style="font-size:1rem;margin-top:0">{v.title}</h3>
         <p class="meta" style="display:flex;gap:.35rem;flex-wrap:wrap;margin-top:.4rem">
           {v.supports_prediction && <span class="badge" title="Supports prediction-before-reveal">prediction</span>}
           {v.supports_failure_mode && <span class="badge warn" title="Supports failure mode">failure mode</span>}
           <span class="badge" title="Reduced-motion behavior">{v.reduced_motion_mode?.replaceAll('_', ' ') ?? 'instant'}</span>
         </p>
-        {v.spec_path && <a class="btn" href={`/source/${v.spec_path}`} style="margin-top:.6rem;font-size:.85rem">Read contract →</a>}
+        {v.spec_path && <a class="btn" href={`/source/${v.spec_path}`} style="margin-top:.6rem;font-size:.85rem">Read the plan →</a>}
+        <p class="meta card-foot"><code>{v.id}</code> · {v.engine}</p>
       </div>
     ))}
   </div>
 
   <div class="section-title">
-    <h2>Engine registry</h2>
+    <h2>Under the hood</h2>
   </div>
   <div class="panel">
     <ol style="margin:0;padding-left:1.2rem;font-size:.92rem">

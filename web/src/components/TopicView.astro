@@ -74,33 +74,14 @@ const accent = domainAccent(topic.domain);
     <span aria-current="page">{topic.title}</span>
   </nav>
 
-  <header class="page-head">
-    <div style="display:flex;justify-content:space-between;gap:1rem;align-items:flex-start;flex-wrap:wrap;">
-      <div>
-        <p class="eyebrow" style={`color:color-mix(in srgb, var(${accent}) 68%, var(--ink-primary))`}>{topic.kind.replace('-', ' ')} · {topic.domain}</p>
-        <h1>{topic.title}</h1>
-        <div style="display:flex;gap:.5rem;align-items:center;flex-wrap:wrap;margin-top:.6rem">
-          <code class="badge">{topic.id}</code>
-          {(topic.code_ids ?? []).map((cid) => <code class="badge" title="Canonical alias id">{cid}</code>)}
-          <Badges
-            maturity={topic.maturity_level}
-            verification={topic.code_verification_status}
-            status={topic.status}
-          />
-          <BookmarkButton client:load route={`/topics/${topic.slug}`} title={topic.title} kind="topic" />
-        </div>
-      </div>
+  <header class="page-head topic-hero">
+    <p class="eyebrow" style={`color:color-mix(in srgb, var(${accent}) 68%, var(--ink-primary))`}>{topic.kind.replace('-', ' ')} · {topic.domain}</p>
+    <h1>{topic.title}</h1>
+    <div class="btn-row topic-cta">
+      {labViz && <a class="btn primary" href="#lab-island">Open the lab</a>}
+      {doc && <a class="btn" href="#lesson">Read the lesson</a>}
+      <BookmarkButton client:load route={`/topics/${topic.slug}`} title={topic.title} kind="topic" />
     </div>
-    {topic.maturity_note && (
-      <p class="meta" style="color:var(--ink-secondary);margin:.7rem 0 0;font-size:.88rem;max-width:75ch" title="Honest maturity note from the registry">
-        {topic.maturity_note}
-      </p>
-    )}
-    {topic.code_verification_note && (
-      <p class="meta" style="color:var(--ink-secondary);margin:.3rem 0 0;font-size:.85rem;max-width:75ch">
-        {topic.code_verification_note}
-      </p>
-    )}
   </header>
 
   <ModeSwitcher client:load />
@@ -118,6 +99,7 @@ const accent = domainAccent(topic.domain);
   <div class="rail" data-mode-root data-mode="discovery">
     <div>
       {/* Interactive lab (implemented engines only — otherwise a spec card below) */}
+      <div id="lab-island">
       {labViz?.id === 'VIZ-ARRAY-MEMORY-001' && <MemoryLab client:visible />}
       {labViz?.id === 'VIZ-GRAPH-DIJKSTRA-001' && <GraphLab client:visible />}
       {labViz?.id === 'VIZ-DP-TABLE-001' && <DPLab client:visible />}
@@ -147,7 +129,9 @@ const accent = domainAccent(topic.domain);
           </div>
         </div>
       )}
+      </div>
 
+      <div id="lesson">
       {doc ? (
         <DocArticle doc={doc} />
       ) : (
@@ -160,6 +144,7 @@ const accent = domainAccent(topic.domain);
           </p>
         </div>
       )}
+      </div>
     </div>
 
     <aside>
@@ -242,6 +227,30 @@ const accent = domainAccent(topic.domain);
       )}
     </aside>
   </div>
+
+  {/* Provenance lives at the bottom: honest, complete, out of the lesson's way. */}
+  <details class="provenance">
+    <summary>Provenance &amp; maturity</summary>
+    <div class="chip-row">
+      <code class="badge">{topic.id}</code>
+      {(topic.code_ids ?? []).map((cid) => <code class="badge" title="Canonical alias id">{cid}</code>)}
+      <Badges
+        maturity={topic.maturity_level}
+        verification={topic.code_verification_status}
+        status={topic.status}
+      />
+    </div>
+    {topic.maturity_note && (
+      <p class="meta" style="color:var(--ink-secondary);margin:.3rem 0 0;font-size:.88rem;max-width:75ch" title="Honest maturity note from the registry">
+        {topic.maturity_note}
+      </p>
+    )}
+    {topic.code_verification_note && (
+      <p class="meta" style="color:var(--ink-secondary);margin:.3rem 0 0;font-size:.85rem;max-width:75ch">
+        {topic.code_verification_note}
+      </p>
+    )}
+  </details>
 
   <script is:inline define:vars={{ focusSub }}>
     if (focusSub) {

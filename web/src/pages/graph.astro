@@ -9,10 +9,9 @@ import { counts } from '../lib/registry';
     <p class="eyebrow">Knowledge Graph Explorer</p>
     <h1>Every concept, connected</h1>
     <p class="lede">
-      {counts.topics} topics and {counts.algorithms} algorithms with {counts.prerequisites}
-      prerequisite edges (a validated DAG — no circular dependencies) plus {counts.relationships}
-      conceptual relationships where cycles are allowed and expected. Click a node for its ego
-      neighborhood and trace prerequisites upward.
+      Click any node to see how ideas connect — trace prerequisites upward, follow
+      conceptual links sideways. {counts.prerequisites} prerequisite edges define the safe
+      learning order; {counts.relationships} relationships map the messier reality.
     </p>
   </header>
   <KnowledgeGraph client:visible />

@@ -1,0 +1,28 @@
+/* ============================================================================
+   Design modes — three switchable front-end identities for DSA Universe.
+   One button in the header cycles: Hybrid → Playful → Sleek → Hybrid.
+   Selection persists in localStorage ('dsa-design') and is applied to
+   <html data-design> before first paint by the inline script in BaseLayout.
+
+   Phase 1 — HYBRID (default): editorial serif + modern app UI.
+     The generated tokens (tokens.css) already encode this identity; the
+     block below documents the default and adds its app-shell refinements.
+
+   Phase 2 — PLAYFUL: warm canvas, violet accent, chunky radii/buttons,
+     sans display type. A learning-app energy.
+
+   Phase 3 — SLEEK: cool near-black surfaces, indigo accent, hairline
+     borders, tight sans display type. Dark-first, Linear/Stripe-flavoured.
+
+   All three modes share the same structure, markup and component classes —
+   they only re-declare tokens and a handful of skin-specific overrides, so
+   accessibility invariants (contrast, focus rings, touch targets) hold in
+   every mode and are re-verified by scripts/visual-qa.mjs.
+   ========================================================================== */
+
+/* ---------- Phase 1: Hybrid (default) ---------- */
+[data-design='hybrid'] {
+  /* Tokens are inherited from generated/tokens.css — serif display,
+     paper canvas, blue accent. App-shell elevation: */
+  --shadow-card: 0 1px 2px rgb(17 24 39 / 0.05);
+}

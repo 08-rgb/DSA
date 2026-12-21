@@ -544,9 +544,8 @@ a.card:hover {
   .rail {
     grid-template-columns: minmax(0, 1fr);
   }
-  .rail aside {
-    order: -1;
-  }
+  /* Content first: lab + lesson lead, the reference rail (TOC, relations,
+     problems, sources) follows as "explore further" at the end. */
 }
 .rail aside {
   position: sticky;
@@ -1051,4 +1050,213 @@ eq {
 eq[tabindex]:focus-visible {
   outline: 2px solid var(--focus-ring);
   outline-offset: 2px;
+}
+
+/* ============================================================================
+   Mobile-first app shell (redesign phase 1)
+   ========================================================================== */
+
+/* Design-mode switcher — one top button cycling Hybrid → Playful → Sleek. */
+.design-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  background: var(--surface-subtle);
+  border: 1px solid var(--border-subtle);
+  color: var(--ink-primary);
+  border-radius: var(--radius-pill);
+  padding: 0.38rem 0.75rem;
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.design-switch:hover {
+  border-color: var(--focus-ring);
+  color: var(--focus-ring);
+}
+
+/* Cards pick up per-mode elevation. */
+.card {
+  box-shadow: var(--shadow-card, none);
+}
+
+/* ---------- Mobile: compact header (nav + search move to tab bar/drawer) --- */
+@media (max-width: 767px) {
+  .site-header .bar {
+    flex-wrap: nowrap;
+    gap: 0.5rem;
+  }
+  .site-header .main-nav,
+  .site-header .search-button {
+    display: none;
+  }
+  .site-header .header-actions {
+    margin-left: auto;
+  }
+  .design-switch .design-switch-name {
+    /* keep the icon; the accessible name carries the mode */
+    display: none;
+  }
+  .main {
+    padding-bottom: 4.75rem;
+  }
+  .site-footer {
+    padding-bottom: 5.75rem;
+  }
+}
+@media (max-width: 560px) {
+  .brand .tagline {
+    display: none;
+  }
+}
+
+/* ---------- Fixed bottom tab bar (mobile quick navigation) --------------- */
+.tabbar {
+  display: none;
+  position: fixed;
+  inset-inline: 0;
+  bottom: 0;
+  z-index: 60;
+  grid-template-columns: repeat(5, 1fr);
+  background: color-mix(in srgb, var(--surface-card) 94%, transparent);
+  backdrop-filter: blur(10px);
+  border-top: 1px solid var(--border-subtle);
+  padding-bottom: env(safe-area-inset-bottom, 0);
+}
+.tabbar a,
+.tabbar button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.1rem;
+  min-height: 3.1rem;
+  padding: 0.35rem 0.15rem;
+  background: none;
+  border: 0;
+  font-family: inherit;
+  font-size: 0.66rem;
+  font-weight: 600;
+  color: var(--ink-secondary);
+  text-decoration: none;
+  cursor: pointer;
+}
+.tabbar a span,
+.tabbar button span {
+  font-size: 1.1rem;
+  line-height: 1;
+}
+.tabbar a[aria-current='page'],
+.tabbar a:hover,
+.tabbar button:hover {
+  color: var(--focus-ring);
+}
+@media (max-width: 767px) {
+  .tabbar {
+    display: grid;
+  }
+}
+
+/* ---------- Full-menu drawer (mobile) ------------------------------------ */
+.drawer-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 65;
+  background: rgb(17 24 39 / 0.45);
+}
+.drawer {
+  position: fixed;
+  z-index: 70;
+  inset-inline: 0;
+  bottom: 0;
+  max-height: 82vh;
+  overflow-y: auto;
+  background: var(--surface-card);
+  border-top: 1px solid var(--border-subtle);
+  border-radius: var(--radius-card) var(--radius-card) 0 0;
+  box-shadow: 0 -12px 40px rgb(17 24 39 / 0.18);
+  padding: 1rem 1.1rem calc(1.4rem + env(safe-area-inset-bottom, 0));
+}
+.drawer-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.6rem;
+}
+.drawer-title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.05rem;
+}
+.drawer-nav {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.25rem;
+}
+.drawer-nav a {
+  padding: 0.6rem 0.7rem;
+  border-radius: var(--radius-button);
+  color: var(--ink-primary);
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 0.95rem;
+}
+.drawer-nav a:hover,
+.drawer-nav a[aria-current='page'] {
+  background: var(--surface-subtle);
+  color: var(--focus-ring);
+}
+.drawer-divider {
+  grid-column: 1 / -1;
+  display: block;
+  height: 1px;
+  background: var(--border-subtle);
+  margin: 0.4rem 0;
+}
+.drawer-actions {
+  margin-top: 0.9rem;
+}
+.drawer-actions .search-button {
+  display: flex;
+  width: 100%;
+  justify-content: center;
+  padding: 0.6rem 0.85rem;
+}
+
+/* ---------- Topic hero: content first, metadata demoted ------------------ */
+.topic-hero h1 {
+  margin-bottom: 0.4rem;
+}
+.topic-cta {
+  margin-top: 1rem;
+}
+.provenance {
+  margin-top: 2.5rem;
+}
+.provenance summary {
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: var(--ink-secondary);
+  padding: 0.55rem 0;
+}
+.provenance[open] summary {
+  color: var(--ink-primary);
+  margin-bottom: 0.5rem;
+}
+.provenance .chip-row {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  align-items: center;
+  margin-bottom: 0.5rem;
+}
+
+/* Card footer: engine/record ids sit below the fold of each card. */
+.card-foot {
+  margin: 0.75rem 0 0;
+  font-size: 0.75rem !important;
+  opacity: 0.75;
 }

@@ -26,3 +26,56 @@
      paper canvas, blue accent. App-shell elevation: */
   --shadow-card: 0 1px 2px rgb(17 24 39 / 0.05);
 }
+
+/* ---------- Phase 2: Playful — warm learning-app energy ---------- */
+[data-design='playful']:not([data-theme='dark']) {
+  --surface-canvas: #fff8ec;
+  --surface-card: #ffffff;
+  --surface-subtle: #fff1da;
+  --ink-primary: #241b2f;
+  --ink-secondary: #5a4e6b;
+  --border-subtle: #f0e2cc;
+  --focus-ring: #6d28d9;
+  --on-focus-ring: #ffffff;
+  --status-success: #047857;
+  --status-warning: #b45309;
+  --status-error: #b91c1c;
+  --font-display: 'Inter', 'Plus Jakarta Sans', system-ui, sans-serif;
+  --text-h1: clamp(2.1rem, 3.4vw, 2.9rem);
+  --radius-cell: 10px;
+  --radius-button: 12px;
+  --radius-card: 18px;
+  --shadow-card: 0 4px 14px rgb(36 27 47 / 0.1);
+}
+[data-design='playful'][data-theme='dark'] {
+  --surface-canvas: #1c1526;
+  --surface-card: #271e35;
+  --surface-subtle: #322743;
+  --ink-primary: #f6f1fb;
+  --ink-secondary: #c4b8da;
+  --border-subtle: #3b3050;
+  --focus-ring: #a78bfa;
+  --on-focus-ring: #241b2f;
+  --font-display: 'Inter', 'Plus Jakarta Sans', system-ui, sans-serif;
+  --text-h1: clamp(2.1rem, 3.4vw, 2.9rem);
+  --radius-cell: 10px;
+  --radius-button: 12px;
+  --radius-card: 18px;
+  --shadow-card: 0 4px 18px rgb(0 0 0 / 0.35);
+}
+/* Chunkier type and controls for the playful skin. */
+[data-design='playful'] h1,
+[data-design='playful'] h2,
+[data-design='playful'] h3 {
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+[data-design='playful'] .btn {
+  font-weight: 700;
+  padding: 0.55rem 1.15rem;
+  border-radius: var(--radius-button);
+}
+[data-design='playful'] .hero .why {
+  font-style: normal;
+  font-weight: 700;
+}

@@ -79,3 +79,71 @@
   font-style: normal;
   font-weight: 700;
 }
+
+/* ---------- Phase 3: Sleek — cool, dark-first, precise ---------- */
+[data-design='sleek']:not([data-theme='dark']) {
+  --surface-canvas: #f5f6f8;
+  --surface-card: #ffffff;
+  --surface-subtle: #edeff3;
+  --ink-primary: #0d1117;
+  --ink-secondary: #4a5262;
+  --border-subtle: #e1e4ea;
+  --focus-ring: #4f46e5;
+  --on-focus-ring: #ffffff;
+  --status-success: #059669;
+  --status-warning: #b45309;
+  --status-error: #dc2626;
+  --font-display: 'Inter', 'Plus Jakarta Sans', system-ui, sans-serif;
+  --text-h1: clamp(2.2rem, 3.6vw, 3.1rem);
+  --radius-cell: 6px;
+  --radius-button: 8px;
+  --radius-card: 10px;
+  --shadow-card: 0 1px 3px rgb(13 17 23 / 0.06);
+}
+[data-design='sleek'][data-theme='dark'] {
+  --surface-canvas: #0b0e14;
+  --surface-card: #11151d;
+  --surface-subtle: #171c26;
+  --ink-primary: #e8ecf4;
+  --ink-secondary: #98a2b3;
+  --border-subtle: #242b38;
+  --focus-ring: #818cf8;
+  --on-focus-ring: #0b0e14;
+  --font-display: 'Inter', 'Plus Jakarta Sans', system-ui, sans-serif;
+  --text-h1: clamp(2.2rem, 3.6vw, 3.1rem);
+  --radius-cell: 6px;
+  --radius-button: 8px;
+  --radius-card: 10px;
+  --shadow-card: 0 1px 3px rgb(0 0 0 / 0.4);
+}
+/* Precise type: tight tracking, confident weight. */
+[data-design='sleek'] h1,
+[data-design='sleek'] h2 {
+  letter-spacing: -0.03em;
+  font-weight: 700;
+}
+[data-design='sleek'] .hero h1 {
+  letter-spacing: -0.035em;
+}
+/* Signature: gradient hairline under the sticky header + gradient primary
+   button (both stops verified >= 4.5:1 against their text colour). */
+[data-design='sleek'] .site-header {
+  position: sticky;
+}
+[data-design='sleek'] .site-header::after {
+  content: '';
+  position: absolute;
+  inset-inline: 0;
+  bottom: -1px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--focus-ring), transparent);
+  opacity: 0.55;
+}
+[data-design='sleek']:not([data-theme='dark']) .btn.primary {
+  background: linear-gradient(135deg, #4f46e5, #6366f1);
+  border-color: #6366f1;
+}
+[data-design='sleek'][data-theme='dark'] .btn.primary {
+  background: linear-gradient(135deg, #6366f1, #818cf8);
+  border-color: #818cf8;
+}

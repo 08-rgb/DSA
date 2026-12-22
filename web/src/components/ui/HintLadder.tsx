@@ -36,7 +36,7 @@ export default function HintLadder({
               </div>
             ) : i === revealed ? (
               <div className="callout" style={{ margin: 0, padding: '0.5rem 0.8rem', opacity: 0.9 }}>
-                <span className="meta">Tier {i + 1} locked — next reveal: <strong>{a.split('(')[0]!.trim()}</strong></span>
+                <span className="meta">Tier {i + 1} locked — next reveal: <strong>{a}</strong></span>
               </div>
             ) : (
               <div

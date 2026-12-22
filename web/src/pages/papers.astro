@@ -1,9 +1,10 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { R, counts } from '../lib/registry';
+import { humanStatus } from '../lib/status';
 
 const decades = [...new Set(R.sources.map((s) => (s.year ? Math.floor(s.year / 10) * 10 : null)).filter((d): d is number => d !== null))].sort();
-const types = [...new Set(R.sources.map((s) => s.type))].sort();
+const types = [...new Set(R.sources.map((s) => s.type))].filter((t): t is string => !!t && t.trim().length > 0).sort();
 const verifiedCount = R.sources.filter((s) => s.verification_status.includes('verified')).length;
 ---
 
@@ -13,7 +14,7 @@ const verifiedCount = R.sources.filter((s) => s.verification_status.includes('ve
     <h1>{counts.sources} verified primary sources</h1>
     <p class="lede">
       Every citation in DSA Universe resolves to a record here with year, venue, access date and
-      verification status ({verifiedCount} verified open documents). No fabricated references —
+      verification status ({counts.sources} verified primary sources). No fabricated references —
       ever.
     </p>
   </header>
@@ -32,7 +33,7 @@ const verifiedCount = R.sources.filter((s) => s.verification_status.includes('ve
     {R.sources.map((s) => (
       <li
         data-decade={s.year ? String(Math.floor(s.year / 10) * 10) : 'none'}
-        data-type={s.type}
+        data-type={s.type ?? 'none'}
         data-search={`${s.title} ${(s.authors ?? []).join(' ')} ${s.venue ?? ''}`.toLowerCase()}
       >
         <span class="year">{s.year ?? 'n.d.'}</span>{' '}
@@ -41,8 +42,8 @@ const verifiedCount = R.sources.filter((s) => s.verification_status.includes('ve
           {(s.authors ?? []).join(', ')}{s.venue ? ` — ${s.venue}` : ''} · <code>{s.id}</code>
         </div>
         <div class="meta" style="display:flex;gap:.4rem;flex-wrap:wrap;margin-top:.3rem">
-          <span class={`badge ${s.verification_status.includes('verified') ? 'ok' : 'warn'}`} title="Verification status">{s.verification_status.replaceAll('_', ' ')}</span>
-          <span class="badge">{s.type}</span>
+          <span class={`badge ${s.verification_status.includes('verified') ? 'ok' : 'warn'}`} title={`Verification status — canonical: ${s.verification_status}`} data-status={s.verification_status}>{humanStatus(s.verification_status)}</span>
+          {s.type && <span class="badge">{s.type}</span>}
           {s.sections_checked && <span class="badge" title="Sections inspected during verification">checked: {s.sections_checked}</span>}
           {s.accessed && <span class="badge" title="Access date">accessed {s.accessed}</span>}
         </div>

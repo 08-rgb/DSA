@@ -2,6 +2,10 @@
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import { R, lookup, sourcesFor } from '../../../lib/registry';
 import { getDoc } from '../../../lib/docs';
+import { FLAGSHIP_PROBLEMS } from '../../../lib/studios';
+import rainWaterSrc from '../../../engines/rainWater.ts?raw';
+import medianSrc from '../../../engines/medianPartition.ts?raw';
+import fmpSrc from '../../../engines/firstMissingPositive.ts?raw';
 import type { ProblemRecord } from '../../../lib/types';
 
 export function getStaticPaths() {
@@ -9,6 +13,34 @@ export function getStaticPaths() {
 }
 
 const { problem } = Astro.props as { problem: ProblemRecord };
+
+/** Extract one exported function by brace balance (falls back to full source). */
+function cutFunction(src: string, name: string): string | null {
+  const start = src.indexOf(`export function ${name}`);
+  if (start < 0) return null;
+  let i = src.indexOf('{', start);
+  if (i < 0) return null;
+  let depth = 0;
+  for (; i < src.length; i++) {
+    const ch = src[i];
+    if (ch === '{') depth++;
+    else if (ch === '}') {
+      depth--;
+      if (depth === 0) return src.slice(start, i + 1);
+    }
+  }
+  return null;
+}
+
+// Flagship studios: real, vitest-tested engine source shown on the page.
+const flagship = FLAGSHIP_PROBLEMS[problem.id];
+const ENGINES = {
+  rainWater: { src: rainWaterSrc, optimal: 'trapWater', file: 'src/engines/rainWater.ts' },
+  median: { src: medianSrc, optimal: 'findMedianSortedArrays', file: 'src/engines/medianPartition.ts' },
+  firstMissing: { src: fmpSrc, optimal: 'firstMissingPositive', file: 'src/engines/firstMissingPositive.ts' },
+} as const;
+const engine = flagship ? ENGINES[flagship.engine] : null;
+const optimalCode = engine ? (cutFunction(engine.src, engine.optimal) ?? engine.src) : null;
 
 // Approach labels in this registry embed their complexity, e.g.
 // "Brute Force O(n^2)" — parse it verbatim (never invent one).
@@ -77,6 +109,65 @@ const topics = (problem.topics ?? []).map((t) => lookup(t)).filter(Boolean);
         </tbody>
       </table>
 
+      {flagship && engine && optimalCode && (
+        <>
+          <section style="margin-top:2rem" data-flagship-solutions>
+            <div class="section-title" style="margin-top:0">
+              <h2>Key invariant diff</h2>
+            </div>
+            <table data-invariant-table>
+              <thead>
+                <tr><th>Approach (verbatim)</th><th>Complexity</th><th>Key invariant</th></tr>
+              </thead>
+              <tbody>
+                {flagship.invariants.map((inv) => {
+                  const m = inv.approach.match(/O\([^)]*\)(?:\s*\/\s*O\([^)]*\))?/);
+                  const complexity = m ? m[0] : '—';
+                  const name = m ? inv.approach.replace(m[0], '').trim().replace(/\s*[·\-–]\s*$/, '') : inv.approach;
+                  return (
+                    <tr>
+                      <td>{name}</td>
+                      <td><code>{complexity}</code></td>
+                      <td>{inv.invariant}</td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </section>
+
+          <section style="margin-top:2rem" data-flagship-solutions>
+            <div class="section-title" style="margin-top:0">
+              <h2>Reference implementation</h2>
+            </div>
+            <p class="meta" style="color:var(--ink-secondary);margin:.2rem 0 .6rem">
+              <span class="badge" data-status="verified_executed">Verified Code</span>
+              executed locally by <code>web/tests/flagship-problems.test.ts</code> (edge cases +
+              naive-vs-optimal equivalence) — this is test evidence, <strong>not</strong> an
+              external judge verdict.
+            </p>
+            <div class="code-tabs" data-code-tabs>
+              <div class="tab-bar" role="tablist" aria-label="Implementation source">
+                <button type="button" role="tab" class="tab" data-code-tab="0"
+                  id="code-tab-opt" aria-controls="code-panel-opt" aria-selected="true">
+                  Optimal · {engine.optimal}()
+                </button>
+                <button type="button" role="tab" class="tab" data-code-tab="1"
+                  id="code-tab-full" aria-controls="code-panel-full" aria-selected="false">
+                  Full engine · {engine.file.split('/').pop()}
+                </button>
+              </div>
+              <div class="code-panel" role="tabpanel" id="code-panel-opt" aria-labelledby="code-tab-opt" data-code-panel="0">
+                <pre tabindex="0" role="region" aria-label={`Optimal implementation ${engine.optimal}`}><code class="language-ts">{optimalCode}</code></pre>
+              </div>
+              <div class="code-panel" role="tabpanel" id="code-panel-full" aria-labelledby="code-tab-full" data-code-panel="1" hidden>
+                <pre tabindex="0" role="region" aria-label={`Full engine ${engine.file}`}><code class="language-ts">{engine.src}</code></pre>
+              </div>
+            </div>
+          </section>
+        </>
+      )}
+
       {doc && (
         <section style="margin-top:2rem">
           <div class="section-title" style="margin-top:0">
@@ -124,4 +215,30 @@ const topics = (problem.topics ?? []).map((t) => lookup(t)).filter(Boolean);
       )}
     </aside>
   </div>
+
+  <script is:inline>
+    /* Code tabs (flagship solutions) — roving aria-selected + panel toggle. */
+    document.querySelectorAll('[data-code-tabs]').forEach((bar) => {
+      if (bar.dataset.ready) return;
+      bar.dataset.ready = '1';
+      const tabs = Array.from(bar.querySelectorAll('[data-code-tab]'));
+      const panels = Array.from(bar.querySelectorAll('[data-code-panel]'));
+      tabs.forEach((tab, i) => {
+        tab.addEventListener('click', () => {
+          tabs.forEach((t, j) => {
+            t.setAttribute('aria-selected', j === i ? 'true' : 'false');
+            if (panels[j]) panels[j].hidden = j !== i;
+          });
+        });
+        tab.addEventListener('keydown', (e) => {
+          const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+          if (!d) return;
+          e.preventDefault();
+          const next = (i + d + tabs.length) % tabs.length;
+          tabs[next].focus();
+          tabs[next].click();
+        });
+      });
+    });
+  </script>
 </BaseLayout>

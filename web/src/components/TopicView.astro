@@ -23,6 +23,11 @@ import {
   problemsFor, visualizationsFor, sourcesFor, lookup,
 } from '../lib/registry';
 import { getDoc } from '../lib/docs';
+import { FLAGSHIPS } from '../lib/flagship';
+import FlagshipMystery from './flagship/FlagshipMystery.astro';
+import FlagshipLenses from './flagship/FlagshipLenses.astro';
+import FlagshipDeep from './flagship/FlagshipDeep.astro';
+import NextCuriosity from './flagship/NextCuriosity.astro';
 import type { TopicRecord } from '../lib/types';
 
 interface Props {
@@ -39,6 +44,9 @@ const problems = problemsFor(ids);
 const viz = visualizationsFor(ids);
 const sources = sourcesFor(topic.source_ids);
 
+// Phase-3 flagship storytelling (six curated topics only).
+const flagship = FLAGSHIPS[topic.slug];
+
 // Incoming/outgoing prerequisite edges (the strict DAG).
 const prereqIn = R.prerequisites.filter((p) => ids.has(p.target));
 const prereqOut = R.prerequisites.filter((p) => ids.has(p.source));
@@ -49,7 +57,7 @@ const IMPLEMENTED = new Set([
   'VIZ-BSEARCH-DISCOVERY-001',
   'VIZ-GRAPH-DIJKSTRA-001',
   'VIZ-DP-TABLE-001',
-  'VIZ-SORT-MERGE-001', 'VIZ-SORT-QUICK-001', 'VIZ-SORT-TIM-001', 'VIZ-HASH-PROBE-001', 'VIZ-BTREE-SPLIT-001', 'VIZ-AI-FLASH-001',
+  'VIZ-SORT-MERGE-001', 'VIZ-SORT-QUICK-001', 'VIZ-SORT-TIM-001', 'VIZ-HASH-PROBE-001', 'VIZ-BTREE-SPLIT-001', 'VIZ-AI-FLASH-001', 'VIZ-AI-PAGED-001',
 ]);
 const labViz = viz.find((v) => IMPLEMENTED.has(v.id)) ?? null;
 
@@ -96,8 +104,25 @@ const accent = domainAccent(topic.domain);
     </div>
   )}
 
-  <div class="rail" data-mode-root data-mode="discovery">
+  <div class="rail" data-mode-root data-mode="discovery" style={flagship ? `--accent:${domainAccent(topic.domain)}` : undefined}>
+    <script is:inline>
+      /* Pre-paint mode: URL ?mode= wins over localStorage — set before first paint. */
+      (function () {
+        try {
+          var valid = ['discovery', 'reference', 'engineering', 'research'];
+          var u = new URLSearchParams(location.search).get('mode');
+          var m = valid.indexOf(u) >= 0 ? u : localStorage.getItem('dsa-mode');
+          if (valid.indexOf(m) < 0) m = 'discovery';
+          var rail = document.querySelector('[data-mode-root]');
+          if (rail) rail.setAttribute('data-mode', m);
+          localStorage.setItem('dsa-mode', m);
+        } catch (e) { /* private mode — Discovery stays */ }
+      })();
+    </script>
     <div>
+      {/* Opening mystery + prediction gate — Discovery mode only (flagships) */}
+      {flagship && <FlagshipMystery story={flagship.story} characters={flagship.characters} />}
+
       {/* Interactive lab (implemented engines only — otherwise a spec card below) */}
       <div id="lab-island">
       {labViz?.id === 'VIZ-ARRAY-MEMORY-001' && <MemoryLab client:visible />}
@@ -110,6 +135,7 @@ const accent = domainAccent(topic.domain);
       {labViz?.id === 'VIZ-HASH-PROBE-001' && <HashingLab client:visible />}
       {labViz?.id === 'VIZ-BTREE-SPLIT-001' && <TreeLab client:visible />}
       {labViz?.id === 'VIZ-AI-FLASH-001' && <AttentionLab client:visible />}
+      {labViz?.id === 'VIZ-AI-PAGED-001' && <AttentionLab client:visible initialMode="kv" />}
 
       {!labViz && viz.length > 0 && (
         <div class="lab">
@@ -145,6 +171,19 @@ const accent = domainAccent(topic.domain);
         </div>
       )}
       </div>
+
+      {/* Phase-3 deep-structure cards + reading-mode lenses + next-curiosity bridge */}
+      {flagship && (
+        <>
+          <FlagshipDeep
+            pitfall={flagship.characters.find((c) => c.at === 'pitfall')}
+            analogy={flagship.analogy}
+            misconception={flagship.misconception}
+          />
+          <FlagshipLenses refLens={flagship.ref} engLens={flagship.eng} resLens={flagship.res} />
+          <NextCuriosity bridge={flagship.bridge} />
+        </>
+      )}
     </div>
 
     <aside>
@@ -171,13 +210,13 @@ const accent = domainAccent(topic.domain);
           <ul style="list-style:none;margin:0;padding:0;font-size:.88rem">
             {prereqIn.map((p) => (
               <li style="margin:.4rem 0">
-                ← <a href={`/topics/${lookup(p.source)?.slug ?? ''}`}>{lookup(p.source)?.title ?? p.source}</a>
+                ← <a href={lookup(p.source)?.route ?? '#'}>{lookup(p.source)?.title ?? p.source}</a>
                 {p.reason && <div class="meta" style="color:var(--ink-secondary);font-size:.8rem">{p.reason}</div>}
               </li>
             ))}
             {prereqOut.slice(0, 6).map((p) => (
               <li style="margin:.4rem 0">
-                → <a href={`/topics/${lookup(p.target)?.slug ?? ''}`}>{lookup(p.target)?.title ?? p.target}</a>
+                → <a href={lookup(p.target)?.route ?? '#'}>{lookup(p.target)?.title ?? p.target}</a>
               </li>
             ))}
           </ul>

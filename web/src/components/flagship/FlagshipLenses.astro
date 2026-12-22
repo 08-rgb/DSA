@@ -1,0 +1,188 @@
+---
+/**
+ * The three reading-mode lenses (Reference / Engineering / Research) for a
+ * flagship topic. All three panels render; the mode switcher CSS shows the
+ * one matching data-mode — this is what makes Reference ≠ Engineering.
+ * Multi-language code tabs appear only where real, honestly-statused
+ * implementations exist (flagship.ts), never as decorative fakes.
+ */
+import type { RefLens, EngLens, ResLens } from '../../lib/flagship';
+
+interface Props {
+  refLens: RefLens;
+  engLens: EngLens;
+  resLens: ResLens;
+}
+const { refLens, engLens, resLens } = Astro.props;
+---
+
+<div class="lens-stack">
+  <!-- Reference lens -->
+  <section class="lens lens-reference" data-lens="reference" aria-label="Reference lens">
+    <h2>Reference</h2>
+    <div class="lens-grid">
+      <div>
+        <h3>Complexity card</h3>
+        <table class="cost-table">
+          <tbody>
+            {refLens.complexity.map((r) => (
+              <tr>
+                <th scope="row">{r.op}</th>
+                <td>{r.cost}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <div>
+        <h3>Invariants</h3>
+        <ul class="lens-list">
+          {refLens.invariants.map((i) => (
+            <li>{i}</li>
+          ))}
+        </ul>
+        <h3>Definitions</h3>
+        <dl class="lens-defs">
+          {refLens.definitions.map((d) => (
+            <>
+              <dt>{d.term}</dt>
+              <dd>{d.def}</dd>
+            </>
+          ))}
+        </dl>
+      </div>
+    </div>
+    {refLens.code && (
+      <div class="code-tabs" data-code-tabs>
+        <h3>Verified Code — implementations that really run</h3>
+        <div class="tab-bar" role="tablist" aria-label="Multi-language verified implementations">
+          {refLens.code.map((c, i) => (
+            <button
+              type="button"
+              role="tab"
+              id={`tab-${c.lang.toLowerCase()}-${i}`}
+              aria-controls={`panel-${c.lang.toLowerCase()}-${i}`}
+              aria-selected={i === 0 ? 'true' : 'false'}
+              class="tab"
+              data-code-tab
+            >
+              {c.lang}
+            </button>
+          ))}
+        </div>
+        {refLens.code.map((c, i) => (
+          <div
+            class="code-panel"
+            role="tabpanel"
+            id={`panel-${c.lang.toLowerCase()}-${i}`}
+            aria-labelledby={`tab-${c.lang.toLowerCase()}-${i}`}
+            hidden={i !== 0}
+            data-code-panel
+          >
+            <p class="tab-note">
+              <span class="badge" data-status={c.statusKey}>{c.status}</span>
+              <span class="meta">{c.note}</span>
+            </p>
+            <pre tabindex="0" role="region" aria-label={`${c.lang} implementation`}><code class="language-{c.lang === 'TypeScript' ? 'ts' : c.lang === 'Go' ? 'go' : 'rust'}">{c.code}</code></pre>
+          </div>
+        ))}
+      </div>
+    )}
+  </section>
+
+  <!-- Engineering lens -->
+  <section class="lens lens-engineering" data-lens="engineering" aria-label="Engineering lens">
+    <h2>Engineering</h2>
+    <div class="lens-grid">
+      <div>
+        <h3>Hardware &amp; cache notes</h3>
+        <ul class="lens-list">
+          {engLens.hardware.map((h) => (
+            <li>{h}</li>
+          ))}
+        </ul>
+        <h3>Production failure modes</h3>
+        <ul class="lens-list fail-list">
+          {engLens.failures.map((f) => (
+            <li>{f}</li>
+          ))}
+        </ul>
+      </div>
+      <div>
+        <h3>Real cases</h3>
+        {engLens.cases.length === 0 && <p class="meta">No field case study catalogued for this topic yet — the notes above carry the engineering load instead.</p>}
+        <ul class="case-list">
+          {engLens.cases.map((c) => (
+            <li>
+              <span class="card-id">{c.id}</span>
+              <strong>{c.title}</strong>
+              <span class="badge" data-status={c.tier}>{c.tier.replaceAll('_', ' ')}</span>
+              <p class="meta">{c.note}</p>
+            </li>
+          ))}
+        </ul>
+        {engLens.tradeoffs && (
+          <>
+            <h3>Trade-off table</h3>
+            <table class="cost-table">
+              <tbody>
+                {engLens.tradeoffs.map((t) => (
+                  <tr>
+                    <th scope="row">{t.choice}</th>
+                    <td>{t.cost}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </>
+        )}
+      </div>
+    </div>
+  </section>
+
+  <!-- Research lens -->
+  <section class="lens lens-research" data-lens="research" aria-label="Research lens">
+    <h2>Research</h2>
+    {resLens.proofs.map((p) => (
+      <div class="proof-block">
+        <h3>{p.title}</h3>
+        <p>{p.body}</p>
+      </div>
+    ))}
+    <h3>Maturity &amp; provenance</h3>
+    <p>{resLens.provenance}</p>
+    {resLens.frontier && (
+      <>
+        <h3>Frontier</h3>
+        <p>{resLens.frontier}</p>
+      </>
+    )}
+  </section>
+</div>
+
+<script is:inline>
+  (function () {
+    document.querySelectorAll('[data-code-tabs]').forEach(function (bar) {
+      if (bar.dataset.tabsReady) return;
+      bar.dataset.tabsReady = '1';
+      var tabs = Array.prototype.slice.call(bar.querySelectorAll('[data-code-tab]'));
+      var panels = Array.prototype.slice.call(bar.querySelectorAll('[data-code-panel]'));
+      tabs.forEach(function (tab, i) {
+        tab.addEventListener('click', function () {
+          tabs.forEach(function (t, j) {
+            t.setAttribute('aria-selected', j === i ? 'true' : 'false');
+            if (panels[j]) panels[j].hidden = j !== i;
+          });
+        });
+        tab.addEventListener('keydown', function (e) {
+          var d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+          if (!d) return;
+          e.preventDefault();
+          var next = (i + d + tabs.length) % tabs.length;
+          tabs[next].focus();
+          tabs[next].click();
+        });
+      });
+    });
+  })();
+</script>

@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { R, counts } from '../../lib/registry';
+import { R, counts, domainAccent } from '../../lib/registry';
+import { humanStatus } from '../../lib/status';
 
 const families = [...new Set(R.algorithms.map((a) => a.family))].sort();
 const byFamily = families.map((f) => ({ family: f, items: R.algorithms.filter((a) => a.family === f) }));
@@ -29,14 +30,15 @@ const byFamily = families.map((f) => ({ family: f, items: R.algorithms.filter((a
       </div>
       <div class="card-grid">
         {g.items.map((a) => (
-          <a class="card" href={`/algorithms/${a.slug}`}>
-            <span class="meta"><code>{a.id}</code></span>
+          <a class="card card--link" href={`/algorithms/${a.slug}`} style={`border-left:3px solid var(${domainAccent(g.family)})`}>
             <h3>{a.title}</h3>
-            <p class="meta" style="display:flex;gap:.4rem;flex-wrap:wrap;margin-top:.5rem">
+            {a.aliases[0] && <p class="card-sum">{a.aliases[0]}</p>}
+            <p class="meta card-badges" style="display:flex;gap:.4rem;flex-wrap:wrap;margin-top:.5rem">
               <span class="badge accent" title="Worst-case time">{a.time_worst}</span>
               <span class="badge" title="Auxiliary space">{a.space_aux}</span>
-              <span class="badge ok" title="Coverage status">{a.status.replaceAll('_', ' ')}</span>
+              <span class="badge ok" title={`Coverage status — canonical: ${a.status}`} data-status={a.status}>{humanStatus(a.status)}</span>
             </p>
+            <span class="card-id"><code>{a.id}</code></span>
           </a>
         ))}
       </div>

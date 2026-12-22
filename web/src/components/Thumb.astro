@@ -1,0 +1,326 @@
+---
+/**
+ * Inline SVG mini-diagrams for cards — monoline, theme-adaptive line art.
+ * Every stroke uses currentColor / CSS custom properties (never hardcoded
+ * fills) so Light and Dark modes both render crisp. Decorative by default
+ * (aria-hidden) unless a `title` is provided.
+ */
+interface Props {
+  kind: string;
+  accent?: string;
+  title?: string;
+}
+const { kind, accent = '--accent-search', title } = Astro.props;
+const A = `var(${accent})`;
+const ink = 'var(--ink-primary)';
+const soft = 'var(--ink-secondary)';
+const cls = title ? 'thumb' : 'thumb';
+---
+
+<svg
+  class={cls}
+  viewBox="0 0 160 72"
+  role={title ? 'img' : undefined}
+  aria-label={title}
+  aria-hidden={title ? undefined : 'true'}
+  focusable="false"
+>
+  {kind === 'arrays' && (
+    <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+      {[0, 1, 2, 3, 4, 5].map((i) => (
+        <rect x={14 + i * 22} y={24} width={20} height={24} rx={3} stroke={ink} stroke-width="1.6" fill="none" opacity={i < 4 ? 1 : 0.45} />
+      ))}
+      <path d="M14 18 h84 m-84 -4 v8 m84 -8 v8" stroke={A} stroke-width="1.6" />
+      <text x={56} y={12} fill={A} font-size="8" text-anchor="middle" font-family="monospace">16 B of 64 B</text>
+      <text x={24} y={40} fill={ink} font-size="8" text-anchor="middle" font-family="monospace">i</text>
+      <text x={46} y={40} fill={ink} font-size="8" text-anchor="middle" font-family="monospace">i+1</text>
+    </g>
+  )}
+  {kind === 'linked-list' && (
+    <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <rect x={10} y={28} width={34} height={20} rx={4} stroke={ink} stroke-width="1.6" />
+      <rect x={64} y={12} width={34} height={20} rx={4} stroke={ink} stroke-width="1.6" />
+      <rect x={116} y={38} width={34} height={20} rx={4} stroke={ink} stroke-width="1.6" />
+      <path d="M44 38 C54 38 54 22 64 22" stroke={A} stroke-width="1.6" marker-end="" />
+      <path d="M98 22 C110 22 108 46 116 46" stroke={A} stroke-width="1.6" />
+      <path d="M96 22 l-5 -3 m5 3 l-5 4" stroke={A} stroke-width="1.4" />
+      <path d="M114 46 l-5 -3 m5 3 l-4 4" stroke={A} stroke-width="1.4" />
+      <circle cx={38} cy={38} r={2} fill={A} stroke="none" />
+      <circle cx={92} cy={22} r={2} fill={A} stroke="none" />
+    </g>
+  )}
+  {kind === 'recursion' && (
+    <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M80 16 L48 38 M80 16 L112 38 M48 38 L30 58 M48 38 L64 58 M112 38 L98 58 M112 38 L132 58" stroke={ink} stroke-width="1.5" />
+      <circle cx={80} cy={16} r={6} stroke={A} stroke-width="1.8" fill="none" />
+      <circle cx={48} cy={38} r={5} stroke={ink} stroke-width="1.5" fill="none" />
+      <circle cx={112} cy={38} r={5} stroke={ink} stroke-width="1.5" fill="none" />
+      <circle cx={30} cy={58} r={4} stroke={soft} stroke-width="1.4} fill="none" />
+      <circle cx={64} cy={58} r={4} stroke={soft} stroke-width="1.4" fill="none" />
+      <circle cx={98} cy={58} r={4} stroke={soft} stroke-width="1.4" fill="none" />
+      <circle cx={132} cy={58} r={4} stroke={soft} stroke-width="1.4" fill="none" />
+      <rect x={4} y={8} width={13} height={14} rx={2} stroke={A} stroke-width="1.6" fill={`color-mix(in srgb, ${A} 16%, transparent)`} />
+      <rect x={4} y={26} width={13} height={14} rx={2} stroke={soft} stroke-width="1.3" fill="none" />
+      <rect x={4} y={44} width={13} height={14} rx={2} stroke={soft} stroke-width="1.3" fill="none" />
+    </g>
+  )}
+  {kind === 'dp' && (
+    <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+      {[0, 1, 2].map((r) =>
+        [0, 1, 2, 3].map((c) => (
+          <rect x={34 + c * 24} y={12 + r * 18} width={22} height={16} rx={2}
+            stroke={r === 1 && c === 2 ? A : ink} stroke-width={r === 1 && c === 2 ? 1.9 : 1.3}
+            fill={r === 1 && c === 2 ? `color-mix(in srgb, ${A} 14%, transparent)` : 'none'} />
+        )),
+      )}
+      <path d="M46 46 L58 30 M70 46 L82 30" stroke={A} stroke-width="1.6" />
+      <path d="M80 28 l-5 -2 m5 2 l-4 4" stroke={A} stroke-width="1.4" />
+      <path d="M14 20 v40 m-4 -40 h8 m-4 40 h8" stroke={soft} stroke-width="1.3" />
+    </g>
+  )}
+  {kind === 'segment-tree' && (
+    <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M80 14 L44 36 M80 14 L116 36 M44 36 L26 58 M44 36 L62 58 M116 36 L98 58 M116 36 L134 58" stroke={ink} stroke-width="1.5" />
+      <rect x={64} y={6} width={32} height={15} rx={3} stroke={A} stroke-width="1.8" fill="none" />
+      <rect x={30} y={30} width={28} height={13} rx={3} stroke={ink} stroke-width="1.4" fill="none" />
+      <rect x={102} y={30} width={28} height={13} rx={3} stroke={ink} stroke-width="1.4" fill="none" />
+      <rect x={12} y={53} width={28} height={11} rx={3} stroke={soft} stroke-width="1.3} fill="none" />
+      <rect x={48} y={53} width={28} height={11} rx={3} stroke={soft} stroke-width="1.3" fill="none" />
+      <rect x={84} y={53} width={28} height={11} rx={3} stroke={soft} stroke-width="1.3" fill="none" />
+      <rect x={120} y={53} width={28} height={11} rx={3} stroke={soft} stroke-width="1.3" fill="none" />
+    </g>
+  )}
+  {kind === 'paged' && (
+    <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <text x={30} y={12} fill={soft} font-size="8" text-anchor="middle" font-family="monospace">virtual</text>
+      <text x={126} y={12} fill={soft} font-size="8" text-anchor="middle" font-family="monospace">physical</text>
+      {[0, 1, 2, 3].map((i) => (
+        <rect x={12} y={16 + i * 13} width={36} height={11} rx={2} stroke={ink} stroke-width="1.4" />
+      ))}
+      {[0, 1, 2, 3].map((i) => (
+        <rect x={112} y={16 + i * 13} width={36} height={11} rx={2} stroke={ink} stroke-width="1.4"
+          fill={i === 1 || i === 3 ? `color-mix(in srgb, ${A} 16%, transparent)` : 'none'} />
+      ))}
+      <path d="M48 21 C78 21 84 47 112 47" stroke={A} stroke-width="1.5" />
+      <path d="M48 34 C74 34 88 21 112 21" stroke={A} stroke-width="1.5" />
+      <path d="M48 47 C78 47 84 60 112 60" stroke={A} stroke-width="1.5" stroke-dasharray="3 3" />
+      <path d="M110 58 l-6 -1 m6 1 l-5 4" stroke={A} stroke-width="1.3" />
+    </g>
+  )}
+  {kind === 'binary-search' && (
+    <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <rect x={12} y={30} width={136} height={16} rx={3} stroke={ink} stroke-width="1.5" />
+      {[0, 1, 2, 3, 4, 5, 6, 7].map((i) => (
+        <path d={`M${29 + i * 17} 30 v16`} stroke={soft} stroke-width="1.1" />
+      ))}
+      <path d="M12 24 h68 m-68 -4 v8 m68 -8 v8" stroke={A} stroke-width="1.6" />
+      <path d="M46 54 h36 m-36 -4 v8 m36 -8 v8" stroke={A} stroke-width="1.6" />
+      <circle cx={80} cy={38} r={4} stroke={A} stroke-width="1.8" fill="none" />
+    </g>
+  )}
+  {kind === 'graph' && (
+    <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M30 20 L80 14 L128 30 M30 20 L54 54 M80 14 L54 54 M128 30 L104 58 M54 54 L104 58" stroke={ink} stroke-width="1.5" />
+      <circle cx={30} cy={20} r={7} stroke={A} stroke-width="1.8" fill={`color-mix(in srgb, ${A} 16%, transparent)`} />
+      <circle cx={80} cy={14} r={6} stroke={ink} stroke-width="1.5" fill="none" />
+      <circle cx={128} cy={30} r={6} stroke={ink} stroke-width="1.5" fill="none" />
+      <circle cx={54} cy={54} r={6} stroke={A} stroke-width="1.8" fill={`color-mix(in srgb, ${A} 16%, transparent)`} />
+      <circle cx={104} cy={58} r={6} stroke={ink} stroke-width="1.5" fill="none" />
+    </g>
+  )}
+  {kind === 'sorting' && (
+    <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+      {[14, 26, 8, 34, 20, 40, 12, 30].map((h, i) => (
+        <rect x={16 + i * 17} y={62 - h} width={12} height={h} rx={2}
+          stroke={i >= 2 && i <= 5 ? A : ink} stroke-width="1.4"
+          fill={i >= 2 && i <= 5 ? `color-mix(in srgb, ${A} 14%, transparent)` : 'none'} />
+      ))}
+      <path d="M46 8 h56 m-56 -3 v6 m56 -6 v6" stroke={A} stroke-width="1.5" />
+    </g>
+  )}
+  {kind === 'hashing' && (
+    <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+      {[0, 1, 2, 3, 4, 5].map((i) => (
+        <rect x={44} y={8 + i * 10} width={72} height={9} rx={2}
+          stroke={i === 2 ? A : ink} stroke-width={i === 2 ? 1.8 : 1.3}
+          fill={i === 2 ? `color-mix(in srgb, ${A} 16%, transparent)` : 'none'} />
+      ))}
+      <path d="M16 30 C28 30 30 28 44 28" stroke={A} stroke-width="1.6" />
+      <path d="M42 26 l-6 2 m6 -2 l-5 4" stroke={A} stroke-width="1.3" />
+      <text x={14} y={24} fill={A} font-size="9" font-family="monospace">k</text>
+      <text x={126} y={34} fill={soft} font-size="8" font-family="monospace">h(k)</text>
+    </g>
+  )}
+  {kind === 'btree' && (
+    <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <rect x={54} y={8} width={52} height={16} rx={3} stroke={A} stroke-width="1.8" fill="none" />
+      <path d="M66 24 L36 44 M94 24 L80 44 M94 24 L124 44" stroke={ink} stroke-width="1.5" />
+      <rect x={14} y={44} width={44} height={15} rx={3} stroke={ink} stroke-width="1.4" />
+      <rect x={58} y={44} width={44} height={15} rx={3} stroke={ink} stroke-width="1.4" />
+      <rect x={102} y={44} width={44} height={15} rx={3} stroke={ink} stroke-width="1.4" />
+      <path d="M80 8 v-0 M80 4 v8" stroke={A} stroke-width="1.4" />
+      <path d="M74 6 l6 -5 l6 5" stroke={A} stroke-width="1.4" fill="none" />
+    </g>
+  )}
+  {kind === 'attention' && (
+    <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+      {[0, 1, 2, 3].map((r) =>
+        [0, 1, 2, 3].map((c) => (
+          <rect x={52 + c * 22} y={8 + r * 14} width={20} height={12} rx={2}
+            stroke={(r + c) % 2 === 0 ? A : ink} stroke-width="1.3"
+            fill={(r === 1 && c === 2) || (r === 2 && c === 1) ? `color-mix(in srgb, ${A} 18%, transparent)` : 'none'} />
+        )),
+      )}
+      <path d="M14 14 v44 m-4 -44 h8 m-4 44 h8" stroke={soft} stroke-width="1.3" />
+      <path d="M20 36 h24 m-6 -5 l6 5 l-6 5" stroke={A} stroke-width="1.5" />
+    </g>
+  )}
+  {kind === 'trunk' && (
+    <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <rect x={16} y={30} width={74} height={34} rx={4} stroke={ink} stroke-width="1.6" />
+      <path d="M16 42 h74" stroke={ink} stroke-width="1.3" />
+      <rect x={24} y={16} width={44} height={14} rx={2} stroke={soft} stroke-width="1.4" transform="rotate(-6 46 23)" />
+      <rect x={30} y={12} width={44} height={14} rx={2} stroke={soft} stroke-width="1.4" transform="rotate(4 52 19)" />
+      <path d="M100 52 C118 52 122 22 140 22" stroke={A} stroke-width="1.8" />
+      <path d="M134 16 l7 6 l-8 4" stroke={A} stroke-width="1.6" fill="none" />
+      <text x={118} y={64} fill={A} font-size="9" text-anchor="middle" font-family="monospace">#4812</text>
+    </g>
+  )}
+  {kind === 'negedge' && (
+    <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx={26} cy={36} r={9} stroke={ink} stroke-width="1.6" />
+      <circle cx={80} cy={16} r={9} stroke={ink} stroke-width="1.6" />
+      <circle cx={80} cy={56} r={9} stroke={ink} stroke-width="1.6" />
+      <circle cx={134} cy={36} r={9} stroke={A} stroke-width="1.9" fill={`color-mix(in srgb, ${A} 14%, transparent)`} />
+      <path d="M35 32 L71 19 M89 19 L125 32" stroke={ink} stroke-width="1.5" />
+      <path d="M35 41 L71 52" stroke={A} stroke-width="1.9" />
+      <path d="M89 53 L125 41" stroke={ink} stroke-width="1.5" />
+      <text x={52} y={50} fill={A} font-size="11" font-weight="700" font-family="monospace">−4</text>
+      <text x={100} y={16} fill={soft} font-size="8" font-family="monospace">+2</text>
+    </g>
+  )}
+  {kind === 'oom' && (
+    <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <rect x={12} y={24} width={84} height={30} rx={4} stroke={ink} stroke-width="1.6" />
+      <path d="M96 33 h6 v12 h-6" stroke={ink} stroke-width="1.6" />
+      {[0, 1, 2, 3, 4].map((i) => (
+        <rect x={17 + i * 15} y={29} width={12} height={20} rx={2}
+          fill={i < 4 ? `color-mix(in srgb, ${A} 65%, transparent)` : 'none'} stroke={i < 4 ? A : soft} stroke-width="1.2" />
+      ))}
+      <rect x={110} y={14} width={38} height={44} rx={4} stroke={A} stroke-width="1.8" />
+      <path d="M116 24 h26 M116 32 h26 M116 40 h26" stroke={A} stroke-width="1.4" stroke-dasharray="4 3" />
+      <path d="M126 54 l14 -8 m-14 0 l14 8" stroke={A} stroke-width="1.7" />
+      <text x={129} y={10} fill={A} font-size="8" text-anchor="middle" font-family="monospace">KV</text>
+    </g>
+  )}
+  {kind.startsWith('icon-') && (
+    <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.1">
+      {kind === 'icon-math' && (
+        <>
+          <path d="M10 58 L38 10 L66 58 Z" />
+          <path d="M22 44 h32" />
+          <path d="M88 16 h60 M88 34 h60 M88 52 h36" />
+        </>
+      )}
+      {kind === 'icon-algo' && (
+        <>
+          <path d="M16 56 C40 56 44 20 72 20 C100 20 104 56 130 56" />
+          <circle cx={16} cy={56} r={4} />
+          <circle cx={72} cy={20} r={4} />
+          <circle cx={130} cy={56} r={4} />
+          <path d="M116 16 l10 8 M126 16 l-10 8" />
+        </>
+      )}
+      {kind === 'icon-ds' && (
+        <>
+          <rect x={16} y={16} width={28} height={18} rx={3} />
+          <rect x={52} y={16} width={28} height={18} rx={3} />
+          <rect x={88} y={16} width={28} height={18} rx={3} />
+          <rect x={16} y={42} width={28} height={18} rx={3} />
+          <rect x={52} y={42} width={28} height={18} rx={3} />
+          <rect x={88} y={42} width={28} height={18} rx={3} />
+          <path d="M124 25 h18 m-6 -6 l6 6 l-6 6" />
+        </>
+      )}
+      {kind === 'icon-tree' && (
+        <>
+          <circle cx={78} cy={14} r={6} />
+          <circle cx={44} cy={40} r={6} />
+          <circle cx={112} cy={40} r={6} />
+          <circle cx={26} cy={62} r={5} />
+          <circle cx={62} cy={62} r={5} />
+          <circle cx={96} cy={62} r={5} />
+          <circle cx={132} cy={62} r={5} />
+          <path d="M74 19 L48 35 M82 19 L108 35 M40 45 L30 57 M49 45 L59 57 M107 45 L99 57 M116 45 L128 57" />
+        </>
+      )}
+      {kind === 'icon-systems' && (
+        <>
+          <rect x={40} y={14} width={74} height={46} rx={4} />
+          <rect x={54} y={26} width={46} height={22} rx={2} />
+          <path d="M20 26 h20 M20 38 h20 M20 50 h20 M114 26 h20 M114 38 h20 M114 50 h20" />
+          <path d="M62 56 h30" />
+        </>
+      )}
+      {kind === 'icon-db' && (
+        <>
+          <ellipse cx={78} cy={18} rx={44} ry={12} />
+          <path d="M34 18 v34 c0 7 20 13 44 13 s44 -6 44 -13 v-34" />
+          <path d="M34 35 c0 7 20 13 44 13 s44 -6 44 -13" />
+        </>
+      )}
+      {kind === 'icon-ai' && (
+        <>
+          <circle cx={30} cy={38} r={7} />
+          <circle cx={78} cy={16} r={7} />
+          <circle cx={78} cy={60} r={7} />
+          <circle cx={126} cy={38} r={7} />
+          <path d="M37 35 L71 19 M37 41 L71 57 M85 19 L119 35 M85 57 L119 41 M78 23 v30" />
+        </>
+      )}
+      {kind === 'icon-llm' && (
+        <>
+          <rect x={16} y={26} width={30} height={24} rx={3} />
+          <rect x={64} y={14} width={30} height={48} rx={3} />
+          <rect x={112} y={26} width={30} height={24} rx={3} />
+          <path d="M46 38 h18 M94 38 h18" />
+          <path d="M60 34 l6 4 l-6 4 M108 34 l6 4 l-6 4" />
+        </>
+      )}
+      {kind === 'icon-sci' && (
+        <>
+          <circle cx={78} cy={38} r={6} />
+          <ellipse cx={78} cy={38} rx={52} ry={20} />
+          <ellipse cx={78} cy={38} rx={52} ry={20} transform="rotate(60 78 38)" />
+          <ellipse cx={78} cy={38} rx={52} ry={20} transform="rotate(120 78 38)" />
+        </>
+      )}
+      {kind === 'icon-frontier' && (
+        <>
+          <path d="M20 60 L64 12 L74 22 L30 66 Z" />
+          <path d="M64 12 L96 8 L74 22" />
+          <circle cx={112} cy={40} r={10} />
+          <path d="M122 40 h20 M132 30 v20" />
+          <path d="M24 58 l-8 8" />
+        </>
+      )}
+      {kind === 'icon-special' && (
+        <>
+          <path d="M58 12 h40 v14 l16 30 c6 12 -2 22 -16 22 H58 c-14 0 -22 -10 -16 -22 l16 -30 Z" />
+          <path d="M52 48 h52" />
+          <path d="M66 30 h28" />
+          <circle cx={70} cy={58} r={3} />
+          <circle cx={90} cy={54} r={3} />
+        </>
+      )}
+      {kind === 'icon-found' && (
+        <>
+          <path d="M78 64 v-26" />
+          <path d="M78 44 C60 44 48 34 46 18 c18 0 30 10 32 26 Z" />
+          <path d="M78 52 c16 0 28 -8 30 -22 -16 0 -28 8 -30 22 Z" />
+          <path d="M44 64 h68" />
+        </>
+      )}
+    </g>
+  )}
+</svg>

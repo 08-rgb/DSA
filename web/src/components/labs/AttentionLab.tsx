@@ -16,8 +16,8 @@ const fmt = (x: number | null | undefined) =>
  * KV-cache linear memory growth, and the FlashAttention tile loop with online
  * softmax state (m, ℓ). All numbers come from fixed demo matrices.
  */
-export default function AttentionLab() {
-  const [mode, setMode] = useState<AttnMode>('scores');
+export default function AttentionLab({ initialMode = 'scores' }: { initialMode?: AttnMode }) {
+  const [mode, setMode] = useState<AttnMode>(initialMode);
   const steps = useMemo(() => attentionTrace(mode), [mode]);
   const reference = useMemo(() => referenceAttention(), []);
 
@@ -104,7 +104,7 @@ export default function AttentionLab() {
         const n = 4;
         const cell = 74;
         const ox = 90;
-        const oy = 44;
+        const oy = 58; // clear of the "Scaled scores S = QKᵀ/√d" title row
         const showProbs = step.probs !== null;
         const matrix = showProbs ? step.probs! : step.scores;
         const title = showProbs ? 'Softmax probabilities P' : 'Scaled scores S = QKᵀ/√d';

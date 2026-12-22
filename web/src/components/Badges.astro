@@ -12,12 +12,14 @@ interface Props {
 }
 const { maturity, verification, status, extra = [] } = Astro.props;
 
-const verifMap: Record<string, { cls: string; label: string; title: string }> = {
-  verified_executed: { cls: 'ok', label: 'verified_executed', title: 'Code executed locally in the verification harness' },
-  partially_verified: { cls: 'warn', label: 'partially_verified', title: 'Some code executed locally; exact snippet equivalence not established' },
-  reviewed_unexecuted: { cls: '', label: 'reviewed_unexecuted', title: 'Code reviewed by hand but not executed in this package' },
-  verification_pending: { cls: 'warn', label: 'verification_pending', title: 'Verification pass still pending for this record' },
-  not_applicable: { cls: '', label: 'no code', title: 'Narrative or registry record without executable code claims' },
+import { humanStatus } from '../lib/status';
+
+const verifMap: Record<string, { cls: string; title: string }> = {
+  verified_executed: { cls: 'ok', title: 'Code executed locally in the verification harness' },
+  partially_verified: { cls: 'warn', title: 'Some code executed locally; exact snippet equivalence not established' },
+  reviewed_unexecuted: { cls: '', title: 'Code reviewed by hand but not executed in this package' },
+  verification_pending: { cls: 'warn', title: 'Verification pass still pending for this record' },
+  not_applicable: { cls: '', title: 'Narrative or registry record without executable code claims' },
 };
 
 const verif = verification ? verifMap[verification] : undefined;
@@ -32,9 +34,9 @@ const maturityTitle =
     <span class="badge accent" title={maturityTitle}>{maturityLabel}</span>
   )}
   {verif && (
-    <span class={`badge ${verif.cls}`} title={verif.title}>{verif.label}</span>
+    <span class={`badge ${verif.cls}`} title={verif.title} data-status={verification}>{humanStatus(verification)}</span>
   )}
-  {status && <span class="badge" title="Coverage status tracked in COVERAGE_REPORT.md">{status.replaceAll('_', ' ')}</span>}
+  {status && <span class="badge" title={`Coverage status tracked in COVERAGE_REPORT.md — canonical: ${status}`} data-status={status}>{humanStatus(status)}</span>}
   {extra.map((e) => (
     <span class={`badge ${e.cls ?? ''}`} title={e.title}>{e.text}</span>
   ))}

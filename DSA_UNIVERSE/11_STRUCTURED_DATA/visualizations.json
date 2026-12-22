@@ -90,6 +90,21 @@
       "reduced_motion_mode": "instant_highlight"
     },
     {
+      "id": "VIZ-AI-PAGED-001",
+      "title": "PagedAttention: KV-Cache Page Management",
+      "engine": "PagedKVCacheEngine",
+      "target_entity": "AI-LLM-PAGEDATTN-001",
+      "target_ref": "/topics/paged-attention",
+      "engines": [
+        "PagedKVCacheEngine"
+      ],
+      "interaction_contract": [
+        "KV-cache view: bounded page table grows, stalls and swaps; eviction-path failure trace on demand"
+      ],
+      "audience": "advanced",
+      "status": "implemented"
+    },
+    {
       "id": "VIZ-COMPLEXITY-001",
       "engine": "ComplexityPlotter",
       "target_entity": "MATH-ASYMPTOTIC-001",

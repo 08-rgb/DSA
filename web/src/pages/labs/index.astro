@@ -1,12 +1,53 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import MemoryLab from '../../components/labs/MemoryLab';
-import { R, counts } from '../../lib/registry';
+import Thumb from '../../components/Thumb.astro';
+import { R, counts, lookup, topicBySlug } from '../../lib/registry';
+import { LAB_STEPS } from '../../lib/labStats';
 
-const IMPLEMENTED = new Set(['VIZ-ARRAY-MEMORY-001', 'VIZ-BSEARCH-DISCOVERY-001', 'VIZ-GRAPH-DIJKSTRA-001', 'VIZ-DP-TABLE-001', 'VIZ-SORT-MERGE-001', 'VIZ-SORT-QUICK-001', 'VIZ-SORT-TIM-001', 'VIZ-HASH-PROBE-001', 'VIZ-BTREE-SPLIT-001', 'VIZ-AI-FLASH-001']);
+const IMPLEMENTED = new Set([
+  'VIZ-ARRAY-MEMORY-001', 'VIZ-BSEARCH-DISCOVERY-001', 'VIZ-GRAPH-DIJKSTRA-001', 'VIZ-DP-TABLE-001',
+  'VIZ-SORT-MERGE-001', 'VIZ-SORT-QUICK-001', 'VIZ-SORT-TIM-001', 'VIZ-HASH-PROBE-001',
+  'VIZ-BTREE-SPLIT-001', 'VIZ-AI-FLASH-001', 'VIZ-AI-PAGED-001',
+]);
 const implemented = R.visualizations.filter((v) => IMPLEMENTED.has(v.id));
 const speced = R.visualizations.filter((v) => !IMPLEMENTED.has(v.id));
 const engines = [...new Set(R.visualizations.map((v) => v.engine))].sort();
+
+const topicSlug = (pred: (t: { title: string; id: string }) => boolean, fallback: string) =>
+  R.topics.find((t) => pred(t))?.slug ?? fallback;
+
+/** Playable studio showcase — one card per implemented lab island. */
+const LAB_CARDS: Array<{ viz: string; title: string; blurb: string; href: string; launch: string; thumb: string; steps: number; accent: string }> = [
+  { viz: 'VIZ-ARRAY-MEMORY-001', title: 'Array Byte-Address & Resize Lab', blurb: 'Append and resize with exact copy counts, an L1 cache-line overlay, and the left-to-right insert overwrite trap.', href: '/topics/arrays', launch: 'Launch on Arrays', thumb: 'arrays', steps: LAB_STEPS.memory, accent: '--accent-arrays' },
+  { viz: 'VIZ-BSEARCH-DISCOVERY-001', title: 'Binary Search Guided Discovery', blurb: 'Predict before each reveal, watch the interval halve — and meet the missing-+1 infinite-loop bug head-on.', href: '/algorithms/binary-search', launch: 'Launch on Binary Search', thumb: 'binary-search', steps: LAB_STEPS.binarySearch, accent: '--accent-search' },
+  { viz: 'VIZ-GRAPH-DIJKSTRA-001', title: 'BFS · DFS · Dijkstra Studio', blurb: 'Frontier and settled states with a live distance table, relaxation narration, and the greedy-settlement invariant.', href: `/topics/${topicSlug((t) => /graph/i.test(t.title), 'foundations')}`, launch: 'Launch on Graphs', thumb: 'graph', steps: LAB_STEPS.graph, accent: '--accent-graphs' },
+  { viz: 'VIZ-DP-TABLE-001', title: 'DP Table Lab (Edit Distance)', blurb: 'Fill the table cell by cell, follow the backtrace arrows out of any cell, and see the O(|a|·|b|) cost model emerge.', href: `/topics/${topicSlug((t) => /dynamic programming/i.test(t.title), 'foundations')}`, launch: 'Launch on Dynamic Programming', thumb: 'dp', steps: LAB_STEPS.dp, accent: '--accent-recursion' },
+  { viz: 'VIZ-SORT-MERGE-001', title: 'Sorting Lab (Merge · Quick · TimSort)', blurb: 'Divide-and-merge windows, pivot partitions and natural-run merging on four fixed presets — no randomness, every step reproducible.', href: `/topics/${topicSlug((t) => t.id === 'ALG-MERGE-SORT-001', 'foundations')}`, launch: 'Launch on Merge Sort', thumb: 'sorting', steps: LAB_STEPS.sorting, accent: '--accent-search' },
+  { viz: 'VIZ-HASH-PROBE-001', title: 'Hash Table Probing Lab', blurb: 'Linear vs Robin Hood vs cuckoo insert traces with a load-factor slider — and an honest cuckoo eviction-cycle failure.', href: `/topics/${topicSlug((t) => t.id === 'DS-HASH-TABLE-001', 'foundations')}`, launch: 'Launch on Hash Tables', thumb: 'hashing', steps: LAB_STEPS.hashing, accent: '--accent-trees' },
+  { viz: 'VIZ-BTREE-SPLIT-001', title: 'B-Tree Node-Split Lab (order 5)', blurb: 'Overflow splits at the median, promotions bubbling upward, and root splits that grow the tree’s height.', href: `/topics/${topicSlug((t) => t.id === 'DS-TREE-BPLUS-001', 'foundations')}`, launch: 'Launch on B-Trees', thumb: 'btree', steps: LAB_STEPS.btree, accent: '--accent-trees' },
+  { viz: 'VIZ-AI-FLASH-001', title: 'LLM Systems Lab (Attention · KV Cache · Flash)', blurb: 'Score → softmax → output, linear KV-cache growth math, and the FlashAttention tile loop with its online-softmax state.', href: `/topics/${topicSlug((t) => t.id === 'AI-ATTN-FLASH-001', 'foundations')}`, launch: 'Launch on FlashAttention', thumb: 'attention', steps: LAB_STEPS.flash, accent: '--accent-ai' },
+  { viz: 'VIZ-AI-PAGED-001', title: 'PagedAttention · KV-Cache Lab', blurb: 'Token-at-a-time attention against a bounded KV cache — watch the cache grow, stall and swap pages, with the eviction-path failure trace on demand.', href: `/topics/${topicSlug((t) => t.id === 'AI-LLM-PAGEDATTN-001', 'foundations')}`, launch: 'Launch on PagedAttention', thumb: 'paged', steps: LAB_STEPS.paged, accent: '--accent-ai' },
+];
+
+const vizById = new Map(R.visualizations.map((v) => [v.id, v]));
+const tagsFor = (id: string) => {
+  const v = vizById.get(id);
+  return { failure: !!v?.supports_failure_mode, prediction: !!v?.supports_prediction };
+};
+
+/** Roadmap labs grouped by the domain of their target topic. */
+const roadmapGroups = (() => {
+  const groups = new Map<string, typeof speced>();
+  for (const v of speced) {
+    const slug = (v.target_ref ?? '').replace(/^\/topics\//, '');
+    const topic = slug ? topicBySlug(slug) : undefined;
+    const domain = topic?.domain ?? lookup(v.target_entity)?.title ?? 'Cross-cutting';
+    if (!groups.has(domain)) groups.set(domain, []);
+    groups.get(domain)!.push(v);
+  }
+  return [...groups.entries()].sort((a, b) => b[1].length - a[1].length);
+})();
 ---
 
 <BaseLayout title="Interactive Laboratories" description="Play, step through, and break deterministic simulations of memory, search, sorting, hashing, trees and attention — all in your browser.">
@@ -22,57 +63,26 @@ const engines = [...new Set(R.visualizations.map((v) => v.engine))].sort();
 
   <div class="section-title" style="margin-top:0">
     <h2>Playable now</h2>
-    <span class="meta" style="color:var(--ink-secondary)">{implemented.length} studios</span>
+    <span class="meta" style="color:var(--ink-secondary)">{LAB_CARDS.length} studios · {implemented.length} viz records</span>
   </div>
-  <div class="card-grid">
-    <div class="card">
-      <h3>Array Byte-Address &amp; Resize Lab</h3>
-      <p class="meta">Append and resize with exact copy counts, an L1 cache-line overlay, and the left-to-right insert overwrite trap.</p>
-      <a class="btn" href="/topics/arrays" style="margin-top:.6rem">Launch on Arrays →</a>
-      <p class="meta card-foot">LinearMemoryEngine · VIZ-ARRAY-MEMORY-001</p>
-    </div>
-    <div class="card">
-      <h3>Binary Search Guided Discovery</h3>
-      <p class="meta">Predict before each reveal, watch the interval halve — and meet the missing-+1 infinite-loop bug head-on.</p>
-      <a class="btn" href="/algorithms/binary-search" style="margin-top:.6rem">Launch on Binary Search →</a>
-      <p class="meta card-foot">Deterministic trace · VIZ-BSEARCH-DISCOVERY-001</p>
-    </div>
-    <div class="card">
-      <h3>BFS · DFS · Dijkstra Studio</h3>
-      <p class="meta">Frontier and settled states with a live distance table, relaxation narration, and the greedy-settlement invariant.</p>
-      <a class="btn" href={`/topics/${R.topics.find((t) => /graph/i.test(t.title))?.slug ?? 'foundations'}`} style="margin-top:.6rem">Launch on Graphs →</a>
-      <p class="meta card-foot">GraphTraversalEngine · VIZ-GRAPH-DIJKSTRA-001</p>
-    </div>
-    <div class="card">
-      <h3>DP Table Lab (Edit Distance)</h3>
-      <p class="meta">Fill the table cell by cell, follow the backtrace arrows out of any cell, and see the O(|a|·|b|) cost model emerge.</p>
-      <a class="btn" href={`/topics/${R.topics.find((t) => /dynamic programming/i.test(t.title))?.slug ?? 'foundations'}`} style="margin-top:.6rem">Launch on Dynamic Programming →</a>
-      <p class="meta card-foot">DPTableEngine · VIZ-DP-TABLE-001</p>
-    </div>
-    <div class="card">
-      <h3>Sorting Lab (Merge · Quick · TimSort)</h3>
-      <p class="meta">Divide-and-merge windows, pivot partitions and natural-run merging on four fixed presets — no randomness, every step reproducible.</p>
-      <a class="btn" href={`/topics/${R.topics.find((t) => t.id === 'ALG-MERGE-SORT-001')?.slug ?? 'foundations'}`} style="margin-top:.6rem">Launch on Merge Sort →</a>
-      <p class="meta card-foot">SortingEngine · VIZ-SORT-MERGE-001 / QUICK / TIM</p>
-    </div>
-    <div class="card">
-      <h3>Hash Table Probing Lab</h3>
-      <p class="meta">Linear vs Robin Hood vs cuckoo insert traces with a load-factor slider — and an honest cuckoo eviction-cycle failure.</p>
-      <a class="btn" href={`/topics/${R.topics.find((t) => t.id === 'DS-HASH-TABLE-001')?.slug ?? 'foundations'}`} style="margin-top:.6rem">Launch on Hash Tables →</a>
-      <p class="meta card-foot">HashProbeEngine · VIZ-HASH-PROBE-001</p>
-    </div>
-    <div class="card">
-      <h3>B-Tree Node-Split Lab (order 5)</h3>
-      <p class="meta">Overflow splits at the median, promotions bubbling upward, and root splits that grow the tree's height.</p>
-      <a class="btn" href={`/topics/${R.topics.find((t) => t.id === 'DS-TREE-BPLUS-001')?.slug ?? 'foundations'}`} style="margin-top:.6rem">Launch on B-Trees →</a>
-      <p class="meta card-foot">BTreeSplitEngine · VIZ-BTREE-SPLIT-001</p>
-    </div>
-    <div class="card">
-      <h3>LLM Systems Lab (Attention · KV Cache · Flash)</h3>
-      <p class="meta">Score → softmax → output, linear KV-cache growth math, and the FlashAttention tile loop with its online-softmax state.</p>
-      <a class="btn" href={`/topics/${R.topics.find((t) => t.id === 'AI-ATTN-FLASH-001')?.slug ?? 'foundations'}`} style="margin-top:.6rem">Launch on FlashAttention →</a>
-      <p class="meta card-foot">AttentionTilingEngine · VIZ-AI-FLASH-001</p>
-    </div>
+  <div class="card-grid lab-grid">
+    {LAB_CARDS.map((lab) => {
+      const tags = tagsFor(lab.viz);
+      return (
+        <a class="card card--link lab-card" href={lab.href} style={`--accent: var(${lab.accent}); border-left:3px solid var(${lab.accent})`}>
+          <div class="thumb-frame"><Thumb kind={lab.thumb} accent={lab.accent} title={`${lab.title} — mini diagram`} /></div>
+          <div class="lab-card-tags">
+            <span class="badge accent" title="Deterministic steps in the opening trace">{lab.steps} steps</span>
+            {tags.failure && <span class="badge warn" title="This lab ships a reproducible failure mode">Try failure mode</span>}
+            {tags.prediction && <span class="badge" title="Predict-before-reveal gates">Prediction gates</span>}
+          </div>
+          <h3>{lab.title}</h3>
+          <p class="card-sum">{lab.blurb}</p>
+          <span class="story-cta">{lab.launch} →</span>
+          <span class="card-id"><code>{lab.viz}</code></span>
+        </a>
+      );
+    })}
   </div>
 
   <div class="section-title">
@@ -81,27 +91,34 @@ const engines = [...new Set(R.visualizations.map((v) => v.engine))].sort();
   <MemoryLab client:visible />
 
   <div class="section-title">
-    <h2>On the roadmap</h2>
-    <span class="meta" style="color:var(--ink-secondary)">designed &amp; specified · next to be built</span>
+    <h2>Coming soon</h2>
+    <span class="meta" style="color:var(--ink-secondary)">specified · next to be built</span>
   </div>
-  <p class="meta" style="color:var(--ink-secondary);max-width:70ch;margin-top:-.4rem">
-    These {speced.length} labs have full interaction contracts waiting in the archive —
-    prediction gates, failure modes and reduced-motion behavior are already specified.
-  </p>
-  <div class="card-grid">
-    {speced.map((v) => (
-      <div class="card">
-        <h3 style="font-size:1rem;margin-top:0">{v.title}</h3>
-        <p class="meta" style="display:flex;gap:.35rem;flex-wrap:wrap;margin-top:.4rem">
-          {v.supports_prediction && <span class="badge" title="Supports prediction-before-reveal">prediction</span>}
-          {v.supports_failure_mode && <span class="badge warn" title="Supports failure mode">failure mode</span>}
-          <span class="badge" title="Reduced-motion behavior">{v.reduced_motion_mode?.replaceAll('_', ' ') ?? 'instant'}</span>
-        </p>
-        {v.spec_path && <a class="btn" href={`/source/${v.spec_path}`} style="margin-top:.6rem;font-size:.85rem">Read the plan →</a>}
-        <p class="meta card-foot"><code>{v.id}</code> · {v.engine}</p>
-      </div>
-    ))}
-  </div>
+  <details class="roadmap">
+    <summary>
+      Spec roadmap — {speced.length} designed labs with full interaction contracts
+      (prediction gates, failure modes and reduced-motion behavior already specified)
+    </summary>
+    <div class="roadmap-groups">
+      {roadmapGroups.map(([domain, items]) => (
+        <section class="roadmap-group">
+          <h3>{domain} <span class="meta">({items.length})</span></h3>
+          <ul>
+            {items.map((v) => (
+              <li>
+                <strong>{v.title}</strong>
+                <span class="roadmap-tags">
+                  {v.supports_prediction && <span class="badge" title="Supports prediction-before-reveal">prediction</span>}
+                  {v.supports_failure_mode && <span class="badge warn" title="Supports failure mode">failure mode</span>}
+                </span>
+                {v.spec_path && <a class="meta" href={`/source/${v.spec_path}`}>spec →</a>}
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))}
+    </div>
+  </details>
 
   <div class="section-title">
     <h2>Under the hood</h2>

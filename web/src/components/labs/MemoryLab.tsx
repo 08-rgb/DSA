@@ -34,7 +34,10 @@ export default function MemoryLab() {
   };
 
   const cellW = 74;
-  const width = Math.max(420, Math.min(1000, (steps[0]?.cells.length ?? 8) * cellW + 90));
+  // Width must cover the WIDEST step — traces grow (append/resize), and a
+  // first-step width clipped cell i=7 at 1280px. Cells stay ≤16 (registry max).
+  const maxCells = Math.max(8, ...steps.map((s) => s.cells.length));
+  const width = Math.max(420, maxCells * cellW + 90);
 
   return (
     <LabShell<MemStep>
@@ -111,7 +114,7 @@ export default function MemoryLab() {
               <g>
                 <rect x="44" y="140" width={cellW * 4 - 8} height="18" rx="4" fill="none" stroke="var(--accent-systems)" strokeDasharray="5 4" />
                 <text x={44 + (cellW * 4 - 8) / 2} y="153" textAnchor="middle" fontSize="10" fill="var(--accent-systems)" fontWeight="600">
-                  one 64-byte L1 cache line (4 × int32)
+                  First 16 bytes (4 × int32) of a 64-byte L1 cache line
                 </text>
               </g>
             )}

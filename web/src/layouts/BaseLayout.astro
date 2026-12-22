@@ -85,7 +85,7 @@ const isCurrent = (href: string) => path === href || path.startsWith(href + '/')
             <button
               type="button"
               class="search-button"
-              aria-label="Search DSA Universe (Command K)"
+              aria-label="Search ⌘K — Search DSA Universe"
               onclick="document.dispatchEvent(new CustomEvent('dsa:open-search'))"
             >
               <span aria-hidden="true">⌕</span> Search <kbd>⌘K</kbd>
@@ -167,7 +167,7 @@ const isCurrent = (href: string) => path === href || path.startsWith(href + '/')
         data-drawer-toggle
         aria-expanded="false"
         aria-controls="site-drawer"
-        aria-label="Open full menu"
+        aria-label="More — Open full menu"
       >
         <span aria-hidden="true">☰</span>More
       </button>
@@ -195,7 +195,7 @@ const isCurrent = (href: string) => path === href || path.startsWith(href + '/')
         <button
           type="button"
           class="search-button"
-          aria-label="Search DSA Universe (Command K)"
+          aria-label="Search everything ⌘K — Search DSA Universe"
           onclick="document.dispatchEvent(new CustomEvent('dsa:open-search'))"
         >
           <span aria-hidden="true">⌕</span> Search everything <kbd>⌘K</kbd>
@@ -230,6 +230,28 @@ const isCurrent = (href: string) => path === href || path.startsWith(href + '/')
           paint();
         });
         paint();
+      })();
+
+      /* Wide inline equations scroll in their own box — mark ONLY those
+         focusable so keyboard users can scroll them (WCAG 2.1.1) without
+         tab-stopping every formula that already fits. */
+      (function () {
+        function mark() {
+          document.querySelectorAll('eq').forEach(function (el) {
+            if (el.scrollWidth > el.clientWidth + 2) {
+              el.setAttribute('tabindex', '0');
+              el.setAttribute('role', 'region');
+              el.setAttribute('aria-label', 'Scrollable equation');
+            } else {
+              el.removeAttribute('tabindex');
+              el.removeAttribute('role');
+              el.removeAttribute('aria-label');
+            }
+          });
+        }
+        if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mark);
+        else mark();
+        if (document.fonts && document.fonts.ready) document.fonts.ready.then(mark);
       })();
 
       /* Mobile drawer: open/close with focus handling and Escape. */

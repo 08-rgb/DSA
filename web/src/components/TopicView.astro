@@ -49,7 +49,7 @@ const IMPLEMENTED = new Set([
   'VIZ-BSEARCH-DISCOVERY-001',
   'VIZ-GRAPH-DIJKSTRA-001',
   'VIZ-DP-TABLE-001',
-  'VIZ-SORT-MERGE-001', 'VIZ-SORT-QUICK-001', 'VIZ-SORT-TIM-001', 'VIZ-HASH-PROBE-001', 'VIZ-BTREE-SPLIT-001', 'VIZ-AI-FLASH-001',
+  'VIZ-SORT-MERGE-001', 'VIZ-SORT-QUICK-001', 'VIZ-SORT-TIM-001', 'VIZ-HASH-PROBE-001', 'VIZ-BTREE-SPLIT-001', 'VIZ-AI-FLASH-001', 'VIZ-AI-PAGED-001',
 ]);
 const labViz = viz.find((v) => IMPLEMENTED.has(v.id)) ?? null;
 
@@ -110,6 +110,7 @@ const accent = domainAccent(topic.domain);
       {labViz?.id === 'VIZ-HASH-PROBE-001' && <HashingLab client:visible />}
       {labViz?.id === 'VIZ-BTREE-SPLIT-001' && <TreeLab client:visible />}
       {labViz?.id === 'VIZ-AI-FLASH-001' && <AttentionLab client:visible />}
+      {labViz?.id === 'VIZ-AI-PAGED-001' && <AttentionLab client:visible initialMode="kv" />}
 
       {!labViz && viz.length > 0 && (
         <div class="lab">
@@ -171,13 +172,13 @@ const accent = domainAccent(topic.domain);
           <ul style="list-style:none;margin:0;padding:0;font-size:.88rem">
             {prereqIn.map((p) => (
               <li style="margin:.4rem 0">
-                ← <a href={`/topics/${lookup(p.source)?.slug ?? ''}`}>{lookup(p.source)?.title ?? p.source}</a>
+                ← <a href={lookup(p.source)?.route ?? '#'}>{lookup(p.source)?.title ?? p.source}</a>
                 {p.reason && <div class="meta" style="color:var(--ink-secondary);font-size:.8rem">{p.reason}</div>}
               </li>
             ))}
             {prereqOut.slice(0, 6).map((p) => (
               <li style="margin:.4rem 0">
-                → <a href={`/topics/${lookup(p.target)?.slug ?? ''}`}>{lookup(p.target)?.title ?? p.target}</a>
+                → <a href={lookup(p.target)?.route ?? '#'}>{lookup(p.target)?.title ?? p.target}</a>
               </li>
             ))}
           </ul>

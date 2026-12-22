@@ -73,6 +73,12 @@ const engines = [...new Set(R.visualizations.map((v) => v.engine))].sort();
       <a class="btn" href={`/topics/${R.topics.find((t) => t.id === 'AI-ATTN-FLASH-001')?.slug ?? 'foundations'}`} style="margin-top:.6rem">Launch on FlashAttention →</a>
       <p class="meta card-foot">AttentionTilingEngine · VIZ-AI-FLASH-001</p>
     </div>
+    <div class="card">
+      <h3>PagedAttention · KV-Cache Lab</h3>
+      <p class="meta">Token-at-a-time attention against a bounded KV cache — watch the cache grow, stall and swap pages, with the eviction-path failure trace on demand.</p>
+      <a class="btn" href={`/topics/${R.topics.find((t) => t.id === 'AI-LLM-PAGEDATTN-001')?.slug ?? 'foundations'}`} style="margin-top:.6rem">Launch on PagedAttention →</a>
+      <p class="meta card-foot">PagedKVCacheEngine · VIZ-AI-PAGED-001</p>
+    </div>
   </div>
 
   <div class="section-title">

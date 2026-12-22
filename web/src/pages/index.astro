@@ -121,10 +121,10 @@ const phases = R.researchProgress.slice(0, 10);
   <div class="panel">
     <ul style="list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:.6rem;">
       {phases.map((u) => (
-        <li style="display:flex;gap:.5rem;align-items:baseline;font-size:.9rem;">
-          <span class="badge ok">Phase {String(u.phase ?? '?')}</span>
-          <span>{String(u.id ?? '')}</span>
-          <span class="badge" title="Content maturity level">M{String(u.maturity_level ?? '?')}</span>
+        <li style="display:flex;gap:.5rem;align-items:baseline;flex-wrap:wrap;font-size:.9rem;min-width:0;">
+          <span class="badge ok" style="flex:0 0 auto">Phase {String(u.phase ?? '?')}</span>
+          <span style="min-width:0;overflow-wrap:anywhere">{String(u.id ?? '')}</span>
+          <span class="badge" style="flex:0 0 auto" title="Content maturity level">M{String(u.maturity_level ?? '?')}</span>
         </li>
       ))}
     </ul>

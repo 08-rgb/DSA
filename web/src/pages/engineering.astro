@@ -3,6 +3,14 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import { R, counts, sourceById } from '../lib/registry';
 
 const evidenceTiers = [...new Set(R.cases.map((c) => c.evidence_status))].sort();
+
+/** Registry case titles carry literal `backticks` — render them as <code> (escape first). */
+const mdCode = (t: string) =>
+  t
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/`([^`]+)`/g, '<code>$1</code>');
 ---
 
 <BaseLayout title="Engineering Museum" description="Verified production case studies and source-code archaeology with evidence-tier badges.">
@@ -27,7 +35,7 @@ const evidenceTiers = [...new Set(R.cases.map((c) => c.evidence_status))].sort()
       return (
         <a class="card" href={`/cases/${c.id}`}>
           <span class="meta"><code>{c.id}</code></span>
-          <h3 style="font-size:1.02rem">{c.title}</h3>
+          <h3 style="font-size:1.02rem" set:html={mdCode(c.title)} />
           <p class="meta" style="display:flex;gap:.4rem;flex-wrap:wrap;margin-top:.5rem">
             <span class={`badge ${c.evidence_status === 'inherited' ? '' : 'ok'}`} title="Evidence tier">{c.evidence_status}</span>
             {src && <span class="badge" title="Primary source">{src.year ?? src.type}</span>}

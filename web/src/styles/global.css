@@ -340,7 +340,6 @@ img {
   border: 1px solid var(--border-subtle);
   background: var(--surface-subtle);
   color: var(--ink-secondary);
-  white-space: nowrap;
   line-height: 1.6;
 }
 .badge.ok {
@@ -379,6 +378,26 @@ img {
   cursor: pointer;
   font-family: inherit;
 }
+/* Pills in filter rows and table cells stay on one line (never split
+   "open →" or a domain label mid-token); free-standing chips may wrap.
+   Badge rows (provenance panels, sidebars, tables) never split a token
+   like `partially_verified` mid-word. */
+.filters .chip,
+td .chip,
+aside .badge,
+td .badge,
+.badges .badge,
+.chip-row .badge {
+  white-space: nowrap;
+}
+/* Reference-sheet codes: wrap at spaces only — tokens like
+   `partially_verified` never split mid-word, long complexity strings still
+   wrap instead of overflowing narrow rails. */
+.fact-list code {
+  white-space: normal;
+  overflow-wrap: normal;
+  word-break: normal;
+}
 .chip:hover {
   border-color: var(--focus-ring);
   color: var(--focus-ring);
@@ -412,6 +431,10 @@ a.card:hover {
 .card h3 {
   margin: 0.35rem 0 0.3rem;
   font-size: 1.08rem;
+}
+.card code,
+.meta code {
+  overflow-wrap: anywhere;
 }
 .card .meta {
   color: var(--ink-secondary);
@@ -847,10 +870,17 @@ a.card:hover {
   max-width: 58ch;
 }
 .hero .stats {
-  display: flex;
-  gap: 1.6rem;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: repeat(3, auto);
+  justify-content: start;
+  column-gap: 1.6rem;
+  row-gap: 1.1rem;
   margin-top: 1.4rem;
+}
+@media (min-width: 1440px) {
+  .hero .stats {
+    grid-template-columns: repeat(6, auto);
+  }
 }
 .hero .stats div strong {
   display: block;
@@ -1032,24 +1062,36 @@ a.card:hover {
   max-width: 100%;
   margin: 1.1em 0;
 }
+/* Inside a focusable .table-scroll wrapper the table itself must not be a
+   second scroll container (axe scrollable-region-focusable): let it size to
+   its content and let the wrapper scroll. */
 .table-scroll table {
   margin: 0;
+  display: table;
+  overflow-x: visible;
+  width: auto;
 }
 pre[tabindex] {
   outline-offset: 2px;
 }
 
 
-/* ---------- Archive <eq> blocks (custom element passthrough) ---------- */
+/* ---------- Math wrappers (markdown-it-texmath: <eq> inline, <eqn> display) ---------- */
+/* inline-block: stays in the text flow (never a full-width block) but a
+   genuinely wide formula scrolls inside its own box instead of forcing the
+   page to overflow on narrow screens (BaseLayout marks those focusable). */
 eq {
-  display: block;
+  display: inline-block;
   max-width: 100%;
   overflow-x: auto;
-  margin: 0.8em 0;
+  overflow-y: hidden;
+  vertical-align: middle;
 }
-eq[tabindex]:focus-visible {
-  outline: 2px solid var(--focus-ring);
-  outline-offset: 2px;
+eqn {
+  display: block;
+  max-width: 100%;
+  margin: 0.8em 0;
+  text-align: center;
 }
 
 /* ============================================================================

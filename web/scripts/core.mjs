@@ -338,8 +338,7 @@ export function compileDoc(absPath) {
     html = html
       .replace(/<table>/g, '<div class="table-scroll" role="region" tabindex="0" aria-label="Scrollable data table"><table>')
       .replace(/<\/table>/g, '</table></div>')
-      // archive <eq> blocks scroll horizontally on narrow screens — keep them focusable
-      .replace(/<eq(?=[\s>])/g, '<eq tabindex="0"')
+      // inline <eq> wrappers stay non-focusable (they are not scroll containers);
       // KaTeX display equations scroll inside .doc — same focusability rule
       .replace(/<span class="katex-display">/g, '<span class="katex-display" tabindex="0">');
     return {

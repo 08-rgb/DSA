@@ -18,9 +18,25 @@ const verifLabel: Record<string, string> = {
   verification_pending: 'verification_pending',
 };
 
+/** Canonical display groups for the domain pills — records keep their raw
+ *  domain/family values; only the pill label + matching are normalized so no
+ *  record is lost (case variants and known split families merge into one pill). */
+const DOMAIN_ALIAS: Record<string, string> = {
+  'Operating systems': 'Operating Systems',
+  'Graph search': 'Graphs',
+  'Graphs / AI Search': 'Graphs',
+  'Dynamic programming': 'Design Paradigms',
+  'Number theory': 'Number Theory',
+  'Parallel algorithms': 'Parallel Algorithms',
+};
+const canonDomain = (d: string) => DOMAIN_ALIAS[d] ?? d;
+
 /** Client-side faceted browser for /explore (topics + algorithms). */
 export default function Explorer({ items }: { items: ExplorerItem[] }) {
-  const domains = useMemo(() => [...new Set(items.map((i) => i.domain))].sort(), [items]);
+  const domains = useMemo(
+    () => [...new Set(items.map((i) => canonDomain(i.domain)))].sort(),
+    [items],
+  );
   const [q, setQ] = useState('');
   const [domain, setDomain] = useState<string | null>(null);
   const [minMaturity, setMinMaturity] = useState(0);
@@ -29,7 +45,7 @@ export default function Explorer({ items }: { items: ExplorerItem[] }) {
 
   const filtered = items.filter((i) => {
     if (!showAlgs && i.kind === 'algorithm') return false;
-    if (domain && i.domain !== domain) return false;
+    if (domain && canonDomain(i.domain) !== domain) return false;
     if (i.maturity < minMaturity) return false;
     if (verifiedOnly && i.verification !== 'verified_executed') return false;
     if (q.trim()) {
@@ -86,7 +102,8 @@ export default function Explorer({ items }: { items: ExplorerItem[] }) {
             aria-pressed={domain === d}
             onClick={() => setDomain(domain === d ? null : d)}
           >
-            {d} <span style={{ opacity: 0.7 }}>{items.filter((i) => i.domain === d).length}</span>
+            {d}{' '}
+            <span>{items.filter((i) => canonDomain(i.domain) === d).length}</span>
           </button>
         ))}
       </div>

@@ -38,6 +38,7 @@ const { doc, showAnchors = true } = Astro.props;
     </script>
   )}
   {/* The Creative & Implementation Freedom appendix stays in the compiled
-      doc (freedomHtml) and source markdown for validators — it is builder
-      meta-instruction and is intentionally never rendered to readers. */}
+      doc JSON (freedomHtml) and the source markdown for validators and
+      provenance — internal builder spec is stripped from `sections` at
+      compile time and this appendix is intentionally never rendered. */}
 </article>

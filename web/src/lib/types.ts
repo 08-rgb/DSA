@@ -176,5 +176,13 @@ export interface CompiledDoc {
   sections: DocSection[];
   headings: Array<{ id: string; text: string; level: number }>;
   freedomHtml: string;
+  /** Internal builder-spec blocks removed at compile time (0 = untouched). */
+  stripped?: {
+    specSections: number;
+    freedomSections: number;
+    partALabels: number;
+    metaLines: number;
+    freedomRefs: number;
+  };
   sha256: string;
 }

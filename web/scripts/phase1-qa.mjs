@@ -5,7 +5,9 @@
  * mobile spot. Usage: node scripts/phase1-qa.mjs  (server must be on :4321)
  */
 import { createRequire } from 'node:module';
-import { readFileSync, existsSync } from 'node:fs';
+import { readFileSync, readdirSync, existsSync } from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 const require = createRequire(import.meta.url);
 const { chromium } = require('playwright-core');
 const sparticuz = require('@sparticuz/chromium').default;
@@ -32,6 +34,50 @@ const approaches = lc0042?.solution_approaches ?? [];
   const jp = new URL(`../src/generated/docs/${String(t?.contentFile ?? '').replace(/\.md$/, '')}.json`, import.meta.url);
   const ok = existsSync(jp) && readFileSync(jp, 'utf8').includes('Creative and Implementation Freedom');
   rec('/compiled-json', 'freedomHtml retained in compiled doc JSON', ok, jp.pathname.split('/').slice(-2).join('/'));
+}
+
+// Global internal-spec strip: NO internal builder/spec text may reach any
+// compiled reader-facing page. Scans EVERY dist/topics/*.html (all 104 topic
+// pages) plus every dist/problems/*.html for the banned strings.
+{
+  const FORBIDDEN = [
+    'Website Presentation, Visual & Interaction Specification',
+    'Local Website Presentation & Interaction Specification',
+    'Website Presentation & Interaction Specification', // covers the plain variant too
+    'Creative and Implementation Freedom',
+    'Chapter Accent Override',
+    'Accent Override',
+    'PART A',
+    'PART B',
+    'Page Layout:',
+    'Interactive Experience:',
+    'Route:',
+  ];
+  const walk = (d, out = []) => {
+    if (!existsSync(d)) return out;
+    for (const e of readdirSync(d, { withFileTypes: true })) {
+      const f = path.join(d, e.name);
+      if (e.isDirectory()) walk(f, out);
+      else if (f.endsWith('.html')) out.push(f);
+    }
+    return out;
+  };
+  const scanDir = (label, relDir, minFiles) => {
+    const dir = fileURLToPath(new URL(relDir, import.meta.url));
+    const files = walk(dir);
+    const hits = [];
+    for (const f of files) {
+      const html = readFileSync(f, 'utf8');
+      for (const s of FORBIDDEN) {
+        if (html.includes(s)) hits.push(`${path.basename(f)} :: ${s}`);
+      }
+    }
+    rec(label, `all ${files.length} compiled pages clear of internal spec text (${FORBIDDEN.length} strings)`,
+      files.length >= minFiles && hits.length === 0,
+      hits.length ? hits.slice(0, 8).join(' | ') : `${FORBIDDEN.length} × ${files.length} = 0 hits`);
+  };
+  scanDir('/topics/*', '../dist/topics/', 100);
+  scanDir('/problems/*', '../dist/problems/', 40);
 }
 
 const browser = await chromium.launch({

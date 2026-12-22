@@ -23,7 +23,104 @@ export const REGISTRY_DIR = path.join(ARCHIVE_ROOT, '11_STRUCTURED_DATA');
 export const GENERATED_DIR = path.join(WEB_ROOT, 'src', 'generated');
 
 const CONTROL_BYTE_RE = /[\x00-\x08\x0B\x0C\x0E-\x1F\x7F]/;
-const FREEDOM_HEADING = '## Creative and Implementation Freedom';
+
+/* Internal builder-spec strip ---------------------------------------- *
+ * The archive .md files carry internal presentation scaffolding written for
+ * the site builder (presentation specs, PART A/B scaffolding labels, route/
+ * accent metadata, freedom-policy boilerplate). Sources stay byte-identical
+ * (SHA manifests + validators read the raw files), but reader-facing HTML
+ * must never show them. Everything below runs at compile time on the markdown
+ * BEFORE rendering; only educational content survives into `sections`.       */
+
+/** h2/h3 section that is internal presentation spec (incl. "PART B: …"). */
+function isSpecSectionHeading(text) {
+  if (/^PART\s+B\s*:/i.test(text)) return true;
+  // /^(Local )?Website Presentation.*Specification$/i plus the PART-B-prefixed
+  // variant — both keywords anywhere in the heading identify builder spec.
+  return /Website\s+Presentation/i.test(text) && /Specification/i.test(text);
+}
+
+/**
+ * Strip internal builder-spec sections/labels from one markdown document.
+ * Returns { body, freedom, stats }:
+ *  - body   — reader-facing markdown (educational content fully preserved)
+ *  - freedom — every "Creative and Implementation Freedom" section, kept
+ *              verbatim for freedomHtml (compiled-JSON provenance only;
+ *              never rendered to readers)
+ *  - stats  — per-document strip counts for QA/reporting
+ */
+export function stripBuilderSpecs(raw) {
+  const lines = raw.split('\n');
+  const out = [];
+  const freedom = [];
+  const stats = { specSections: 0, freedomSections: 0, partALabels: 0, metaLines: 0, freedomRefs: 0 };
+  let skip = null; // { level, kind: 'spec' | 'freedom' } while inside a stripped section
+
+  for (const line of lines) {
+    const h = /^(#{1,6})\s+(.*)$/.exec(line);
+    if (h) {
+      const level = h[1].length;
+      const text = h[2].trim();
+      if (skip && level > skip.level) {
+        // deeper heading inside the section being skipped
+        if (skip.kind === 'freedom') freedom.push(line);
+        continue;
+      }
+      skip = null;
+      if (isSpecSectionHeading(text)) {
+        skip = { level, kind: 'spec' };
+        stats.specSections++;
+        continue;
+      }
+      if (/Creative and Implementation Freedom/i.test(text)) {
+        skip = { level, kind: 'freedom' };
+        stats.freedomSections++;
+        freedom.push(line);
+        continue;
+      }
+      if (/^PART\s+A\s*:/i.test(text)) {
+        // scaffolding label only — the educational body underneath stays
+        out.push(line.replace(/^(\s*#{1,6}\s+)PART\s+A\s*:\s*/i, '$1'));
+        stats.partALabels++;
+        continue;
+      }
+      out.push(line);
+      continue;
+    }
+
+    if (skip) {
+      if (skip.kind === 'freedom') freedom.push(line);
+      continue;
+    }
+
+    // Inline freedom-policy references are single-line builder boilerplate
+    // ("See the shared [Creative and Implementation Freedom Policy](…)" …).
+    if (line.includes('Creative and Implementation Freedom')) {
+      stats.freedomRefs++;
+      continue;
+    }
+
+    // Internal metadata lines: **Chapter Accent Override:** … / **Route:** …
+    const t = line.trim();
+    if (/^\*\*(Chapter\s+)?Accent\s+Override:\*\*/.test(t) || /^\*\*Route:\*\*/.test(t)) {
+      stats.metaLines++;
+      continue;
+    }
+    // …or as a trailing segment on the canonical-id line:
+    // "**Canonical ID:** `X` | **Route:** `/y`"
+    if (/\s*\|\s*\*\*Route:\*\*[^|]*$/.test(line)) {
+      const cut = line.replace(/\s*\|\s*\*\*Route:\*\*[^|]*$/, '');
+      stats.metaLines++;
+      if (!cut.trim()) continue;
+      out.push(cut);
+      continue;
+    }
+
+    out.push(line);
+  }
+
+  return { body: out.join('\n'), freedom: freedom.join('\n'), stats };
+}
 
 /* ------------------------------------------------------------------ */
 /* Small utilities                                                     */
@@ -249,10 +346,12 @@ const rendererCache = new Map();
 
 /**
  * Compile one archive markdown file.
- * Returns { path, title, html, freedomHtml, headings, sha256 }.
- * The trailing "Creative and Implementation Freedom" section (an
- * implementation-policy appendix present in most files) is split into a
- * collapsible footer so it is preserved without cluttering the lesson body.
+ * Returns { path, title, sections, headings, freedomHtml, sha256 }.
+ * Internal builder-spec sections (presentation specs, PART A/B scaffolding,
+ * route/accent metadata) are stripped before rendering; the "Creative and
+ * Implementation Freedom" appendix is preserved verbatim in freedomHtml
+ * (compiled-JSON provenance — never rendered to readers). sha256 is always
+ * over the untouched raw source so manifests/validators keep passing.
  */
 export function compileDoc(absPath) {
   const rel = relArchive(absPath);
@@ -265,14 +364,9 @@ export function compileDoc(absPath) {
     rendererCache.set('default', md);
   }
 
-  // Split off the freedom appendix (last occurrence only).
-  let body = raw;
-  let freedom = '';
-  const idx = raw.lastIndexOf(FREEDOM_HEADING);
-  if (idx !== -1) {
-    body = raw.slice(0, idx).replace(/(?:---\s*\n\s*)+$/, '').replace(/\s+$/, '') + '\n';
-    freedom = raw.slice(idx);
-  }
+  // Strip internal builder spec from reader-facing output; freedom sections
+  // are carried aside for freedomHtml (JSON provenance, never rendered).
+  const { body, freedom, stats } = stripBuilderSpecs(raw);
 
   // Install a link-rewrite rule bound to this document's location.
   if (!md.__dsaLinkRule) {
@@ -349,7 +443,7 @@ export function compileDoc(absPath) {
     };
   });
 
-  return { path: rel, title, sections, headings, freedomHtml, sha256 };
+  return { path: rel, title, sections, headings, freedomHtml, stripped: stats, sha256 };
 }
 
 /* ------------------------------------------------------------------ */

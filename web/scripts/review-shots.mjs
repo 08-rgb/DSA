@@ -26,6 +26,15 @@ const SHOTS = [
   { path: '/explore', name: 'explore-hybrid-light', design: 'hybrid', theme: 'light' },
   { path: '/engineering', name: 'engineering-hybrid-light', design: 'hybrid', theme: 'light' },
   { path: '/', name: 'home-mobile-light', design: 'hybrid', theme: 'light', w: 390, h: 844 },
+  // Phase-3 flagship storytelling: /topics/arrays in Discovery / Reference /
+  // Engineering (the ?mode= URL is what readers get when they share links),
+  // plus mobile arrays, the paged-attention KV story and the DP coin gate.
+  { path: '/topics/arrays', name: 'arrays-discovery', design: 'hybrid', theme: 'light' },
+  { path: '/topics/arrays?mode=reference', name: 'arrays-reference', design: 'hybrid', theme: 'light', mode: 'reference' },
+  { path: '/topics/arrays?mode=engineering', name: 'arrays-engineering', design: 'hybrid', theme: 'light', mode: 'engineering' },
+  { path: '/topics/arrays', name: 'arrays-mobile-discovery', design: 'hybrid', theme: 'light', w: 390, h: 844 },
+  { path: '/topics/paged-attention', name: 'paged-discovery', design: 'hybrid', theme: 'light' },
+  { path: '/topics/dynamic-programming', name: 'dp-discovery', design: 'hybrid', theme: 'light' },
 ];
 
 /* ---- minimal PNG decode/encode (RGB/RGBA, filters 0–4) ---- */
@@ -98,12 +107,14 @@ for (const s of SHOTS) {
     reducedMotion: 'reduce',
   });
   await ctx.addInitScript(
-    ([d, t]) => {
+    ([d, t, m]) => {
       localStorage.setItem('dsa-design', d);
       if (t === 'dark') localStorage.setItem('dsa-theme', 'dark');
       else localStorage.removeItem('dsa-theme');
+      if (m) localStorage.setItem('dsa-mode', m);
+      else localStorage.removeItem('dsa-mode');
     },
-    [s.design, s.theme],
+    [s.design, s.theme, s.mode ?? ''],
   );
   const page = await ctx.newPage();
   await page.goto(BASE + s.path, { waitUntil: 'networkidle', timeout: 45000 });

@@ -1,0 +1,30 @@
+---
+/**
+ * "Next Curiosity" bridge (GUIDED_DISCOVERY_SYSTEM step 12, one per
+ * flagship): solved well → hidden assumption → new constraint →
+ * relationship pill → clickable next topic. Shown in every reading mode —
+ * this is the navigation contract between flagships.
+ */
+import type { Bridge } from '../../lib/flagship';
+
+interface Props {
+  bridge: Bridge;
+}
+const { bridge } = Astro.props;
+---
+
+<section class="curiosity-bridge" data-curiosity aria-label="Next curiosity">
+  <div class="mystery-head">
+    <span class="meta">Next curiosity</span>
+    <span class="badge rel-pill" data-relation>{bridge.relation.replaceAll('_', ' ')}</span>
+  </div>
+  <ol class="bridge-steps">
+    <li><strong>Solved well:</strong> {bridge.solved}</li>
+    <li><strong>Hidden assumption:</strong> {bridge.assumption}</li>
+    <li><strong>New constraint:</strong> {bridge.constraint}</li>
+  </ol>
+  <a class="story-cta" href={bridge.nextHref} data-next-topic>
+    Continue to <strong>{bridge.nextTitle}</strong> →
+  </a>
+  {bridge.futureDoor && <p class="meta future-door">Future door: {bridge.futureDoor}</p>}
+</section>

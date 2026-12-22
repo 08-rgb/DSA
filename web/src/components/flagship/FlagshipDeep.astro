@@ -1,0 +1,61 @@
+---
+/**
+ * Deep-structure cards that follow the doc body in every mode:
+ * the pitfall character cameo (all modes), the misconception callout
+ * (every flagship gets exactly one) and the AnalogyBreakpoint
+ * two-column (How It Maps / Where It Breaks).
+ */
+import CharacterDoodle from './CharacterDoodle.astro';
+import type { CharacterCue, AnalogyCard, Misconception } from '../../lib/flagship';
+
+interface Props {
+  pitfall?: CharacterCue;
+  analogy: AnalogyCard;
+  misconception: Misconception;
+}
+const { pitfall, analogy, misconception } = Astro.props;
+---
+
+<div class="deep-stack">
+  {pitfall && (
+    <div class="character-callout pitfall-callout" data-character-callout>
+      <CharacterDoodle name={pitfall.name} symbol={pitfall.symbol} />
+      <p>
+        <strong>{pitfall.name}</strong> <span class="meta">{pitfall.role}</span><br />
+        {pitfall.line}
+      </p>
+    </div>
+  )}
+
+  <section class="misconception-card" data-misconception aria-label={`Misconception ${misconception.id}`}>
+    <div class="mystery-head">
+      <span class="meta">Misconception</span>
+      <code class="badge story-id">{misconception.id}</code>
+    </div>
+    <p class="misclaim"><strong>“{misconception.claim}”</strong></p>
+    <p class="mitruth">{misconception.truth}</p>
+  </section>
+
+  <section class="analogy-card" data-analogy aria-label={`Analogy ${analogy.id}`}>
+    <div class="mystery-head">
+      <span class="meta">Analogy breakpoint</span>
+      <code class="badge story-id">{analogy.id}</code>
+      <span class="meta source-note">source: {analogy.source}</span>
+    </div>
+    <h3>{analogy.scenario}</h3>
+    <div class="analogy-cols">
+      <div class="analogy-maps">
+        <h4>How it maps</h4>
+        <ul>
+          {analogy.maps.map((m) => (
+            <li>{m}</li>
+          ))}
+        </ul>
+      </div>
+      <div class="analogy-breaks">
+        <h4>Where it breaks</h4>
+        <p>{analogy.breaks}</p>
+      </div>
+    </div>
+  </section>
+</div>

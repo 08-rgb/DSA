@@ -1,0 +1,44 @@
+---
+/**
+ * Monoline stick-figure cameo (CHARACTER_DESIGN.md grammar): 2px strokes in
+ * currentColor, exactly one accent-coloured symbol highlight, aria-hidden
+ * (the callout text carries the meaning), fully static — no animation.
+ */
+interface Props {
+  name: string;
+  symbol: string;
+}
+const { name, symbol } = Astro.props;
+---
+
+<svg class="doodle" viewBox="0 0 64 64" aria-hidden="true" focusable="false" data-character={name}>
+  <g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="26" cy="14" r="8"></circle>
+    <path d="M26 22 v22"></path>
+    <path d="M26 30 L12 40"></path>
+    {name === 'Aarav' && <path d="M26 30 L42 20"></path>}
+    {name === 'Dev' && <path d="M26 30 L44 34"></path>}
+    {name === 'Priya' && <path d="M26 30 L46 36"></path>}
+    {name === 'Kabir' && <path d="M26 30 L44 30"></path>}
+    {name === 'Prof. Raman' && <path d="M26 30 L44 22"></path>}
+    <path d="M26 44 L16 58"></path>
+    <path d="M26 44 L36 58"></path>
+    {name === 'Dev' && <path d="M19 11 l6 -3"></path>}
+    {name === 'Priya' && (
+      <>
+        <circle cx="50" cy="38" r="7"></circle>
+        <path d="M55 43 l6 7"></path>
+      </>
+    )}
+    {name === 'Kabir' && <rect x="42" y="22" width="16" height="12" rx="2"></rect>}
+    {name === 'Prof. Raman' && <rect x="38" y="8" width="22" height="18" rx="2"></rect>}
+    {name === 'Prof. Raman' && <path d="M44 14 h10 M44 19 h7" stroke-width="1.6"></path>}
+  </g>
+  <g class="doodle-symbol">
+    {name === 'Aarav' && <text x="50" y="16">{symbol}</text>}
+    {name === 'Dev' && <text x="52" y="34">{symbol}</text>}
+    {name === 'Priya' && <text x="46" y="14">{symbol}</text>}
+    {name === 'Kabir' && <text x="46" y="46">{symbol}</text>}
+    {name === 'Prof. Raman' && <text x="42" y="21">{symbol}</text>}
+  </g>
+</svg>

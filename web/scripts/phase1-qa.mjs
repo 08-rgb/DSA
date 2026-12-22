@@ -584,7 +584,10 @@ for (const r of DESKTOP) {
   await ctx.close();
 }
 
-const MOBILE = ['/', '/topics/paged-attention', '/topics/arrays', '/explore'];
+// All six flagships get the 390×844 treatment too (task: zero h-overflow at
+// both 1280×720 and 390×844 across the flagship set).
+const MOBILE = ['/', '/topics/paged-attention', '/topics/arrays', '/explore',
+  '/topics/linked-lists', '/topics/recursion', '/topics/dynamic-programming', '/topics/segment-trees'];
 for (const path of MOBILE) {
   const { ctx, page, consoleErrors, pageErrors } = await newPage(390, 844);
   try {
@@ -592,6 +595,190 @@ for (const path of MOBILE) {
     await genericChecks(`${path} @390×844`, page, consoleErrors, pageErrors);
   } catch (e) {
     rec(`${path} @390×844`, 'route run completed', false, String(e).slice(0, 200));
+  }
+  await ctx.close();
+}
+
+/* ---------------- Phase-3 flagship storytelling ---------------- */
+const FLAGSHIP_SLUGS = ['arrays', 'linked-lists', 'recursion', 'dynamic-programming', 'segment-trees', 'paged-attention'];
+const KNOWN_TIERS = new Set(['hypothetical', 'classical_puzzle', 'educational_simplification', 'documented_decision']);
+// Locked 12-step bridge chain (prereq/relationship data — see session notes).
+const BRIDGE_NEXT = {
+  arrays: '/topics/linked-lists',
+  'linked-lists': '/topics/graphs',
+  recursion: '/topics/dynamic-programming',
+  'dynamic-programming': '/topics/segment-trees',
+  'segment-trees': '/topics/fenwick-trees',
+  'paged-attention': '/topics/flash-attention',
+};
+const seenStories = new Set();
+
+async function checkFlagshipStory(page, route, slug) {
+  const base = await page.evaluate(() => {
+    const insight = document.querySelector('.gate-insight');
+    return {
+      mystery: !!document.querySelector('[data-mystery]'),
+      gate: !!document.querySelector('[data-gate]'),
+      gateQ: (document.querySelector('.gate-q')?.textContent ?? '').trim().length,
+      tier: document.querySelector('.mystery-card .badge')?.getAttribute('data-status') ?? '',
+      storyId: (document.querySelector('.mystery-card .story-id')?.textContent ?? '').trim(),
+      analogy: !!document.querySelector('[data-analogy] .analogy-maps li') && !!document.querySelector('[data-analogy] .analogy-breaks p'),
+      misconception: !!document.querySelector('[data-misconception] .misclaim') && !!document.querySelector('[data-misconception] .mitruth'),
+      nextHref: document.querySelector('[data-next-topic]')?.getAttribute('href') ?? '',
+      rel: (document.querySelector('[data-relation]')?.textContent ?? '').trim(),
+      insightHidden: insight?.hidden ?? null,
+      expanded: document.querySelector('[data-gate-reveal]')?.getAttribute('aria-expanded') ?? null,
+      lens: document.querySelector('.lens')?.dataset.lens ?? null,
+    };
+  });
+  rec(route, 'opening mystery + prediction gate (discovery)', base.mystery && base.gate && base.gateQ > 20 && base.insightHidden === true && base.expanded === 'false', `q=${base.gateQ} tier=${base.tier}`);
+  rec(route, 'evidence tier honest + canonical story id', KNOWN_TIERS.has(base.tier) && /^STORY-[A-Z]+-\d{3}$/.test(base.storyId), `${base.storyId} ${base.tier}`);
+  rec(route, 'analogy breakpoint (maps + breaks) & misconception callout', base.analogy && base.misconception);
+  rec(route, 'next-curiosity bridge (relation pill + topic link)', /^\/topics\/[a-z0-9-]+$/.test(base.nextHref) && base.rel.length > 2, `${base.rel} → ${base.nextHref}`);
+  rec(route, 'bridge follows the locked chain', base.nextHref === BRIDGE_NEXT[slug], `${base.nextHref} vs ${BRIDGE_NEXT[slug]}`);
+  const target = await page.request.get(BASE + base.nextHref);
+  rec(route, 'next-curiosity target responds 200', target.status() === 200, `${base.nextHref} → ${target.status()}`);
+
+  // No story repeated across flagships.
+  seenStories.add(base.storyId);
+  rec(route, 'story id unique across flagships', seenStories.size === FLAGSHIP_SLUGS.indexOf(slug) + 1, [...seenStories].join(','));
+
+  // Code tabs: only where real implementations exist; statuses honest.
+  const code = await page.evaluate(() => {
+    const bar = document.querySelector('[data-code-tabs]');
+    if (!bar) return null;
+    return {
+      tabs: [...bar.querySelectorAll('[data-code-tab]')].map((t) => t.textContent.trim()),
+      lens: [...bar.querySelectorAll('[data-code-panel]')].map((p) => p.querySelector('code')?.textContent.length ?? 0),
+      statuses: [...bar.querySelectorAll('.tab-note .badge')].map((b) => b.getAttribute('data-status')),
+    };
+  });
+  if (code) {
+    const honest = code.statuses.every((s) => s === 'verified_executed' || s === 'reviewed_unexecuted');
+    const multiVerified = code.tabs.length < 2 || code.statuses.includes('verified_executed');
+    rec(route, 'code tabs honest + non-empty', code.tabs.length >= 1 && code.lens.every((l) => l > 100) && honest && multiVerified, JSON.stringify({ tabs: code.tabs, statuses: code.statuses, lens: code.lens }));
+  } else {
+    rec(route, 'no fabricated code tabs', true, 'unit has no multi-language implementations');
+  }
+
+  // Reveal via click
+  await page.click('[data-gate-reveal]');
+  const clicked = await page.evaluate(() => ({
+    expanded: document.querySelector('[data-gate-reveal]')?.getAttribute('aria-expanded'),
+    hidden: document.querySelector('.gate-insight')?.hidden,
+    len: (document.querySelector('.gate-insight')?.textContent ?? '').length,
+  }));
+  rec(route, 'Reveal insight (click) → aria-expanded + visible insight', clicked.expanded === 'true' && clicked.hidden === false && clicked.len > 80, `len=${clicked.len}`);
+
+  // Reveal via keyboard after a fresh load
+  await goto(page, route);
+  await page.focus('[data-gate-reveal]');
+  await page.keyboard.press('Enter');
+  const keyed = await page.evaluate(() => ({
+    expanded: document.querySelector('[data-gate-reveal]')?.getAttribute('aria-expanded'),
+    hidden: document.querySelector('.gate-insight')?.hidden,
+  }));
+  rec(route, 'Reveal insight (keyboard Enter) works', keyed.expanded === 'true' && keyed.hidden === false);
+}
+
+async function checkModes(page) {
+  const route = '/topics/arrays';
+  const snaps = {};
+  for (const mode of ['discovery', 'reference', 'engineering', 'research']) {
+    await page.evaluate((m) => document.querySelector('[data-mode-root]')?.setAttribute('data-mode', m), mode);
+    await page.waitForTimeout(150);
+    snaps[mode] = await page.evaluate(() => {
+      const root = document.querySelector('[data-mode-root]');
+      if (!root) return { text: '' };
+      const vis = (el) => !!el && getComputedStyle(el).display !== 'none' && el.getBoundingClientRect().width > 0;
+      const hash = (s) => {
+        let h = 5381;
+        for (let i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) >>> 0;
+        return h.toString(36);
+      };
+      return {
+        text: hash(root.innerText),
+        mystery: vis(root.querySelector('[data-mystery]')),
+        doodles: [...root.querySelectorAll('.doodle')].filter(vis).length,
+        lenses: [...root.querySelectorAll('.lens')].filter(vis).map((l) => l.dataset.lens).join('+'),
+        bridge: vis(root.querySelector('[data-curiosity]')),
+        misconception: vis(root.querySelector('[data-misconception]')),
+      };
+    });
+  }
+  const distinct = new Set(Object.values(snaps).map((s) => s.text)).size;
+  rec(route, '4 reading modes produce 4 distinct visible content hashes', distinct === 4, JSON.stringify(Object.fromEntries(Object.entries(snaps).map(([k, v]) => [k, v.text]))));
+  rec(route, 'Reference hides mystery + doodles (bridge/misconception stay)', snaps.reference.mystery === false && snaps.reference.doodles === 0 && snaps.reference.bridge && snaps.reference.misconception, JSON.stringify(snaps.reference));
+  rec(route, 'exactly one lens visible per mode, none in Discovery', snaps.discovery.lenses === '' && snaps.reference.lenses === 'reference' && snaps.engineering.lenses === 'engineering' && snaps.research.lenses === 'research', JSON.stringify(Object.fromEntries(Object.entries(snaps).map(([k, v]) => [k, v.lenses]))));
+  const lensContent = await page.evaluate(() => {
+    const root = document.querySelector('[data-mode-root]');
+    if (!root) return { ok: false };
+    const txt = (sel) => {
+      const el = root.querySelector(sel);
+      return el ? el.innerText.toLowerCase() : '';
+    };
+    root.setAttribute('data-mode', 'engineering');
+    const eng = txt('.lens-engineering');
+    root.setAttribute('data-mode', 'research');
+    const res = txt('.lens-research');
+    root.setAttribute('data-mode', 'reference');
+    const ref = txt('.lens-reference');
+    return {
+      ok:
+        eng.includes('case-cpython-list-001') &&
+        eng.includes('failure') &&
+        res.includes('potential-method') &&
+        !ref.includes('potential-method') &&
+        !ref.includes('production failure'),
+      eng: eng.length,
+      res: res.length,
+      ref: ref.length,
+    };
+  });
+  rec(route, 'Engineering shows cases, Research shows proofs (distinct from Reference)', lensContent.ok === true, JSON.stringify(lensContent));
+}
+
+async function checkThumbFacts(page) {
+  const res = await page.evaluate(() => {
+    const texts = [...document.querySelectorAll('svg text')].map((t) => t.textContent ?? '');
+    return {
+      good: texts.some((t) => t.includes('16 B of 64 B')),
+      bad: texts.some((t) => t === '64 B line'),
+      claim: texts.some((t) => /4\s*[×x]\s*int32\s*=\s*64/.test(t)),
+    };
+  });
+  rec('/', 'arrays Thumb SVG: bracket labeled "16 B of 64 B", no 64B-per-4×int32 claim', res.good && !res.bad && !res.claim, JSON.stringify(res));
+}
+
+for (const slug of FLAGSHIP_SLUGS) {
+  const route = `/topics/${slug}`;
+  const { ctx, page, consoleErrors, pageErrors } = await newPage(1280, 720);
+  try {
+    await goto(page, route);
+    await checkFlagshipStory(page, route, slug);
+    await genericChecks(route, page, consoleErrors, pageErrors);
+  } catch (e) {
+    rec(route, 'flagship run completed', false, String(e).slice(0, 200));
+  }
+  await ctx.close();
+}
+{
+  const { ctx, page } = await newPage(1280, 720);
+  try {
+    await goto(page, '/topics/arrays');
+    await checkModes(page);
+  } catch (e) {
+    rec('/topics/arrays', 'mode checks completed', false, String(e).slice(0, 200));
+  }
+  await ctx.close();
+}
+{
+  const { ctx, page } = await newPage(1280, 720);
+  try {
+    await goto(page, '/');
+    await checkThumbFacts(page);
+  } catch (e) {
+    rec('/', 'thumb checks completed', false, String(e).slice(0, 200));
   }
   await ctx.close();
 }

@@ -1,0 +1,103 @@
+---
+/**
+ * Opening Mystery + PredictionGate (Discovery mode only) for the six
+ * flagship lessons. One concrete question, zero-friction reveal — never a
+ * quiz wall. Evidence tier shown verbatim from STORY_REGISTRY.md.
+ */
+import CharacterDoodle from './CharacterDoodle.astro';
+import type { FlagshipStory, CharacterCue } from '../../lib/flagship';
+
+interface Props {
+  story: FlagshipStory;
+  characters: CharacterCue[];
+}
+const { story, characters } = Astro.props;
+const mysteryChar = characters.find((c) => c.at === 'mystery');
+const uid = `gate-${story.storyId.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`;
+---
+
+<section class="mystery-stack only-discovery" data-mystery aria-labelledby={`${uid}-title`}>
+  <div class="mystery-card" style="border-left:3px solid var(--accent, var(--focus-ring))">
+    <div class="mystery-head">
+      <span class="meta">Opening mystery</span>
+      <span class="badge" data-status={story.evidenceTier} title={`Evidence tier from STORY_REGISTRY — canonical: ${story.evidenceTier}`}>{story.evidenceTier.replaceAll('_', ' ')}</span>
+      <code class="badge story-id">{story.storyId}</code>
+    </div>
+    <h2 id={`${uid}-title`}>{story.title}</h2>
+    <p class="story-hook">“{story.hook}”</p>
+    <p class="mystery-body">{story.body}</p>
+    {story.previous && (
+      <details class="prev-chip">
+        <summary>Previously discovered</summary>
+        <p>{story.previous}</p>
+      </details>
+    )}
+  </div>
+
+  <div class="prediction-gate" data-gate>
+    <p class="gate-q" id={`${uid}-q`}>
+      <span class="gate-mark" aria-hidden="true">?</span>
+      {story.gate.question}
+    </p>
+    <div class="gate-options" role="group" aria-labelledby={`${uid}-q`}>
+      {story.gate.options.map((o) => (
+        <button type="button" class="chip gate-option" data-gate-pick>
+          {o.label}
+        </button>
+      ))}
+    </div>
+    <div class="gate-reveal-row">
+      <button
+        type="button"
+        class="btn primary"
+        data-gate-reveal
+        aria-expanded="false"
+        aria-controls={`${uid}-insight`}
+      >
+        Reveal insight
+      </button>
+      <span class="meta">No wrong answers — reveal any time.</span>
+    </div>
+    <div class="gate-insight" id={`${uid}-insight`} hidden>
+      <p><strong>Insight.</strong> {story.gate.insight}</p>
+    </div>
+  </div>
+
+  {mysteryChar && (
+    <div class="character-callout only-discovery" data-character-callout>
+      <CharacterDoodle name={mysteryChar.name} symbol={mysteryChar.symbol} />
+      <p>
+        <strong>{mysteryChar.name}</strong> <span class="meta">{mysteryChar.role}</span><br />
+        {mysteryChar.line}
+      </p>
+    </div>
+  )}
+</section>
+
+<script is:inline>
+  (function () {
+    document.querySelectorAll('[data-gate]').forEach(function (gate) {
+      if (gate.dataset.gateReady) return;
+      gate.dataset.gateReady = '1';
+      var insight = gate.querySelector('.gate-insight');
+      var reveal = gate.querySelector('[data-gate-reveal]');
+      var show = function () {
+        if (!insight || !reveal) return;
+        insight.hidden = false;
+        reveal.setAttribute('aria-expanded', 'true');
+        reveal.textContent = 'Insight revealed';
+      };
+      if (reveal) reveal.addEventListener('click', show);
+      gate.querySelectorAll('[data-gate-pick]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          show();
+          gate.querySelectorAll('[data-gate-pick]').forEach(function (b) {
+            b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
+          });
+          if (insight) insight.setAttribute('tabindex', '-1');
+          if (insight) insight.focus({ preventScroll: true });
+        });
+      });
+    });
+  })();
+</script>

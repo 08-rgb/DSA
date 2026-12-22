@@ -41,7 +41,7 @@ Modern x86-64 and ARM64 CPUs fetch RAM in **64-byte cache lines** (16 contiguous
 ## 5. Reference Implementation (Reviewed / Unexecuted)
 
 ```python
-# Evidence Tier: educational_simplification | Status: reviewed_unexecuted
+# Reviewed worked example
 class EducationalDynamicArray:
     def __init__(self, initial_capacity: int = 4, growth_factor: float = 1.5):
         if initial_capacity < 1 or growth_factor <= 1.0:

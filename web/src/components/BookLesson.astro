@@ -1,0 +1,264 @@
+---
+/**
+ * A single book lesson: chapter sidebar, reading modes, panelized document,
+ * interactive lab, flagship storytelling, Further Reading, practice links,
+ * and Prev/Next navigation. Replaces the old registry-heavy topic view.
+ */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import DocArticle from './DocArticle.astro';
+import Toc from './Toc.astro';
+import ModeSwitcher from './ui/ModeSwitcher';
+import BookmarkButton from './ui/BookmarkButton';
+import MemoryLab from './labs/MemoryLab';
+import GraphLab from './labs/GraphLab';
+import DPLab from './labs/DPLab';
+import BinarySearchLab from './labs/BinarySearchLab';
+import SortingLab from './labs/SortingLab';
+import HashingLab from './labs/HashingLab';
+import TreeLab from './labs/TreeLab';
+import AttentionLab from './labs/AttentionLab';
+import BookSidebar from './BookSidebar.astro';
+import {
+  R, topicIds, problemsFor, visualizationsFor, sourcesFor, lookup,
+  topicBySlug, algorithmBySlug, domainAccent,
+} from '../lib/registry';
+import { getDoc } from '../lib/docs';
+import { FLAGSHIPS } from '../lib/flagship';
+import FlagshipMystery from './flagship/FlagshipMystery.astro';
+import FlagshipLenses from './flagship/FlagshipLenses.astro';
+import FlagshipDeep from './flagship/FlagshipDeep.astro';
+import NextCuriosity from './flagship/NextCuriosity.astro';
+// @ts-ignore — plain JS manifest shared with astro.config.mjs
+import { PILLARS, adjacentLessons, lessonUrl, topicLessonMap, algLessonMap } from '../lib/book.mjs';
+import { cleanTitleSlug } from '../lib/routes';
+import type { CompiledDoc, TopicRecord } from '../lib/types';
+
+interface LessonRecord {
+  pillar: 'data-structures' | 'algorithms';
+  chapterN: number;
+  slug: string;
+  title: string;
+  topic?: string;
+  alg?: string;
+  only?: string[];
+  extra?: string[];
+  doc?: string;
+  redirectFrom?: string[];
+}
+
+interface Props {
+  lesson: LessonRecord;
+}
+
+const { lesson } = Astro.props;
+const pillar = lesson.pillar;
+const chapter = (PILLARS as Array<Record<string, any>>).find((x) => x.id === pillar)?.chapters.find((c: any) => c.n === lesson.chapterN) ?? null;
+const prevNext = adjacentLessons(lesson.slug);
+const lessonPath = lessonUrl(lesson);
+
+// --- source document (with optional per-lesson override + section filter) ---
+const topic: TopicRecord | undefined = lesson.topic ? topicBySlug(lesson.topic) : undefined;
+const alg = lesson.alg ? algorithmBySlug(lesson.alg) : undefined;
+const contentFile = lesson.doc ?? topic?.contentFile ?? alg?.content_path ?? null;
+const rawDoc = getDoc(contentFile);
+const keep = lesson.only
+  ? new Set(['overview', ...(lesson.only ?? []), ...(lesson.extra ?? [])])
+  : null;
+const doc: CompiledDoc | null = rawDoc
+  ? keep
+    ? { ...rawDoc, sections: rawDoc.sections.filter((s) => s.id && keep.has(s.id)) }
+    : rawDoc
+  : null;
+
+// --- side data (problems, labs, sources, prerequisites) ---
+// Alg-only lessons still need their canonical id so visualization, problem
+// and prerequisite lookups resolve exactly as they did on the old pages.
+const ids = new Set<string>(topic ? topicIds(topic) : []);
+if (alg?.id) ids.add(alg.id);
+const problems = problemsFor(ids).slice(0, 8);
+const viz = visualizationsFor(ids);
+const sourceIds = [...(topic?.source_ids ?? []), ...(alg?.source_ids ?? [])];
+const sources = sourcesFor(sourceIds).filter((s) => s.url && /^https?:\/\//.test(s.url));
+const prereqIn = R.prerequisites.filter((p) => ids.has(p.target)).slice(0, 6);
+const flagship = topic ? FLAGSHIPS[topic.slug] : undefined;
+
+// Implemented lab islands are keyed by canonical visualization id.
+const IMPLEMENTED = new Set([
+  'VIZ-ARRAY-MEMORY-001',
+  'VIZ-BSEARCH-DISCOVERY-001',
+  'VIZ-GRAPH-DIJKSTRA-001',
+  'VIZ-DP-TABLE-001',
+  'VIZ-SORT-MERGE-001', 'VIZ-SORT-QUICK-001', 'VIZ-SORT-TIM-001',
+  'VIZ-HASH-PROBE-001', 'VIZ-BTREE-SPLIT-001', 'VIZ-AI-FLASH-001', 'VIZ-AI-PAGED-001',
+]);
+const labViz = viz.find((v) => IMPLEMENTED.has(v.id)) ?? null;
+
+/** Cross-links resolve to the book route an entity now lives on. */
+function entityUrl(id: string): string | null {
+  const entry = lookup(id);
+  if (!entry) return null;
+  if (entry.kind === 'topic') return (topicLessonMap() as Map<string, string>).get(entry.slug) ?? null;
+  if (entry.kind === 'algorithm') return (algLessonMap() as Map<string, string>).get(entry.slug) ?? null;
+  if (entry.kind === 'problem') return `/problems/${cleanTitleSlug(entry.title)}`;
+  if (entry.kind === 'case') return `/cases/${cleanTitleSlug(entry.title)}`;
+  return null;
+}
+
+const accent = topic ? domainAccent(topic.domain) : '--accent-foundations';
+const eyebrow = `${pillar === 'data-structures' ? 'Data Structures' : 'Algorithms'} · Chapter ${lesson.chapterN} — ${chapter?.title ?? ''}`;
+const description = topic
+  ? `${lesson.title} — chapter ${lesson.chapterN}, ${chapter?.title}, in the ${pillar === 'data-structures' ? 'Data Structures' : 'Algorithms'} book.`
+  : `${lesson.title} — chapter ${lesson.chapterN}, ${chapter?.title}, in the ${pillar === 'data-structures' ? 'Data Structures' : 'Algorithms'} book.`;
+---
+
+<BaseLayout title={lesson.title} description={description} accent={accent}>
+  <div class="book-layout" data-mode-root data-mode="discovery">
+    <BookSidebar pillar={pillar} currentSlug={lesson.slug} />
+
+    <div class="book-main">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="/">Home</a><span class="sep">/</span>
+        <a href={`/${pillar}`}>{pillar === 'data-structures' ? 'Data Structures' : 'Algorithms'}</a><span class="sep">/</span>
+        <a href={`/${pillar}#${lesson.chapterN}`}>Chapter {lesson.chapterN}</a><span class="sep">/</span>
+        <span aria-current="page">{lesson.title}</span>
+      </nav>
+
+      <header class="page-head lesson-head">
+        <p class="eyebrow" style={`color:color-mix(in srgb, var(${accent}) 68%, var(--ink-primary))`}>{eyebrow}</p>
+        <h1>{lesson.title}</h1>
+        <div class="btn-row topic-cta">
+          {labViz && <a class="btn primary" href="#lab-island">Open the lab</a>}
+          {doc && <a class="btn" href="#lesson">Read the lesson</a>}
+          <BookmarkButton client:load route={lessonPath} title={lesson.title} kind="topic" />
+        </div>
+      </header>
+
+      <ModeSwitcher client:load />
+
+      <script is:inline>
+        /* Pre-paint mode: URL ?mode= wins over localStorage — set before first paint. */
+        (function () {
+          try {
+            var valid = ['discovery', 'reference', 'engineering', 'research'];
+            var u = new URLSearchParams(location.search).get('mode');
+            var m = valid.indexOf(u) >= 0 ? u : localStorage.getItem('dsa-mode');
+            if (valid.indexOf(m) < 0) m = 'discovery';
+            var rail = document.querySelector('[data-mode-root]');
+            if (rail) rail.setAttribute('data-mode', m);
+            localStorage.setItem('dsa-mode', m);
+          } catch (e) { /* private mode — Discovery stays */ }
+        })();
+      </script>
+
+      {flagship && (
+        <div class="lesson-flagship" style={`--accent:${accent}`}>
+          <FlagshipMystery story={flagship.story} characters={flagship.characters} />
+        </div>
+      )}
+
+      <div id="lab-island">
+        {labViz?.id === 'VIZ-ARRAY-MEMORY-001' && <MemoryLab client:visible />}
+        {labViz?.id === 'VIZ-GRAPH-DIJKSTRA-001' && <GraphLab client:visible />}
+        {labViz?.id === 'VIZ-DP-TABLE-001' && <DPLab client:visible />}
+        {labViz?.id === 'VIZ-BSEARCH-DISCOVERY-001' && <BinarySearchLab client:visible />}
+        {labViz?.id === 'VIZ-SORT-MERGE-001' && <SortingLab client:visible initialAlgo="merge" />}
+        {labViz?.id === 'VIZ-SORT-QUICK-001' && <SortingLab client:visible initialAlgo="quick" />}
+        {labViz?.id === 'VIZ-SORT-TIM-001' && <SortingLab client:visible initialAlgo="timsort" />}
+        {labViz?.id === 'VIZ-HASH-PROBE-001' && <HashingLab client:visible />}
+        {labViz?.id === 'VIZ-BTREE-SPLIT-001' && <TreeLab client:visible />}
+        {labViz?.id === 'VIZ-AI-FLASH-001' && <AttentionLab client:visible />}
+        {labViz?.id === 'VIZ-AI-PAGED-001' && <AttentionLab client:visible initialMode="kv" />}
+      </div>
+
+      <div id="lesson">
+        {doc ? (
+          <DocArticle doc={doc} />
+        ) : (
+          <div class="callout">
+            <h3>This lesson is being written</h3>
+            <p class="meta" style="margin:0">
+              The full text for “{lesson.title}” lands here soon — meanwhile the chapter
+              contents and neighbouring lessons are ready to read.
+            </p>
+          </div>
+        )}
+      </div>
+
+      {flagship && (
+        <div class="lesson-flagship" style={`--accent:${accent}`}>
+          <FlagshipDeep
+            pitfall={flagship.characters.find((c) => c.at === 'pitfall')}
+            analogy={flagship.analogy}
+            misconception={flagship.misconception}
+          />
+          <FlagshipLenses refLens={flagship.ref} engLens={flagship.eng} resLens={flagship.res} />
+          <NextCuriosity bridge={flagship.bridge} />
+        </div>
+      )}
+
+      {prereqIn.length > 0 && (
+        <section class="panel lesson-prereqs" aria-label="Before this lesson">
+          <h2>Before this lesson</h2>
+          <ul class="lesson-linklist">
+            {prereqIn.map((p) => {
+              const href = entityUrl(p.source);
+              const title = lookup(p.source)?.title ?? p.source;
+              return (
+                <li>
+                  {href ? <a href={href}>{title}</a> : <span>{title}</span>}
+                  {p.reason && <span class="meta"> — {p.reason}</span>}
+                </li>
+              );
+            })}
+          </ul>
+        </section>
+      )}
+
+      {problems.length > 0 && (
+        <section class="panel lesson-practice" aria-label="Practice">
+          <h2>Practice in this chapter</h2>
+          <ul class="lesson-linklist">
+            {problems.map((p) => (
+              <li><a href={`/problems/${cleanTitleSlug(p.title)}`}>{p.title}</a></li>
+            ))}
+          </ul>
+          <a class="meta lesson-more" href="/problems">All worked problems →</a>
+        </section>
+      )}
+
+      {sources.length > 0 && (
+        <section class="panel lesson-reading" aria-label="Further reading">
+          <h2>Further Reading</h2>
+          <ul class="lesson-reading-list">
+            {sources.slice(0, 8).map((s) => (
+              <li>
+                <a href={s.url} rel="noopener" target="_blank">{s.title}</a>
+                <span class="meta"> — {s.author ?? s.type}{s.year ? `, ${s.year}` : ''}</span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      <nav class="lesson-prevnext" aria-label="Lesson navigation">
+        {prevNext.prev ? (
+          <a class="lesson-prev" href={lessonUrl(prevNext.prev)}>
+            <span class="meta">← Previous</span>
+            <span class="t">{prevNext.prev.title}</span>
+          </a>
+        ) : <span />}
+        <a class="lesson-back meta" href={`/${pillar}`}>Contents</a>
+        {prevNext.next ? (
+          <a class="lesson-next" href={lessonUrl(prevNext.next)}>
+            <span class="meta">Next →</span>
+            <span class="t">{prevNext.next.title}</span>
+          </a>
+        ) : <span />}
+      </nav>
+    </div>
+
+    <aside class="book-toc-rail">
+      {doc && <Toc headings={doc.headings} />}
+    </aside>
+  </div>
+</BaseLayout>

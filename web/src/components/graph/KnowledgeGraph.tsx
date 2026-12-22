@@ -1,12 +1,14 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { R } from '../../lib/registry';
 import { ATLAS_CLUSTERS, clusterOfDomain, type AtlasCluster } from '../../lib/atlas';
-import { humanStatus, maturityDots } from '../../lib/status';
+import { topicLessonMap, algLessonMap } from '../../lib/book.mjs';
 
 /* ------------------------------------------------------------------ data */
 
 interface GNode {
   id: string;
+  /** Position in the node list — what lands in HTML (ids never do). */
+  idx?: number;
   label: string;
   kind: 'topic' | 'algorithm';
   route: string;
@@ -208,9 +210,11 @@ export default function KnowledgeGraph() {
   const { nodes, allEdges } = useMemo(() => {
     const nodes: GNode[] = [];
     const byId = new Map<string, GNode>();
+    const tm = topicLessonMap() as Map<string, string>;
+    const am = algLessonMap() as Map<string, string>;
     for (const t of R.topics) {
       const n: GNode = {
-        id: t.id, label: t.title, kind: 'topic', route: `/topics/${t.slug}`,
+        id: t.id, label: t.title, kind: 'topic', route: tm.get(t.slug) ?? '/',
         domain: t.domain, cluster: clusterOfDomain(t.domain),
         layer: TOPIC_LAYER[t.domain] ?? 2, status: t.status, maturity: t.maturity_level,
       };
@@ -220,7 +224,7 @@ export default function KnowledgeGraph() {
     }
     for (const a of R.algorithms) {
       const n: GNode = {
-        id: a.id, label: a.title, kind: 'algorithm', route: `/algorithms/${a.slug}`,
+        id: a.id, label: a.title, kind: 'algorithm', route: am.get(a.slug) ?? '/',
         domain: a.family,
         cluster: clusterOfDomain(ALGO_DOMAIN[a.family] ?? 'Algorithms'),
         layer: FAMILY_LAYER[a.family] ?? 2, status: a.status,
@@ -229,6 +233,7 @@ export default function KnowledgeGraph() {
       byId.set(a.id, n);
       for (const cid of a.code_ids ?? []) byId.set(cid, n);
     }
+    nodes.forEach((n, i) => { n.idx = i; });
     const allEdges: GEdge[] = [];
     for (const p of R.prerequisites) {
       if (byId.has(p.source) && p.source !== p.target && byId.has(p.target)) {
@@ -478,7 +483,8 @@ export default function KnowledgeGraph() {
     setFocusId(id);
     const active = document.activeElement;
     if (svgRef.current && (svgRef.current.contains(active) || active === document.body)) {
-      svgRef.current.querySelector<SVGGElement>(`[data-node-id="${CSS.escape(id)}"]`)?.focus();
+      const idx = byId.get(id)?.idx;
+      if (idx !== undefined) svgRef.current.querySelector<SVGGElement>(`[data-node-idx="${idx}"]`)?.focus();
     }
   }, []);
 
@@ -555,13 +561,23 @@ export default function KnowledgeGraph() {
 
         <div className="graph-tracer" role="group" aria-label="Trace shortest learning path">
           <label className="meta" htmlFor="trace-from">Trace path from</label>
-          <select id="trace-from" value={fromId} onChange={(e) => setFromId(e.target.value)} aria-label="Path start node">
-            {nodeOptions.map((n) => <option key={n.id} value={n.id}>{n.label}</option>)}
+          <select
+            id="trace-from"
+            value={String(Math.max(0, nodeOptions.findIndex((n) => n.id === fromId)))}
+            onChange={(e) => setFromId(nodeOptions[Number(e.target.value)]?.id ?? fromId)}
+            aria-label="Path start node"
+          >
+            {nodeOptions.map((n, i) => <option key={n.id} value={String(i)}>{n.label}</option>)}
           </select>
           <span aria-hidden="true" className="tracer-arrow">→</span>
           <label className="meta" htmlFor="trace-to">to</label>
-          <select id="trace-to" value={toId} onChange={(e) => setToId(e.target.value)} aria-label="Path end node">
-            {nodeOptions.map((n) => <option key={n.id} value={n.id}>{n.label}</option>)}
+          <select
+            id="trace-to"
+            value={String(Math.max(0, nodeOptions.findIndex((n) => n.id === toId)))}
+            onChange={(e) => setToId(nodeOptions[Number(e.target.value)]?.id ?? toId)}
+            aria-label="Path end node"
+          >
+            {nodeOptions.map((n, i) => <option key={n.id} value={String(i)}>{n.label}</option>)}
           </select>
           <button type="button" className="btn primary" data-trace-run onClick={runTrace}>Trace path</button>
           {path && (
@@ -605,7 +621,7 @@ export default function KnowledgeGraph() {
               className="graph-svg"
               onKeyDown={onKeyDown}
               onPointerDown={(e) => {
-                if ((e.target as Element).closest('[data-node-id]')) return;
+                if ((e.target as Element).closest('[data-node-idx]')) return;
                 dragRef.current = { x: e.clientX, y: e.clientY, tx: view.tx, ty: view.ty };
               }}
               onPointerMove={(e) => {
@@ -684,7 +700,7 @@ export default function KnowledgeGraph() {
                   return (
                     <g
                       key={n.id}
-                      data-node-id={n.id}
+                      data-node-idx={n.idx}
                       data-node-kind={n.kind}
                       data-node-cluster={n.cluster.name}
                       data-path-node={inPath ? 'true' : undefined}
@@ -725,7 +741,6 @@ export default function KnowledgeGraph() {
                 {labels.map((l) => (
                   <text
                     key={`l-${l.id}`}
-                    data-node-label={l.id}
                     x={l.x} y={l.y}
                     textAnchor="middle"
                     fontSize={l.big ? 12.5 : 11}
@@ -761,7 +776,7 @@ export default function KnowledgeGraph() {
                 <ul>
                   {row.map((n) => (
                     <li key={n.id}>
-                      <button type="button" className="chip" data-list-node={n.id} onClick={() => setSelected(n.id)}>
+                      <button type="button" className="chip" data-list-node={n.idx} onClick={() => setSelected(n.id)}>
                         {n.label} <span className="meta">({n.kind})</span>
                       </button>
                     </li>
@@ -806,22 +821,13 @@ export default function KnowledgeGraph() {
           <div data-inspector-node>
             <div className="chip-row" style={{ marginBottom: '.4rem' }}>
               <span className="badge accent">{selectedNode.kind}</span>
-              <span className="badge" data-status={selectedNode.status} title={`Canonical status: ${selectedNode.status}`}>
-                {humanStatus(selectedNode.status)}
-              </span>
-              {selectedNode.maturity !== undefined && (
-                <span className="badge" title={`Maturity ${selectedNode.maturity}/8`}>
-                  {maturityDots(selectedNode.maturity)} <span className="meta">M{selectedNode.maturity}/8</span>
-                </span>
-              )}
             </div>
             <h3 data-inspector-title>{selectedNode.label}</h3>
             <p className="meta" data-inspector-summary style={{ margin: '.15rem 0 .3rem' }}>
               {selectedNode.kind} · {selectedNode.cluster.name} · {selectedNode.domain}
             </p>
-            <code className="badge">{selectedNode.id}</code>
             <div className="btn-row" style={{ margin: '.6rem 0' }}>
-              <a className="btn primary" href={selectedNode.route}>Open canonical page →</a>
+              <a className="btn primary" href={selectedNode.route}>Open the lesson →</a>
             </div>
 
             {ego && ego.chain.length > 0 && (

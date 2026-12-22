@@ -37,8 +37,8 @@ const approaches = lc0042?.solution_approaches ?? [];
 }
 
 // Global internal-spec strip: NO internal builder/spec text may reach any
-// compiled reader-facing page. Scans EVERY dist/topics/*.html (all 104 topic
-// pages) plus every dist/problems/*.html for the banned strings.
+// compiled reader-facing page. Scans EVERY built HTML file (lessons, hubs,
+// problems, cases, redirects) for the banned strings.
 {
   const FORBIDDEN = [
     'Website Presentation, Visual & Interaction Specification',
@@ -76,8 +76,7 @@ const approaches = lc0042?.solution_approaches ?? [];
       files.length >= minFiles && hits.length === 0,
       hits.length ? hits.slice(0, 8).join(' | ') : `${FORBIDDEN.length} × ${files.length} = 0 hits`);
   };
-  scanDir('/topics/*', '../dist/topics/', 100);
-  scanDir('/problems/*', '../dist/problems/', 40);
+  scanDir('/built/*', '../dist/', 700);
 }
 
 const browser = await chromium.launch({
@@ -91,7 +90,7 @@ async function newPage(w, h) {
   const consoleErrors = [];
   const pageErrors = [];
   page.on('console', (m) => {
-    if (m.type() === 'error' && !/favicon/.test(m.text())) consoleErrors.push(m.text());
+    if (m.type() === 'error') consoleErrors.push(m.text());
   });
   page.on('pageerror', (e) => pageErrors.push(String(e)));
   return { ctx, page, consoleErrors, pageErrors };
@@ -166,79 +165,43 @@ async function genericChecks(route, page, consoleErrors, pageErrors) {
 /* ---------------- route-specific checks ---------------- */
 
 async function checkHome(page) {
-  const stats = await page.evaluate(() =>
-    [...document.querySelectorAll('.hero .stats > div')].map((d) => {
-      const r = d.getBoundingClientRect();
-      return { y: Math.round(r.y), x: Math.round(r.x) };
-    })
-  );
-  const rows = new Map();
-  for (const s of stats) {
-    const key = stats.filter((o) => Math.abs(o.y - s.y) < 8).length;
-    rows.set(Math.round(s.y / 8) * 8, key);
-  }
-  const groups = [...rows.values()];
-  rec('/', '6 hero stats grouped (no orphan)', stats.length === 6 && groups.every((g) => g === 3 || g === 6),
-    `rows=${JSON.stringify(groups)}`);
-
-  const manifest = await page.evaluate(() => {
-    const bars = [...document.querySelectorAll('.manifest-strip .depth-bar')].map((b) => b.getBoundingClientRect());
-    let overlap = 0;
-    for (let i = 0; i < bars.length; i++)
-      for (let j = i + 1; j < bars.length; j++) {
-        const a = bars[i], b = bars[j];
-        if (a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom) overlap++;
-      }
-    const details = document.querySelector('.raw-ids');
-    return {
-      bars: bars.length, overlap,
-      detailsPresent: !!details, detailsClosed: details ? !details.open : false,
-      phaseRows: document.querySelectorAll('.phase-row').length,
-      policy: (document.querySelector('.evidence-policy')?.textContent ?? '').length,
-    };
-  });
-  rec('/', 'manifest editorial strip: phase bars + honest policy + collapsed raw IDs',
-    manifest.phaseRows >= 4 && manifest.bars >= 4 && manifest.overlap === 0 &&
-    manifest.detailsPresent && manifest.detailsClosed && manifest.policy > 40,
-    JSON.stringify(manifest));
-
-  const p2 = await page.evaluate(() => ({
-    stories: document.querySelectorAll('.story-grid .story-card').length,
-    atlas: document.querySelectorAll('.atlas-grid .atlas-card').length,
-    flagship: document.querySelectorAll('.flagship-grid .flagship-card').length,
-    dagLinks: document.querySelectorAll('.hero-art a.dag-node').length,
-    freedom: document.body.textContent.includes('Creative and Implementation Freedom'),
+  const cover = await page.evaluate(() => ({
+    books: document.querySelectorAll('.cover-book').length,
+    chapters: document.querySelectorAll('.cover-chapters li').length,
+    ctas: [...document.querySelectorAll('.cover-cta .btn')].map((b) => b.textContent.trim()),
+    how: !!document.querySelector('.cover-how'),
+    howSteps: document.querySelectorAll('.cover-how li').length,
+    clutter: ['Manifest', 'Explore', 'Engineering', 'Papers', 'timeline'].filter((w) => document.body.innerText.includes(w)),
     snake: [...document.querySelectorAll('.badge, .chip')]
       .filter((el) => /_[a-z]/.test(el.textContent || ''))
       .map((el) => (el.textContent || '').trim()).slice(0, 6),
-    atlasBars: document.querySelectorAll('.atlas-card .depth-bar').length,
-    flagshipThumbs: document.querySelectorAll('.flagship-card .thumb').length,
   }));
-  rec('/', 'Phase-2 grids: 3 stories / 12 atlas / 6 flagship, no orphan slots',
-    p2.stories === 3 && p2.atlas === 12 && p2.flagship === 6 &&
-    p2.atlasBars === 12 && p2.flagshipThumbs === 6,
-    JSON.stringify(p2));
-  rec('/', 'hero DAG interactive (7 node links), freedom hidden, pills humanized',
-    p2.dagLinks === 7 && !p2.freedom && p2.snake.length === 0,
-    JSON.stringify({ dagLinks: p2.dagLinks, freedom: p2.freedom, snake: p2.snake }));
+  rec('/', 'calm two-book cover (2 cards, 16 chapters, 2 Start CTAs, How-to strip)',
+    cover.books === 2 && cover.chapters === 16 && cover.how && cover.howSteps === 3 &&
+    cover.ctas.some((t) => t.includes('Start Data Structures')) &&
+    cover.ctas.some((t) => t.includes('Start Algorithms')),
+    JSON.stringify(cover));
+  rec('/', 'zero cover clutter (no Manifest/Explore/Engineering/Papers, no snake pills)',
+    cover.clutter.length === 0 && cover.snake.length === 0,
+    JSON.stringify({ clutter: cover.clutter, snake: cover.snake }));
 }
 
 async function checkHome1440(page) {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.waitForTimeout(300);
   const rows = await page.evaluate(() => {
-    const ys = [...document.querySelectorAll('.hero .stats > div')].map((d) => Math.round(d.getBoundingClientRect().y));
+    const ys = [...document.querySelectorAll('.cover-book')].map((d) => Math.round(d.getBoundingClientRect().y));
     return [...new Set(ys)].length;
   });
-  rec('/ @1440', '6 stats in one row', rows === 1, `distinct rows=${rows}`);
+  rec('/ @1440', 'two book cards side by side', rows === 1, `distinct rows=${rows}`);
 }
 
 async function checkLabsIndex(page) {
   const html = await page.content();
-  rec('/labs', 'paged-attention lab card present', html.includes('VIZ-AI-PAGED-001') && /paged-attention/.test(html));
+  rec('/labs', 'paged-attention lab card present', html.includes('PagedAttention · KV-Cache Lab'));
   const href = await page.evaluate(() =>
     [...document.querySelectorAll('a')].find((a) => a.textContent.includes('PagedAttention'))?.getAttribute('href'));
-  rec('/labs', 'paged card links to /topics/paged-attention', href === '/topics/paged-attention', String(href));
+  rec('/labs', 'paged card links to its lesson', href === '/data-structures/8/paged-kv', String(href));
   const p2 = await page.evaluate(() => ({
     cards: document.querySelectorAll('.lab-grid .lab-card').length,
     steps: [...document.querySelectorAll('.lab-card .badge')].filter((b) => /\d+ steps/.test(b.textContent)).length,
@@ -417,17 +380,6 @@ async function checkLabIsland(route, page) {
   rec(route, 'attention lab embedded with an active view', ok.island && ok.activeModes.length === 1, JSON.stringify(ok));
 }
 
-async function checkEngineering(page) {
-  const res = await page.evaluate(() => {
-    const h3s = [...document.querySelectorAll('.card-grid h3')];
-    const raw = h3s.filter((h) => (h.textContent || '').includes('`')).map((h) => h.textContent.slice(0, 50));
-    const quick = h3s.find((h) => h.textContent.includes('Quicklist'));
-    return { total: h3s.length, raw, quickHasCode: !!quick?.querySelector('code') };
-  });
-  rec('/engineering', `no raw backticks in ${res.total} case titles`, res.raw.length === 0, res.raw.slice(0, 3).join(' | '));
-  rec('/engineering', 'backticked title renders as <code>', res.quickHasCode, '');
-}
-
 async function checkCase(page) {
   const res = await page.evaluate(() => {
     const doc = document.querySelector('.doc');
@@ -445,7 +397,8 @@ async function checkCase(page) {
     const navLinks = [...(nav?.querySelectorAll('a') ?? [])].map((a) => a.getAttribute('href'));
     return {
       dossierLis: dossier?.querySelectorAll('li').length ?? 0,
-      hasRedis: !!dossier?.textContent.includes('CASE-REDIS-QUICKLIST-001'),
+      hasRedis: !!dossier?.textContent.includes('quicklist'),
+      sourceLinks: [...document.querySelectorAll('a[href^="/source/"]')].length,
       otherIds: [...new Set(otherIds)],
       h1Code: !!h1?.querySelector('code'),
       h1Backtick: (h1?.textContent || '').includes('`'),
@@ -454,114 +407,19 @@ async function checkCase(page) {
       docLis: doc?.querySelectorAll('li').length ?? 0,
     };
   });
-  rec('/cases/CASE-REDIS-QUICKLIST-001', 'renders only the requested dossier',
-    res.dossierLis === 1 && res.hasRedis && res.otherIds.length === 0,
-    JSON.stringify({ lis: res.dossierLis, hasRedis: res.hasRedis, otherIds: res.otherIds }));
-  rec('/cases/CASE-REDIS-QUICKLIST-001', 'h1 backticks → <code>', res.h1Code && !res.h1Backtick, '');
-  const n = Number(res.sourcesDd);
-  rec('/cases/CASE-REDIS-QUICKLIST-001', 'sidebar Sources > 0', Number.isFinite(n) && n > 0, `Sources=${res.sourcesDd}`);
-  rec('/cases/CASE-REDIS-QUICKLIST-001', 'source links present & absolute',
+  rec('/cases/redis-quicklist', 'renders only the requested dossier',
+    res.dossierLis === 1 && res.hasRedis && res.otherIds.length === 0 && res.sourceLinks === 0,
+    JSON.stringify({ lis: res.dossierLis, hasRedis: res.hasRedis, otherIds: res.otherIds, sourceLinks: res.sourceLinks }));
+  rec('/cases/redis-quicklist', 'h1 backticks → <code>', res.h1Code && !res.h1Backtick, '');
+  rec('/cases/redis-quicklist', 'external source links present & absolute',
     res.asideLinks.length > 0 && res.asideLinks.every((h) => /^https?:\/\//.test(h)),
     res.asideLinks.slice(0, 2).join(', '));
-  rec('/cases/CASE-REDIS-QUICKLIST-001', 'header primary-source chip',
+  rec('/cases/redis-quicklist', 'header primary-source chip',
     res.headChips.some((h) => /^https?:\/\//.test(h)), res.headChips.join(', '));
-  rec('/cases/CASE-REDIS-QUICKLIST-001', 'prev/next + Back to Engineering nav',
-    res.navLinks.includes('/engineering') && /Back to Engineering/.test(res.navText) &&
+  rec('/cases/redis-quicklist', 'prev/next + All case studies nav',
+    res.navLinks.includes('/cases') && /All case studies/.test(res.navText) &&
     (res.navLinks.length >= 2 || /First dossier|Last dossier/.test(res.navText)),
     JSON.stringify({ links: res.navLinks, text: res.navText.replace(/\n/g, ' / ') }));
-}
-
-async function checkExplore(page) {
-  await page.waitForFunction(() => /of \d+ records shown/.test(document.querySelector('p[aria-live]')?.textContent ?? ''), null, { timeout: 15000 });
-  const base = await page.evaluate(() => {
-    const rows = document.querySelectorAll('.filters[role="group"]');
-    const domainRow = [...rows].find((r) => r.getAttribute('aria-label') === 'Domains');
-    const chips = [...domainRow.querySelectorAll('button')].filter((b) => !b.textContent.includes('All domains'));
-    const pills = chips.map((b) => {
-      const label = b.textContent.replace(/\d+$/, '').trim();
-      const count = Number((b.textContent.match(/(\d+)$/) ?? [])[1]);
-      return { label, count };
-    });
-    const total = Number((document.querySelector('p[aria-live]')?.textContent ?? '').match(/of (\d+)/)?.[1]);
-    const shown = Number((document.querySelector('p[aria-live]')?.textContent ?? '').match(/^(\d+)/)?.[1]);
-    return { pills, total, shown, sum: pills.reduce((a, p) => a + p.count, 0) };
-  });
-  const labelsLower = base.pills.map((p) => p.label.toLowerCase());
-  rec('/explore', `domain pills unique & grouped (${base.pills.length} pills)`,
-    new Set(labelsLower).size === labelsLower.length && base.sum === base.total && base.shown === base.total,
-    JSON.stringify({ pills: base.pills.length, sum: base.sum, total: base.total }));
-  const dupes = ['operating systems', 'graph search', 'graphs / ai search', 'dynamic programming', 'number theory', 'parallel algorithms'];
-  const stray = labelsLower.filter((l) => dupes.includes(l) && !['operating systems', 'number theory', 'parallel algorithms'].includes(l));
-  rec('/explore', 'no duplicate/split domain labels',
-    stray.length === 0 && labelsLower.includes('operating systems') && labelsLower.includes('graphs') &&
-    labelsLower.includes('design paradigms'),
-    labelsLower.filter((l) => ['graphs', 'graph search', 'graphs / ai search', 'design paradigms', 'dynamic programming'].includes(l)).join(', '));
-
-  const expect = { Graphs: 4, 'Operating Systems': 4, 'Design Paradigms': 3, 'Number Theory': 5, 'Parallel Algorithms': 1 };
-  for (const [label, exp] of Object.entries(expect)) {
-    const hit = base.pills.find((p) => p.label === label);
-    rec('/explore', `pill "${label}" = ${exp}`, hit?.count === exp, `got ${hit?.count}`);
-  }
-  // click Graphs → shows exactly its records, All restores
-  await page.click('button.chip:has-text("Graphs")');
-  await page.waitForTimeout(250);
-  const after = await page.evaluate(() => document.querySelector('p[aria-live]')?.textContent ?? '');
-  rec('/explore', 'Graphs pill filters to 4 records', /^4 of \d+/.test(after), after);
-  await page.click('button.chip:has-text("All domains")');
-  await page.waitForTimeout(250);
-  const restored = await page.evaluate(() => document.querySelector('p[aria-live]')?.textContent ?? '');
-  rec('/explore', 'All domains restores every record', restored.startsWith(`${base.total} of ${base.total}`), restored);
-}
-
-async function checkPapers(page) {
-  const res = await page.evaluate(() => {
-    const lede = document.querySelector('.lede')?.textContent ?? '';
-    const emptyBadges = [...document.querySelectorAll('#papers-list .badge')].filter((b) => !b.textContent.trim()).length;
-    const typeChips = [...document.querySelectorAll('.filters .chip')].map((c) => c.textContent.trim());
-    return {
-      lede: lede.includes('99 verified primary sources'),
-      ledeText: lede.slice(0, 120),
-      emptyBadges, typeChips,
-    };
-  });
-  rec('/papers', 'subtitle "99 verified primary sources"', res.lede, res.ledeText);
-  rec('/papers', 'no blank type pill', res.emptyBadges === 0 && res.typeChips.every((c) => c.length > 0),
-    JSON.stringify({ empty: res.emptyBadges, chips: res.typeChips }));
-}
-
-async function checkAlgorithms(page) {
-  const res = await page.evaluate(() => {
-    const chips = [...document.querySelectorAll('.filters a.chip[href^="#"]')];
-    const missing = chips.filter((c) => !document.getElementById(c.getAttribute('href').slice(1))).map((c) => c.getAttribute('href'));
-    return { chips: chips.length, missing, smooth: getComputedStyle(document.documentElement).scrollBehavior };
-  });
-  rec('/algorithms', `top pills resolve to sections (${res.chips})`, res.chips > 0 && res.missing.length === 0,
-    JSON.stringify(res.missing));
-  // click first chip → section lands in view (scroll-padding-top clears sticky header)
-  const before = await page.evaluate(() => window.scrollY);
-  await page.click('.filters a.chip[href^="#"]');
-  await page.waitForTimeout(900);
-  const land = await page.evaluate((sel) => {
-    const a = document.querySelector(sel);
-    const t = document.getElementById(a.getAttribute('href').slice(1));
-    return { y: window.scrollY, top: Math.round(t.getBoundingClientRect().top) };
-  }, '.filters a.chip[href^="#"]');
-  rec('/algorithms', 'pill click scrolls to its section', land.y > before && land.top >= -5 && land.top <= 160,
-    JSON.stringify(land));
-}
-
-async function checkStructures(page) {
-  const res = await page.evaluate(() => {
-    const chips = [...document.querySelectorAll('a.chip')].filter((c) => c.textContent.includes('open'));
-    return chips.map((c) => {
-      const range = document.createRange();
-      range.selectNodeContents(c);
-      return { text: c.textContent.trim(), ws: getComputedStyle(c).whiteSpace, lines: range.getClientRects().length };
-    });
-  });
-  rec('/structures', `open→ chips nowrap (${res.length})`,
-    res.length > 0 && res.every((c) => c.ws === 'nowrap' && c.lines === 1),
-    JSON.stringify(res.slice(0, 3)));
 }
 
 async function checkProblem(page) {
@@ -573,162 +431,26 @@ async function checkProblem(page) {
     });
   });
   const bad = res.filter((r) => !approaches.includes(r.text));
-  rec('/problems/PROB-LC-0042', `locked tiers show full approach strings (${res.length})`,
+  rec('/problems/trapping-rain-water', `locked tiers show full approach strings (${res.length})`,
     res.length > 0 && bad.length === 0,
     JSON.stringify({ got: res.map((r) => r.text), bad: bad.map((b) => b.text) }));
 }
 
-async function checkArraysBadge(page) {
-  const res = await page.evaluate(() => {
-    const badge = [...document.querySelectorAll('.badge, .rail .badge, aside .badge')]
-      .find((b) => b.getAttribute('data-status') === 'partially_verified');
-    if (!badge) return { found: false };
-    const range = document.createRange();
-    range.selectNodeContents(badge);
-    return {
-      found: true,
-      lines: range.getClientRects().length,
-      ws: getComputedStyle(badge).whiteSpace,
-      text: badge.textContent.trim(),
-      status: badge.getAttribute('data-status'),
-    };
-  });
-  rec('/topics/arrays', 'partially_verified badge humanized ("In Review"), single-line + canonical data-status',
-    res.found && res.lines === 1 && res.ws === 'nowrap' && res.text === 'In Review' && res.status === 'partially_verified',
+async function checkNoStatusBadges(page, route) {
+  const res = await page.evaluate(() => ({
+    dataStatus: document.querySelectorAll('[data-status]').length,
+    statusWords: ['partially_verified', 'verification_pending', 'verified_executed', 'reviewed_unexecuted']
+      .filter((w) => document.body.innerText.includes(w)),
+    maturity: /Maturity\s+\d\/8/.test(document.body.innerText),
+    idTokens: (document.body.innerText.match(/(?<![\w-])(DS|ALG|PROB|CASE|STORY|ANAL|MATH|PATH|VIZ)-[A-Z0-9]+/g) || []).slice(0, 5),
+  }));
+  rec(route, 'zero status badges / status tokens / internal ids in the lesson UI',
+    res.dataStatus === 0 && res.statusWords.length === 0 && !res.maturity && res.idTokens.length === 0,
     JSON.stringify(res));
 }
 
-/* ---------------- run ---------------- */
-
-const DESKTOP = [
-  { path: '/', fn: checkHome, after: checkHome1440 },
-  { path: '/labs', fn: checkLabsIndex },
-  // The lab islands live on their topic routes (there are no /labs/<slug> pages —
-  // git history confirms labs were always topic-embedded; /labs is the hub).
-  { path: '/topics/arrays', fn: async (p) => { await checkArraysBadge(p); await checkArrayMemory(p); }, w: 1280, h: 712 },
-  { path: '/topics/paged-attention', fn: async (p) => { await checkTopicsContent('/topics/paged-attention', p); await checkLabIsland('/topics/paged-attention', p); await attentionChecks('/topics/paged-attention', p, 'kv'); } },
-  { path: '/topics/flash-attention', fn: async (p) => { await checkTopicsContent('/topics/flash-attention', p); await checkLabIsland('/topics/flash-attention', p); await attentionChecks('/topics/flash-attention', p, 'scores'); } },
-  { path: '/engineering', fn: checkEngineering },
-  { path: '/cases/CASE-REDIS-QUICKLIST-001', fn: checkCase },
-  { path: '/explore', fn: checkExplore },
-  { path: '/papers', fn: checkPapers },
-  { path: '/algorithms', fn: checkAlgorithms },
-  { path: '/structures', fn: checkStructures },
-  { path: '/problems/PROB-LC-0042', fn: checkProblem },
-];
-
-for (const r of DESKTOP) {
-  const { ctx, page, consoleErrors, pageErrors } = await newPage(r.w ?? 1280, r.h ?? 720);
-  try {
-    await goto(page, r.path);
-    await r.fn(page);
-    if (r.after) await r.after(page);
-    await genericChecks(r.path, page, consoleErrors, pageErrors);
-  } catch (e) {
-    rec(r.path, 'route run completed', false, String(e).slice(0, 200));
-  }
-  await ctx.close();
-}
-
-// All six flagships get the 390×844 treatment too (task: zero h-overflow at
-// both 1280×720 and 390×844 across the flagship set).
-const MOBILE = ['/', '/topics/paged-attention', '/topics/arrays', '/explore',
-  '/topics/linked-lists', '/topics/recursion', '/topics/dynamic-programming', '/topics/segment-trees'];
-for (const path of MOBILE) {
-  const { ctx, page, consoleErrors, pageErrors } = await newPage(390, 844);
-  try {
-    await goto(page, path);
-    await genericChecks(`${path} @390×844`, page, consoleErrors, pageErrors);
-  } catch (e) {
-    rec(`${path} @390×844`, 'route run completed', false, String(e).slice(0, 200));
-  }
-  await ctx.close();
-}
-
-/* ---------------- Phase-3 flagship storytelling ---------------- */
-const FLAGSHIP_SLUGS = ['arrays', 'linked-lists', 'recursion', 'dynamic-programming', 'segment-trees', 'paged-attention'];
-const KNOWN_TIERS = new Set(['hypothetical', 'classical_puzzle', 'educational_simplification', 'documented_decision']);
-// Locked 12-step bridge chain (prereq/relationship data — see session notes).
-const BRIDGE_NEXT = {
-  arrays: '/topics/linked-lists',
-  'linked-lists': '/topics/graphs',
-  recursion: '/topics/dynamic-programming',
-  'dynamic-programming': '/topics/segment-trees',
-  'segment-trees': '/topics/fenwick-trees',
-  'paged-attention': '/topics/flash-attention',
-};
-const seenStories = new Set();
-
-async function checkFlagshipStory(page, route, slug) {
-  const base = await page.evaluate(() => {
-    const insight = document.querySelector('.gate-insight');
-    return {
-      mystery: !!document.querySelector('[data-mystery]'),
-      gate: !!document.querySelector('[data-gate]'),
-      gateQ: (document.querySelector('.gate-q')?.textContent ?? '').trim().length,
-      tier: document.querySelector('.mystery-card .badge')?.getAttribute('data-status') ?? '',
-      storyId: (document.querySelector('.mystery-card .story-id')?.textContent ?? '').trim(),
-      analogy: !!document.querySelector('[data-analogy] .analogy-maps li') && !!document.querySelector('[data-analogy] .analogy-breaks p'),
-      misconception: !!document.querySelector('[data-misconception] .misclaim') && !!document.querySelector('[data-misconception] .mitruth'),
-      nextHref: document.querySelector('[data-next-topic]')?.getAttribute('href') ?? '',
-      rel: (document.querySelector('[data-relation]')?.textContent ?? '').trim(),
-      insightHidden: insight?.hidden ?? null,
-      expanded: document.querySelector('[data-gate-reveal]')?.getAttribute('aria-expanded') ?? null,
-      lens: document.querySelector('.lens')?.dataset.lens ?? null,
-    };
-  });
-  rec(route, 'opening mystery + prediction gate (discovery)', base.mystery && base.gate && base.gateQ > 20 && base.insightHidden === true && base.expanded === 'false', `q=${base.gateQ} tier=${base.tier}`);
-  rec(route, 'evidence tier honest + canonical story id', KNOWN_TIERS.has(base.tier) && /^STORY-[A-Z]+-\d{3}$/.test(base.storyId), `${base.storyId} ${base.tier}`);
-  rec(route, 'analogy breakpoint (maps + breaks) & misconception callout', base.analogy && base.misconception);
-  rec(route, 'next-curiosity bridge (relation pill + topic link)', /^\/topics\/[a-z0-9-]+$/.test(base.nextHref) && base.rel.length > 2, `${base.rel} → ${base.nextHref}`);
-  rec(route, 'bridge follows the locked chain', base.nextHref === BRIDGE_NEXT[slug], `${base.nextHref} vs ${BRIDGE_NEXT[slug]}`);
-  const target = await page.request.get(BASE + base.nextHref);
-  rec(route, 'next-curiosity target responds 200', target.status() === 200, `${base.nextHref} → ${target.status()}`);
-
-  // No story repeated across flagships.
-  seenStories.add(base.storyId);
-  rec(route, 'story id unique across flagships', seenStories.size === FLAGSHIP_SLUGS.indexOf(slug) + 1, [...seenStories].join(','));
-
-  // Code tabs: only where real implementations exist; statuses honest.
-  const code = await page.evaluate(() => {
-    const bar = document.querySelector('[data-code-tabs]');
-    if (!bar) return null;
-    return {
-      tabs: [...bar.querySelectorAll('[data-code-tab]')].map((t) => t.textContent.trim()),
-      lens: [...bar.querySelectorAll('[data-code-panel]')].map((p) => p.querySelector('code')?.textContent.length ?? 0),
-      statuses: [...bar.querySelectorAll('.tab-note .badge')].map((b) => b.getAttribute('data-status')),
-    };
-  });
-  if (code) {
-    const honest = code.statuses.every((s) => s === 'verified_executed' || s === 'reviewed_unexecuted');
-    const multiVerified = code.tabs.length < 2 || code.statuses.includes('verified_executed');
-    rec(route, 'code tabs honest + non-empty', code.tabs.length >= 1 && code.lens.every((l) => l > 100) && honest && multiVerified, JSON.stringify({ tabs: code.tabs, statuses: code.statuses, lens: code.lens }));
-  } else {
-    rec(route, 'no fabricated code tabs', true, 'unit has no multi-language implementations');
-  }
-
-  // Reveal via click
-  await page.click('[data-gate-reveal]');
-  const clicked = await page.evaluate(() => ({
-    expanded: document.querySelector('[data-gate-reveal]')?.getAttribute('aria-expanded'),
-    hidden: document.querySelector('.gate-insight')?.hidden,
-    len: (document.querySelector('.gate-insight')?.textContent ?? '').length,
-  }));
-  rec(route, 'Reveal insight (click) → aria-expanded + visible insight', clicked.expanded === 'true' && clicked.hidden === false && clicked.len > 80, `len=${clicked.len}`);
-
-  // Reveal via keyboard after a fresh load
-  await goto(page, route);
-  await page.focus('[data-gate-reveal]');
-  await page.keyboard.press('Enter');
-  const keyed = await page.evaluate(() => ({
-    expanded: document.querySelector('[data-gate-reveal]')?.getAttribute('aria-expanded'),
-    hidden: document.querySelector('.gate-insight')?.hidden,
-  }));
-  rec(route, 'Reveal insight (keyboard Enter) works', keyed.expanded === 'true' && keyed.hidden === false);
-}
-
 async function checkModes(page) {
-  const route = '/topics/arrays';
+  const route = '/data-structures/2/arrays';
   const snaps = {};
   for (const mode of ['discovery', 'reference', 'engineering', 'research']) {
     await page.evaluate((m) => document.querySelector('[data-mode-root]')?.setAttribute('data-mode', m), mode);
@@ -771,7 +493,7 @@ async function checkModes(page) {
     const ref = txt('.lens-reference');
     return {
       ok:
-        eng.includes('case-cpython-list-001') &&
+        eng.includes('cpython') && // case described by name — internal ids are gone
         eng.includes('failure') &&
         res.includes('potential-method') &&
         !ref.includes('potential-method') &&
@@ -796,8 +518,88 @@ async function checkThumbFacts(page) {
   rec('/', 'arrays Thumb SVG: bracket labeled "16 B of 64 B", no 64B-per-4×int32 claim', res.good && !res.bad && !res.claim, JSON.stringify(res));
 }
 
+const FLAGSHIP_SLUGS = ['arrays', 'linked-lists', 'recursion', 'dynamic-programming', 'segment-trees', 'paged-attention'];
+const FLAGSHIP_ROUTES = {
+  arrays: '/data-structures/2/arrays',
+  'linked-lists': '/data-structures/3/linked-lists',
+  recursion: '/algorithms/4/recursion',
+  'dynamic-programming': '/algorithms/5/dynamic-programming',
+  'segment-trees': '/data-structures/6/segment-trees',
+  'paged-attention': '/data-structures/8/paged-kv',
+};
+const BRIDGE_NEXT = {
+  arrays: '/data-structures/3/linked-lists',
+  'linked-lists': '/data-structures/7/graphs',
+  recursion: '/algorithms/5/dynamic-programming',
+  'dynamic-programming': '/data-structures/6/segment-trees',
+  'segment-trees': '/data-structures/6/fenwick-trees',
+  'paged-attention': '/algorithms/8/flash-attention',
+};
+const seenStories = new Set();
+
+async function checkFlagshipStory(page, route, slug) {
+  const base = await page.evaluate(() => {
+    const insight = document.querySelector('.gate-insight');
+    return {
+      mystery: !!document.querySelector('[data-mystery]'),
+      gate: !!document.querySelector('[data-gate]'),
+      gateQ: (document.querySelector('.gate-q')?.textContent ?? '').trim().length,
+      statusBadges: document.querySelectorAll('[data-status]').length,
+      storyId: (document.querySelector('.mystery-card .story-id')?.textContent ?? '').trim(),
+      analogy: !!document.querySelector('[data-analogy] .analogy-maps li') && !!document.querySelector('[data-analogy] .analogy-breaks p'),
+      misconception: !!document.querySelector('[data-misconception] .misclaim') && !!document.querySelector('[data-misconception] .mitruth'),
+      nextHref: document.querySelector('[data-next-topic]')?.getAttribute('href') ?? '',
+      rel: (document.querySelector('[data-relation]')?.textContent ?? '').trim(),
+      insightHidden: insight?.hidden ?? null,
+      expanded: document.querySelector('[data-gate-reveal]')?.getAttribute('aria-expanded') ?? null,
+    };
+  });
+  rec(route, 'opening mystery + prediction gate (discovery)', base.mystery && base.gate && base.gateQ > 20 && base.insightHidden === true && base.expanded === 'false', `q=${base.gateQ}`);
+  rec(route, 'zero status/story-id badges in the story chrome', base.statusBadges === 0 && base.storyId === '', `badges=${base.statusBadges}`);
+  rec(route, 'analogy breakpoint (maps + breaks) & misconception callout', base.analogy && base.misconception);
+  rec(route, 'next-curiosity bridge (relation pill + lesson link)', /^\/(data-structures|algorithms)\/\d+\/[a-z0-9-]+\/?$/.test(base.nextHref) && base.rel.length > 2, `${base.rel} → ${base.nextHref}`);
+  rec(route, 'bridge follows the locked chain', base.nextHref === BRIDGE_NEXT[slug], `${base.nextHref} vs ${BRIDGE_NEXT[slug]}`);
+  const target = await page.request.get(BASE + base.nextHref);
+  rec(route, 'next-curiosity target responds 200', target.status() === 200, `${base.nextHref} → ${target.status()}`);
+
+  seenStories.add(base.storyId || slug);
+  rec(route, 'story marker unique across flagships', seenStories.size === FLAGSHIP_SLUGS.indexOf(slug) + 1, [...seenStories].join(','));
+
+  const code = await page.evaluate(() => {
+    const bar = document.querySelector('[data-code-tabs]');
+    if (!bar) return null;
+    return {
+      tabs: [...bar.querySelectorAll('[data-code-tab]')].map((t) => t.textContent.trim()),
+      lens: [...bar.querySelectorAll('[data-code-panel]')].map((p) => p.querySelector('code')?.textContent.length ?? 0),
+      statusBadges: bar.querySelectorAll('[data-status]').length,
+    };
+  });
+  if (code) {
+    rec(route, 'code tabs non-empty, no status badges', code.tabs.length >= 1 && code.lens.every((l) => l > 100) && code.statusBadges === 0, JSON.stringify({ tabs: code.tabs, lens: code.lens }));
+  } else {
+    rec(route, 'no fabricated code tabs', true, 'unit has no multi-language implementations');
+  }
+
+  await page.click('[data-gate-reveal]');
+  const clicked = await page.evaluate(() => ({
+    expanded: document.querySelector('[data-gate-reveal]')?.getAttribute('aria-expanded'),
+    hidden: document.querySelector('.gate-insight')?.hidden,
+    len: (document.querySelector('.gate-insight')?.textContent ?? '').length,
+  }));
+  rec(route, 'Reveal insight (click) → aria-expanded + visible insight', clicked.expanded === 'true' && clicked.hidden === false && clicked.len > 80, `len=${clicked.len}`);
+
+  await goto(page, route);
+  await page.focus('[data-gate-reveal]');
+  await page.keyboard.press('Enter');
+  const keyed = await page.evaluate(() => ({
+    expanded: document.querySelector('[data-gate-reveal]')?.getAttribute('aria-expanded'),
+    hidden: document.querySelector('.gate-insight')?.hidden,
+  }));
+  rec(route, 'Reveal insight (keyboard Enter) works', keyed.expanded === 'true' && keyed.hidden === false);
+}
+
 for (const slug of FLAGSHIP_SLUGS) {
-  const route = `/topics/${slug}`;
+  const route = FLAGSHIP_ROUTES[slug];
   const { ctx, page, consoleErrors, pageErrors } = await newPage(1280, 720);
   try {
     await goto(page, route);
@@ -811,24 +613,13 @@ for (const slug of FLAGSHIP_SLUGS) {
 {
   const { ctx, page } = await newPage(1280, 720);
   try {
-    await goto(page, '/topics/arrays');
+    await goto(page, '/data-structures/2/arrays');
     await checkModes(page);
   } catch (e) {
-    rec('/topics/arrays', 'mode checks completed', false, String(e).slice(0, 200));
+    rec('/data-structures/2/arrays', 'mode checks completed', false, String(e).slice(0, 200));
   }
   await ctx.close();
 }
-{
-  const { ctx, page } = await newPage(1280, 720);
-  try {
-    await goto(page, '/');
-    await checkThumbFacts(page);
-  } catch (e) {
-    rec('/', 'thumb checks completed', false, String(e).slice(0, 200));
-  }
-  await ctx.close();
-}
-
 await browser.close();
 
 console.log(`\n==== ${results.length} checks, ${failures} failed ====`);

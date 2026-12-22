@@ -1,21 +1,27 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { R, counts, lookup } from '../../lib/registry';
-import { humanStatus } from '../../lib/status';
+import { R, lookup } from '../../lib/registry';
 import { isFlagshipProblem } from '../../lib/studios';
+import { cleanTitleSlug } from '../../lib/routes';
+// @ts-ignore — plain JS manifest shared with astro.config.mjs
+import { topicLessonMap } from '../../lib/book.mjs';
 
+const tlm = topicLessonMap() as Map<string, string>;
 const platforms = [...new Set(R.problems.map((p) => p.platform ?? p.source_platform ?? 'Original'))].sort();
 ---
 
-<BaseLayout title="Problem Encyclopedia" description="Multi-platform curated problem index with four-axis difficulty and honest judge status.">
+<BaseLayout
+  title="Worked problems"
+  description="Multi-platform worked problems with four-axis difficulty, progressive hint ladders, ordered solution approaches and interactive studios."
+>
   <header class="page-head">
-    <p class="eyebrow">Problem Encyclopedia</p>
-    <h1>{counts.problems} worked problems</h1>
+    <p class="eyebrow">Practice</p>
+    <h1>{R.problems.length} worked problems</h1>
     <p class="lede">
       Each problem carries four-axis difficulty (insight · math · implementation · breadth),
-      ordered solution approaches, and an honest judge verdict —
-      <strong>never an AC badge we did not earn</strong>. Locally executed problems link to the
-      exact unittest that proves them.
+      a progressive hint ladder, ordered solution approaches, and — where we ran it locally —
+      an interactive studio. Every claim about verification here is one we can back with a
+      test in this repository.
     </p>
   </header>
 
@@ -30,24 +36,32 @@ const platforms = [...new Set(R.problems.map((p) => p.platform ?? p.source_platf
     {R.problems.map((p) => {
       const axes = p.difficulty_axes ?? {};
       const avg = Object.values(axes).reduce((a, b) => a + b, 0) / Math.max(1, Object.values(axes).length);
-      const verdict = p.external_judge_verdict ?? p.judge_status ?? 'registry_record';
-      const verified = p.code_verification_status === 'verified_executed';
-      const topicTitles = (p.topics ?? []).map((t) => lookup(t)?.title).filter(Boolean).slice(0, 2);
+      const topicEntries = (p.topics ?? []).map((t) => lookup(t)).filter(Boolean).slice(0, 2);
       return (
-        <a class="card" href={`/problems/${p.id}`}>
+        <a class="card" href={`/problems/${cleanTitleSlug(p.title)}`}>
           <span class="meta">
             {p.platform ?? p.source_platform ?? 'DSA Universe original'}{p.platform_id ? ` #${p.platform_id}` : ''}
             {isFlagshipProblem(p.id) && (
-              <span class="badge accent studio-badge" title="Playable step-through canvas on the problem page">Interactive Studio</span>
+              <span class="badge accent" title="Playable step-through canvas on the problem page">Interactive Studio</span>
             )}
           </span>
           <h3>{p.title}</h3>
           <p class="meta" style="display:flex;gap:.4rem;flex-wrap:wrap;margin-top:.5rem">
             <span class="badge accent" title="Average of the four difficulty axes">{avg.toFixed(1)} / 5</span>
-            <span class={`badge ${verified ? 'ok' : ''}`} title={`Code verification status — canonical: ${p.code_verification_status ?? 'registry_record'}`} data-status={p.code_verification_status ?? 'registry_record'}>{humanStatus(p.code_verification_status ?? 'registry_record')}</span>
-            <span class={`badge ${verdict.includes('unverified') ? 'warn' : ''}`} title="External judge verdict — honestly labeled">{verdict.replaceAll('_', ' ')}</span>
           </p>
-          {topicTitles.length > 0 && <p class="meta" style="margin:.45rem 0 0">→ {topicTitles.join(' · ')}</p>}
+          {topicEntries.length > 0 && (
+            <p class="meta" style="margin:.45rem 0 0">
+              → {topicEntries.map((t, i) => {
+                const href = t!.kind === 'topic' ? tlm.get(t!.slug) : null;
+                return (
+                  <>
+                    {i > 0 && ' · '}
+                    {href ? <a href={href} onClick={(e: any) => e.stopPropagation()}>{t!.title}</a> : t!.title}
+                  </>
+                );
+              })}
+            </p>
+          )}
         </a>
       );
     })}

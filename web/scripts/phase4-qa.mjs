@@ -103,7 +103,7 @@ async function checkGraph(page) {
       total: Number(document.querySelector('[data-count-edges]')?.textContent),
     };
     const dom = {
-      nodes: document.querySelectorAll('.graph-svg [data-node-id]').length,
+      nodes: document.querySelectorAll('.graph-svg [data-node-idx]').length,
       prereq: document.querySelectorAll('.graph-svg [data-edge][data-edge-kind="prereq"]').length,
       rels: document.querySelectorAll('.graph-svg [data-edge][data-edge-kind="rel"]').length,
       total: document.querySelectorAll('.graph-svg [data-edge]').length,
@@ -131,11 +131,11 @@ async function checkGraph(page) {
         bad.push(`${what}#${id} L${Math.round(r.left - box.left)} R${Math.round(box.right - r.right)} T${Math.round(r.top - box.top)} B${Math.round(box.bottom - r.bottom)}`);
       }
     };
-    svg.querySelectorAll('[data-node-id]').forEach((el) => test(el.firstElementChild ?? el, 'node', el.getAttribute('data-node-id')));
+    svg.querySelectorAll('[data-node-idx]').forEach((el) => test(el.firstElementChild ?? el, 'node', el.getAttribute('data-node-idx')));
     svg.querySelectorAll('[data-node-label]').forEach((el) => test(el, 'label', el.getAttribute('data-node-label')));
     // canvas box fixed height, svg fills it (no jump)
     const canvas = document.querySelector('[data-graph-canvas]');
-    return { bad: bad.slice(0, 6), total: svg.querySelectorAll('[data-node-id]').length,
+    return { bad: bad.slice(0, 6), total: svg.querySelectorAll('[data-node-idx]').length,
       labels: svg.querySelectorAll('[data-node-label]').length,
       canvasH: canvas?.getBoundingClientRect().height ?? 0,
       svgH: box.height };
@@ -177,7 +177,7 @@ async function checkGraph(page) {
     `${kOf(tReset)} vs initial ${kOf(t0)}`);
 
   // Fit Selection needs a selection first.
-  await page.click('[data-node-id]');
+  await page.click('[data-node-idx]');
   const tBeforeFit = await readT();
   await page.click('[data-zoom-fit]');
   const tFit = await readT();
@@ -187,8 +187,8 @@ async function checkGraph(page) {
 
   // 3b. Kind = distinct SHAPE, never colour alone (circle vs diamond).
   const shapes = await page.evaluate(() => {
-    const topics = [...document.querySelectorAll('[data-node-id][data-node-kind="topic"]')];
-    const algos = [...document.querySelectorAll('[data-node-id][data-node-kind="algorithm"]')];
+    const topics = [...document.querySelectorAll('[data-node-idx][data-node-kind="topic"]')];
+    const algos = [...document.querySelectorAll('[data-node-idx][data-node-kind="algorithm"]')];
     return {
       topics: topics.length,
       algos: algos.length,
@@ -207,7 +207,7 @@ async function checkGraph(page) {
   await legendBtn.click();
   await page.waitForTimeout(150);
   const spot = await page.evaluate(() => {
-    const nodes = [...document.querySelectorAll('.graph-svg [data-node-id]')];
+    const nodes = [...document.querySelectorAll('.graph-svg [data-node-idx]')];
     const dimmed = nodes.filter((n) => Number(n.style.opacity || 1) < 0.5);
     return {
       pressed: document.querySelector('[data-legend="Data Structures"]')?.getAttribute('aria-pressed'),
@@ -224,8 +224,9 @@ async function checkGraph(page) {
   await legendBtn.click(); // clear
 
   // 5. Path tracer A → B (directed prerequisite chain).
-  await page.selectOption('#trace-from', 'TOP-MEMORY-HIERARCHY-001');
-  await page.selectOption('#trace-to', 'AI-ATTN-FLASH-001');
+  // Options carry index values (canonical ids never reach the HTML); select by label.
+  await page.selectOption('#trace-from', { label: 'CPU, Memory Hierarchy & Computational Models' });
+  await page.selectOption('#trace-to', { label: 'FlashAttention: IO-Aware Exact Attention with SRAM Tiling' });
   await page.click('[data-trace-run]');
   await page.waitForTimeout(200);
   const traced = await page.evaluate(() => ({
@@ -241,14 +242,14 @@ async function checkGraph(page) {
 
   // 6. Keyboard traversal: Tab lands on a node, arrows move, Enter selects, Escape clears.
   const tabStop = await page.evaluate(() => {
-    const el = document.querySelector('.graph-svg [data-node-id][tabindex="0"]');
-    return el?.getAttribute('data-node-id') ?? null;
+    const el = document.querySelector('.graph-svg [data-node-idx][tabindex="0"]');
+    return el?.getAttribute('data-node-idx') ?? null;
   });
   rec(route, 'graph exposes exactly one roving tab stop', !!tabStop, String(tabStop));
   if (tabStop) {
-    await page.focus(`[data-node-id="${tabStop}"]`);
+    await page.focus(`[data-node-idx="${tabStop}"]`);
     await page.keyboard.press('ArrowRight');
-    const afterArrow = await page.evaluate(() => document.activeElement?.getAttribute?.('data-node-id'));
+    const afterArrow = await page.evaluate(() => document.activeElement?.getAttribute?.('data-node-idx'));
     rec(route, 'Arrow key moves focus to a neighbouring node', !!afterArrow && afterArrow !== tabStop,
       `${tabStop} → ${afterArrow}`);
     await page.keyboard.press('Enter');
@@ -266,13 +267,12 @@ async function checkGraph(page) {
       return {
         title: t,
         notAllCaps: /[a-z]/.test(t) && !/^[^a-z]+$/.test(t.trim()),
-        statusText: badge?.textContent?.trim() ?? '',
-        statusKey: badge?.getAttribute('data-status') ?? '',
-        humanized: badge ? !badge.textContent.includes('_') : false,
+        statusBadges: document.querySelectorAll('[data-status]').length,
+        hasBadge: !!badge,
       };
     });
-    rec(route, 'inspector uses calm title-case + humanized status badge',
-      insp.notAllCaps && insp.humanized && insp.title.length > 3,
+    rec(route, 'inspector uses calm title-case, zero status badges',
+      insp.notAllCaps && insp.title.length > 3 && insp.statusBadges === 0 && !insp.hasBadge,
       JSON.stringify(insp));
     await page.keyboard.press('Escape');
     await page.waitForTimeout(120);
@@ -296,9 +296,9 @@ async function checkGraph(page) {
 /* ========================================== flagship problem studios ==== */
 
 const STUDIO_ROUTES = [
-  { id: 'PROB-LC-0042', studio: 'rain-water', countSel: '[data-bar]', watch: true, approachTabs: 4, inputSel: '[data-heights-input]', valid: '[4,2,0,3,2,5]', validN: 6 },
-  { id: 'PROB-LC-0004', studio: 'median', countSel: '[data-cell^="A-"]', watch: false, approachTabs: 2, inputSel: '[data-median-a]', valid: '[1,2,3]', validN: 3 },
-  { id: 'PROB-LC-0041', studio: 'first-missing', countSel: '[data-cell-index]', watch: false, approachTabs: 2, inputSel: '[data-fmp-input]', valid: '[5,1,-2,3]', validN: 4 },
+  { id: 'trapping-rain-water', studio: 'rain-water', countSel: '[data-bar]', watch: true, approachTabs: 4, inputSel: '[data-heights-input]', valid: '[4,2,0,3,2,5]', validN: 6 },
+  { id: 'median-of-two-sorted-arrays', studio: 'median', countSel: '[data-cell^="A-"]', watch: false, approachTabs: 2, inputSel: '[data-median-a]', valid: '[1,2,3]', validN: 3 },
+  { id: 'first-missing-positive', studio: 'first-missing', countSel: '[data-cell-index]', watch: false, approachTabs: 2, inputSel: '[data-fmp-input]', valid: '[5,1,-2,3]', validN: 4 },
 ];
 
 async function checkStudio(page, spec) {
@@ -445,8 +445,8 @@ async function checkStudio(page, spec) {
     status: document.querySelector('[data-flagship-solutions] .badge[data-status]')?.getAttribute('data-status') ?? null,
     hasJudgeClaim: /Accepted|judge verdict: AC/i.test(document.body.innerText),
   }));
-  rec(route, 'solutions: invariant diff rows + real code + honest status',
-    sol.invariantRows >= 2 && sol.tabs === 2 && sol.optPanelLen > 200 && sol.status === 'verified_executed' && !sol.hasJudgeClaim,
+  rec(route, 'solutions: invariant diff rows + real code, no status badges, no judge claims',
+    sol.invariantRows >= 2 && sol.tabs === 2 && sol.optPanelLen > 200 && sol.status === null && !sol.hasJudgeClaim,
     JSON.stringify(sol));
   await page.click('[data-code-tab="1"]');
   const full = await page.evaluate(() => ({
@@ -530,7 +530,8 @@ for (const spec of STUDIO_ROUTES) {
   const { ctx, page, consoleErrors, pageErrors } = await newPage(1280, 720);
   try {
     await goto(page, '/problems');
-    const badges = await page.evaluate(() => document.querySelectorAll('.studio-badge').length);
+    const badges = await page.evaluate(() =>
+      [...document.querySelectorAll('.badge')].filter((t) => t.textContent.trim() === 'Interactive Studio').length);
     rec('/problems', 'exactly 3 Interactive Studio badges', badges === 3, `got ${badges}`);
     await genericChecks('/problems', page, consoleErrors, pageErrors);
   } catch (e) {
@@ -541,10 +542,10 @@ for (const spec of STUDIO_ROUTES) {
 {
   const { ctx, page, consoleErrors, pageErrors } = await newPage(390, 844);
   try {
-    await goto(page, '/problems/PROB-LC-0042/solutions');
-    await genericChecks('/problems/PROB-LC-0042/solutions @390×844', page, consoleErrors, pageErrors);
+    await goto(page, '/problems/trapping-rain-water/solutions');
+    await genericChecks('/problems/trapping-rain-water/solutions @390×844', page, consoleErrors, pageErrors);
   } catch (e) {
-    rec('/problems/PROB-LC-0042/solutions @390×844', 'run completed', false, String(e).slice(0, 300));
+    rec('/problems/trapping-rain-water/solutions @390×844', 'run completed', false, String(e).slice(0, 300));
   }
   await ctx.close();
 }

@@ -1,0 +1,67 @@
+---
+/**
+ * Book navigation: both pillars as numbered chapter trees, the current
+ * lesson highlighted. Collapsible chapters (<details>) so the mobile view
+ * stays a tidy drawer.
+ */
+import { PILLARS } from '../lib/book.mjs';
+
+interface Props {
+  pillar: 'data-structures' | 'algorithms';
+  currentSlug: string;
+}
+
+const { pillar, currentSlug } = Astro.props;
+const pillars = PILLARS as Array<{
+  id: string;
+  title: string;
+  chapters: Array<{ n: number; title: string; lessons: Array<{ slug: string; title: string }> }>;
+}>;
+const currentPillar = pillars.find((p) => p.id === pillar)!;
+---
+
+<nav class="book-sidebar" aria-label="Book contents">
+  <div class="book-sidebar-head">Contents</div>
+  {pillars.map((p) => {
+    const isCurrent = p.id === pillar;
+    return (
+      <section class={`book-pillar ${isCurrent ? 'is-current' : ''}`} aria-label={p.title}>
+        <a class="book-pillar-link" href={`/${p.id}`} aria-current={isCurrent ? 'true' : undefined}>
+          <span class="book-pillar-mark" aria-hidden="true">{p.id === 'data-structures' ? '▤' : '∑'}</span>
+          {p.title}
+        </a>
+        <ol class="book-chapters">
+          {p.chapters.map((ch) => {
+            const hasCurrent = isCurrent && ch.lessons.some((l) => l.slug === currentSlug);
+            return (
+              <li>
+                <details open={hasCurrent || undefined}>
+                  <summary>
+                    <span class="ch-num" aria-hidden="true">{ch.n}</span>
+                    {ch.title}
+                  </summary>
+                  <ol class="book-lessons">
+                    {ch.lessons.map((l) => {
+                      const isLesson = isCurrent && l.slug === currentSlug;
+                      return (
+                        <li>
+                          <a
+                            href={`/${p.id}/${ch.n}/${l.slug}`}
+                            aria-current={isLesson ? 'page' : undefined}
+                            class={isLesson ? 'is-current' : undefined}
+                          >
+                            {l.title}
+                          </a>
+                        </li>
+                      );
+                    })}
+                  </ol>
+                </details>
+              </li>
+            );
+          })}
+        </ol>
+      </section>
+    );
+  })}
+</nav>

@@ -27,19 +27,17 @@ const { pitfall, analogy, misconception } = Astro.props;
     </div>
   )}
 
-  <section class="misconception-card" data-misconception aria-label={`Misconception ${misconception.id}`}>
+  <section class="misconception-card" data-misconception aria-label="Misconception">
     <div class="mystery-head">
       <span class="meta">Misconception</span>
-      <code class="badge story-id">{misconception.id}</code>
     </div>
     <p class="misclaim"><strong>“{misconception.claim}”</strong></p>
     <p class="mitruth">{misconception.truth}</p>
   </section>
 
-  <section class="analogy-card" data-analogy aria-label={`Analogy ${analogy.id}`}>
+  <section class="analogy-card" data-analogy aria-label="Analogy">
     <div class="mystery-head">
       <span class="meta">Analogy breakpoint</span>
-      <code class="badge story-id">{analogy.id}</code>
       <span class="meta source-note">source: {analogy.source}</span>
     </div>
     <h3>{analogy.scenario}</h3>

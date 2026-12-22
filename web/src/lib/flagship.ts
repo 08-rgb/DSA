@@ -104,12 +104,12 @@ function unitPython(relPath: string): CodeTab {
   const md = readFileSync(join(BUNDLE, relPath), 'utf8');
   const m = md.match(/```python\n([\s\S]*?)^```$/m);
   const body = (m?.[1] ?? '').trim();
-  const header = body.split('\n').find((l) => l.includes('Evidence Tier')) ?? '# reviewed_unexecuted';
+  const header = body.split('\n').find((l) => l.includes('Evidence Tier')) ?? '';
   return {
     lang: 'Python',
     status: 'Reviewed Code',
     statusKey: 'reviewed_unexecuted',
-    note: header.replace(/^#\s*/, ''),
+    note: header.replace(/^#\s*/, '').replace(/Evidence Tier:[\s\S]*/, '').trim() || 'Worked example from the unit text',
     code: body,
   };
 }
@@ -196,7 +196,7 @@ export const FLAGSHIPS: Record<string, Flagship> = {
       relation: 'alternative_approach',
       nextTitle: 'Linked Lists (Singly, Doubly, Circular & Unrolled)',
       nextHref: '/topics/linked-lists',
-      futureDoor: 'Redis Quicklist (CASE-REDIS-QUICKLIST-001) later combines both worlds.',
+      futureDoor: 'Redis Quicklist later combines both worlds.',
     },
     ref: {
       complexity: [
@@ -248,7 +248,7 @@ export const FLAGSHIPS: Record<string, Flagship> = {
             'Φ(Dᵢ) = 2·sizeᵢ − capacityᵢ ≥ 0. No resize: actual cost 1, ΔΦ = 2 → amortized 3. Resize k → 2k: actual k+1, ΔΦ = 2 − k → amortized 3. Any constant α > 1 gives O(1) amortized with copy work ∝ 1/(α−1).',
         },
       ],
-      provenance: 'Maturity and evidence tier come straight from the registry record (DS-ARRAY-001).',
+      provenance: 'Where arrays are introduced — byte layout, growth and the amortised doubling argument.',
       frontier: 'Sparse/CSR layouts and swizzled (Morton-order) tiling push locality beyond plain row-major.',
     },
   },
@@ -263,7 +263,7 @@ export const FLAGSHIPS: Record<string, Flagship> = {
       body:
         'Same trunk, new trick: stop demanding physically adjacent sleeves. Place each photo in any free slot and write the location of the next photo on a sticky note attached to the current sleeve. Inserting now updates only two sticky notes — zero shifting — but every hop costs a real address chase.',
       previous:
-        'In Arrays (STORY-PHOTO-001) we shifted 5,000+ photos to insert 12 found 1998 prints. This chapter carries the same trunk forward: what if the binder never had to be contiguous?',
+        'In Arrays we shifted 5,000+ photos to insert 12 found 1998 prints. This chapter carries the same trunk forward: what if the binder never had to be contiguous?',
       gate: {
         question: 'Where do the 12 lost 1998 photos go — and what does that really cost?',
         options: [
@@ -364,7 +364,7 @@ export const FLAGSHIPS: Record<string, Flagship> = {
             'If the cycle has length C and stem length μ, first meeting sits at offset k with 2(μ+k) − (μ+k) ≡ 0 (mod C) → μ+k ≡ 0 (mod C). Resetting one pointer to head and advancing both by 1 collides exactly at the cycle entry.',
         },
       ],
-      provenance: 'Registry record DS-LINKED-LIST-001 carries maturity and evidence tier; the Redis case is verified_implementation against quicklist.c.',
+      provenance: 'Where linked lists are introduced — node layout, splice operations, and how Redis quicklist.c combines array speed with list flexibility.',
       frontier: 'Concurrency-safe list structures (lock-free Michael–Scott queue) live in the research frontier.',
     },
   },
@@ -480,7 +480,7 @@ export const FLAGSHIPS: Record<string, Flagship> = {
             'Compare f against n^{log_b a}: leaves dominate → Θ(n^{log_b a}); balanced → Θ(n^{log_b a} log^{k+1} n) when f = Θ(n^{log_b a} logᵏ n); root dominates under regularity → Θ(f(n)).',
         },
       ],
-      provenance: 'Registry record PARADIGM-RECURSION-001; the Tower of Hanoi is a classical puzzle (evidence_tier: classical_puzzle), not a historical claim about any person.',
+      provenance: 'The Tower of Hanoi is a classical puzzle, not a historical claim about any person.',
       frontier: 'Pairwise reduction and GPU work/span (AI-GPU-TREE-REDUCTION-001) carry recursion onto accelerators.',
     },
   },
@@ -599,7 +599,7 @@ export const FLAGSHIPS: Record<string, Flagship> = {
             'dp[x] = 1 + min_{c≤x} dp[x−c] with dp[0] = 0 references only strictly smaller amounts, so induction on x proves dp[x] equals the true minimum: every candidate last coin c reduces to a solved, optimal sub-answer.',
         },
       ],
-      provenance: 'Registry record PARADIGM-DP-001; Git Diff case is verified_implementation against xdiffi.c; coin story is evidence_tier educational_simplification.',
+      provenance: 'The Git Diff case is checked against xdiffi.c; the coin story is a teaching simplification.',
       frontier: 'Bellman value operators and contraction (AI-BELLMAN-OPERATOR-001) push recurrences into learning theory.',
     },
   },
@@ -712,8 +712,8 @@ export const FLAGSHIPS: Record<string, Flagship> = {
             'At each depth the query interval [ql, qr] intersects at most two nodes partially (they split further) while fully covered interior nodes are returned immediately — so total work is ≤ 4·log₂ n.',
         },
       ],
-      provenance: 'Registry record DS-TREE-SEGMENT-001; the100K ops/sec ticker is evidence_tier hypothetical (a workload shape, not a benchmark claim).',
-      frontier: 'Sparse tables, persistent segment trees and wavelet trees (DS-SPARSE-PERSIST-WAVELET-001) extend the hierarchy.',
+      provenance: 'Where segment trees are introduced — interval queries, lazy propagation, and the 100K ops/sec ticker as a workload shape, not a benchmark claim.',
+      frontier: 'Sparse tables, persistent segment trees and wavelet trees extend the hierarchy.',
     },
   },
 
@@ -778,7 +778,7 @@ export const FLAGSHIPS: Record<string, Flagship> = {
       relation: 'combination',
       nextTitle: 'FlashAttention: IO-Aware Exact Attention',
       nextHref: '/topics/flash-attention',
-      futureDoor: 'vLLM (CASE-VLLM-PAGEDATTN-001) pairs paged KV with exact kernels — both halves of the serving stack.',
+      futureDoor: 'vLLM pairs paged KV with exact kernels — both halves of the serving stack.',
     },
     ref: {
       complexity: [
@@ -824,10 +824,10 @@ export const FLAGSHIPS: Record<string, Flagship> = {
         {
           title: 'Why KV, not weights, dominates serving memory',
           body:
-            'Per token, decode must read every cached key and value vector once: cache bytes grow linearly with sequence length × batch, while weights are fixed. Beyond a few thousand tokens of batch context, KV state overtakes parameters — the documented motivation for the paged-KV decision (evidence_tier: documented_decision).',
+            'Per token, decode must read every cached key and value vector once: cache bytes grow linearly with sequence length × batch, while weights are fixed. Beyond a few thousand tokens of batch context, KV state overtakes parameters — the documented motivation for the paged-KV decision.',
         },
       ],
-      provenance: 'Registry record AI-LLM-PAGEDATTN-001 (code status verification_pending — labs and citations are honest about what is and is not executed).',
+      provenance: 'Paged attention as designed and implemented by vLLM — the lab runs the page-granular KV cache live in your browser.',
       frontier: 'Grouped attention and shared KV (AI-ATTN-GROUPS-001) and multi-query layouts cut the same bytes further.',
     },
   },

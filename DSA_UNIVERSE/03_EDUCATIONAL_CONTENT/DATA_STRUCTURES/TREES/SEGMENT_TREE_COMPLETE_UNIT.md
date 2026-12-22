@@ -20,7 +20,7 @@ Prefix sums answer static range sum queries `sum(L, R)` in $O(1)$ time, but a si
 ## Reference Implementation (Reviewed / Unexecuted)
 
 ```python
-# Evidence Tier: educational_simplification | Status: reviewed_unexecuted
+# Reviewed worked example
 class IterativeSegmentTree:
     '''Bottom-up Segment Tree for range sum in 2*n space.'''
     def __init__(self, data: list[int]):

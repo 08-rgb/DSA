@@ -20,13 +20,8 @@ const { title, description = 'DSA Universe — an unrestricted, curiosity-first 
 const fullTitle = title ? `${title} · DSA Universe` : 'DSA Universe — Never stop asking why.';
 const path = Astro.url.pathname;
 const nav = [
-  { href: '/explore', label: 'Explore' },
+  { href: '/data-structures', label: 'Data Structures' },
   { href: '/algorithms', label: 'Algorithms' },
-  { href: '/problems', label: 'Problems' },
-  { href: '/labs', label: 'Labs' },
-  { href: '/graph', label: 'Graph' },
-  { href: '/engineering', label: 'Engineering' },
-  { href: '/papers', label: 'Papers' },
 ];
 const isCurrent = (href: string) => path === href || path.startsWith(href + '/');
 ---
@@ -38,6 +33,9 @@ const isCurrent = (href: string) => path === href || path.startsWith(href + '/')
     <meta name="description" content={description} />
     <meta name="generator" content={Astro.generator} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" type="image/x-icon" />
+    <link rel="icon" href="/favicon-32.png" type="image/png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <title>{fullTitle}</title>
     <script is:inline>
       // Apply saved theme before first paint to avoid a flash.
@@ -74,16 +72,6 @@ const isCurrent = (href: string) => path === href || path.startsWith(href + '/')
           <div class="header-actions">
             <button
               type="button"
-              class="design-switch"
-              data-design-switch
-              aria-label="Design style: Hybrid. Switch to Playful"
-              title="Design: Hybrid — click for Playful"
-            >
-              <span aria-hidden="true">✦</span>
-              <span class="design-switch-name">Hybrid</span>
-            </button>
-            <button
-              type="button"
               class="search-button"
               aria-label="Search ⌘K — Search DSA Universe"
               onclick="document.dispatchEvent(new CustomEvent('dsa:open-search'))"
@@ -104,39 +92,33 @@ const isCurrent = (href: string) => path === href || path.startsWith(href + '/')
           <div>
             <h2>DSA Universe</h2>
             <p>
-              A curiosity-first encyclopedia and scientific lab. {counts.topics} canonical topics,
-              {counts.sources} verified primary sources, {counts.problems} worked problems —
-              every claim carries its evidence tier.
+              A two-pillar book: {counts.topics} topics woven into numbered chapters
+              and focused lessons, with {counts.problems} worked problems and
+              interactive labs along the way.
             </p>
             <p><em>Never stop asking why.</em></p>
           </div>
           <div>
-            <h2>Encyclopedia</h2>
+            <h2>The books</h2>
             <ul>
-              <li><a href="/explore">Topic explorer</a></li>
-              <li><a href="/algorithms">Algorithm catalog</a></li>
-              <li><a href="/structures">Structures matrix</a></li>
-              <li><a href="/math">Math knowledge base</a></li>
-              <li><a href="/graph">Knowledge graph</a></li>
+              <li><a href="/data-structures">Data Structures</a></li>
+              <li><a href="/algorithms">Algorithms</a></li>
+              <li><a href="/">Cover</a></li>
             </ul>
           </div>
           <div>
             <h2>Practice & labs</h2>
             <ul>
-              <li><a href="/problems">Problem encyclopedia</a></li>
-              <li><a href="/labs">Interactive laboratories</a></li>
-              <li><a href="/paths">Learning paths</a></li>
-              <li><a href="/collections">Personal collections</a></li>
+              <li><a href="/problems">Worked problems</a></li>
+              <li><a href="/cases">Case studies</a></li>
+              <li><a href="/labs">Interactive labs</a></li>
             </ul>
           </div>
           <div>
-            <h2>Research</h2>
+            <h2>Tools</h2>
             <ul>
-              <li><a href="/papers">Research library</a></li>
-              <li><a href="/engineering">Engineering museum</a></li>
-              <li><a href="/timeline">Historical timeline</a></li>
-              <li><a href="/frontier">Research frontier</a></li>
-              <li><a href="/source/README.md">Source archive</a></li>
+              <li><a href="/search">Search</a></li>
+              <li><a href="/graph">Topic graph</a></li>
             </ul>
           </div>
         </div>
@@ -148,11 +130,11 @@ const isCurrent = (href: string) => path === href || path.startsWith(href + '/')
       <a href="/" aria-current={path === '/' ? 'page' : undefined}>
         <span aria-hidden="true">⌂</span>Home
       </a>
-      <a href="/explore" aria-current={isCurrent('/explore') ? 'page' : undefined}>
-        <span aria-hidden="true">◎</span>Explore
+      <a href="/data-structures" aria-current={isCurrent('/data-structures') ? 'page' : undefined}>
+        <span aria-hidden="true">▤</span>Structures
       </a>
-      <a href="/labs" aria-current={isCurrent('/labs') ? 'page' : undefined}>
-        <span aria-hidden="true">⚗</span>Labs
+      <a href="/algorithms" aria-current={isCurrent('/algorithms') ? 'page' : undefined}>
+        <span aria-hidden="true">∑</span>Algorithms
       </a>
       <button
         type="button"
@@ -185,11 +167,11 @@ const isCurrent = (href: string) => path === href || path.startsWith(href + '/')
           <a href={n.href} aria-current={isCurrent(n.href) ? 'page' : undefined}>{n.label}</a>
         ))}
         <span class="drawer-divider" aria-hidden="true"></span>
-        <a href="/structures" aria-current={isCurrent('/structures') ? 'page' : undefined}>Structures</a>
-        <a href="/math" aria-current={isCurrent('/math') ? 'page' : undefined}>Math</a>
-        <a href="/paths" aria-current={isCurrent('/paths') ? 'page' : undefined}>Learning paths</a>
-        <a href="/timeline" aria-current={isCurrent('/timeline') ? 'page' : undefined}>Timeline</a>
-        <a href="/people" aria-current={isCurrent('/people') ? 'page' : undefined}>People</a>
+        <a href="/problems" aria-current={isCurrent('/problems') ? 'page' : undefined}>Worked problems</a>
+        <a href="/cases" aria-current={isCurrent('/cases') ? 'page' : undefined}>Case studies</a>
+        <a href="/labs" aria-current={isCurrent('/labs') ? 'page' : undefined}>Interactive labs</a>
+        <a href="/graph" aria-current={isCurrent('/graph') ? 'page' : undefined}>Topic graph</a>
+        <a href="/search" aria-current={isCurrent('/search') ? 'page' : undefined}>Search</a>
       </nav>
       <div class="drawer-actions">
         <button
@@ -205,33 +187,6 @@ const isCurrent = (href: string) => path === href || path.startsWith(href + '/')
 
     <CommandPalette client:load />
     <script is:inline>
-      /* Design-mode switcher: one top button cycles Hybrid → Playful → Sleek. */
-      (function () {
-        var order = ['hybrid', 'playful', 'sleek'];
-        var names = { hybrid: 'Hybrid', playful: 'Playful', sleek: 'Sleek' };
-        var btn = document.querySelector('[data-design-switch]');
-        if (!btn) return;
-        function current() {
-          var d = document.documentElement.dataset.design;
-          return order.indexOf(d) >= 0 ? d : 'hybrid';
-        }
-        function paint() {
-          var c = current();
-          var n = order[(order.indexOf(c) + 1) % order.length];
-          btn.setAttribute('aria-label', 'Design style: ' + names[c] + '. Switch to ' + names[n]);
-          btn.title = 'Design: ' + names[c] + ' — click for ' + names[n];
-          var label = btn.querySelector('.design-switch-name');
-          if (label) label.textContent = names[c];
-        }
-        btn.addEventListener('click', function () {
-          var next = order[(order.indexOf(current()) + 1) % order.length];
-          document.documentElement.dataset.design = next;
-          try { localStorage.setItem('dsa-design', next); } catch (e) { /* private mode */ }
-          paint();
-        });
-        paint();
-      })();
-
       /* Wide inline equations scroll in their own box — mark ONLY those
          focusable so keyboard users can scroll them (WCAG 2.1.1) without
          tab-stopping every formula that already fits. */

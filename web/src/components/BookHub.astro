@@ -1,0 +1,62 @@
+---
+/**
+ * Book hub: the numbered chapter index for one pillar — the landing page
+ * of each book (also reachable from the cover and the nav).
+ */
+import BaseLayout from '../layouts/BaseLayout.astro';
+// @ts-ignore — plain JS manifest shared with astro.config.mjs
+import { PILLARS, LESSONS } from '../lib/book.mjs';
+
+interface Props {
+  pillar: 'data-structures' | 'algorithms';
+}
+
+const { pillar } = Astro.props;
+const p = (PILLARS as Array<Record<string, any>>).find((x) => x.id === pillar)!;
+const isDS = pillar === 'data-structures';
+const description = isDS
+  ? 'The Data Structures book: eight chapters, from foundations and arrays to graphs and specialized structures — read in order or jump anywhere.'
+  : 'The Algorithms book: eight chapters, from asymptotic thinking and divide-and-conquer to graph algorithms and applied topics — read in order or jump anywhere.';
+---
+
+<BaseLayout title={p.title} description={description}>
+  <header class="page-head book-hub-head">
+    <p class="eyebrow">The book</p>
+    <h1>{p.title}</h1>
+    <p class="lede">
+      {isDS
+        ? 'Eight chapters that build from first principles: how memory is laid out, how structures store things, and how systems use them at scale.'
+        : 'Eight chapters that build from first principles: how to analyse algorithms, shape them with the classic paradigms, and apply them to graphs, strings and real systems.'}
+      Each lesson stands alone — or read straight through.
+    </p>
+  </header>
+
+  <div class="book-hub">
+    {p.chapters.map((ch: any) => (
+      <section class="book-hub-chapter" id={String(ch.n)} aria-labelledby={`ch-${ch.n}`}>
+        <h2 id={`ch-${ch.n}`}>
+          <span class="ch-num" aria-hidden="true">{ch.n}</span>
+          {ch.title}
+        </h2>
+        <ol class="book-hub-lessons">
+          {ch.lessons.map((l: any) => (
+            <li>
+              <a href={`/${pillar}/${ch.n}/${l.slug}`}>{l.title}</a>
+            </li>
+          ))}
+        </ol>
+      </section>
+    ))}
+  </div>
+
+  <aside class="panel book-hub-aside" aria-label="More ways to read">
+    <h2>More ways to read</h2>
+    <ul class="lesson-linklist">
+      <li><a href="/labs">Interactive labs — poke the ideas, not just read them</a></li>
+      <li><a href="/problems">Worked problems with ordered solution approaches</a></li>
+      <li><a href="/cases">Case studies from Linux, Redis, PostgreSQL and compilers</a></li>
+      <li><a href="/graph">Topic graph — see how ideas connect</a></li>
+      <li><a href="/search">Search everything</a></li>
+    </ul>
+  </aside>
+</BaseLayout>

@@ -1,6 +1,5 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import Badges from '../../components/Badges.astro';
 import BookmarkButton from '../../components/ui/BookmarkButton';
 import HintLadder from '../../components/ui/HintLadder';
 import RainWaterStudio from '../../components/studios/RainWaterStudio';
@@ -9,158 +8,185 @@ import FirstMissingPositiveStudio from '../../components/studios/FirstMissingPos
 import { R, lookup, sourcesFor } from '../../lib/registry';
 import { FLAGSHIP_PROBLEMS } from '../../lib/studios';
 import { getDoc } from '../../lib/docs';
+import { cleanTitleSlug } from '../../lib/routes';
+// @ts-ignore — plain JS manifest shared with astro.config.mjs
+import { topicLessonMap, algLessonMap } from '../../lib/book.mjs';
 import type { ProblemRecord } from '../../lib/types';
 
 export function getStaticPaths() {
-  return R.problems.map((p) => ({ params: { id: p.id }, props: { problem: p } }));
+  return [
+    ...R.problems.map((p) => ({ params: { id: cleanTitleSlug(p.title) }, props: { problem: p } })),
+    // Legacy PROB-… URLs fold to the clean slug.
+    ...R.problems.map((p) => ({
+      params: { id: p.id },
+      props: { redirectTo: `/problems/${cleanTitleSlug(p.title)}` },
+    })),
+  ];
 }
 
-const { problem } = Astro.props as { problem: ProblemRecord };
-const axes = Object.entries(problem.difficulty_axes ?? {});
-const topicEntries = (problem.topics ?? []).map((t) => lookup(t)).filter(Boolean);
-const sources = sourcesFor(problem.source_ids ?? []);
-const statementDoc = problem.file ? getDoc(problem.file) : null;
-const solutionDoc = problem.solution_path ? getDoc(problem.solution_path) : null;
-const verified = problem.code_verification_status === 'verified_executed';
-const verdict = problem.external_judge_verdict ?? problem.judge_status ?? 'registry_record';
-const url = problem.url ?? (problem.platform === 'LeetCode' && problem.platform_id ? `https://leetcode.com/problems/${problem.platform_id}/` : null);
-const flagship = FLAGSHIP_PROBLEMS[problem.id];
+const { problem, redirectTo } = Astro.props as { problem?: ProblemRecord; redirectTo?: string };
+
+// Legacy id URL → minimal refresh document (rendered in the template below).
+const redirectHtml = redirectTo
+  ? `<!doctype html><html lang="en"><head><meta charset="utf-8">`
+    + `<title>Redirecting…</title><meta name="robots" content="noindex">`
+    + `<meta http-equiv="refresh" content="0;url=${redirectTo}">`
+    + `<link rel="canonical" href="${redirectTo}"></head>`
+    + `<body><a href="${redirectTo}">Continue to the problem →</a></body></html>`
+  : null;
+
+const axes = Object.entries(problem?.difficulty_axes ?? {});
+const topicEntries = (problem?.topics ?? []).map((t) => lookup(t)).filter(Boolean);
+const sources = sourcesFor(problem?.source_ids ?? []);
+const statementDoc = problem?.file ? getDoc(problem.file) : null;
+const solutionDoc = problem?.solution_path ? getDoc(problem.solution_path) : null;
+const url = problem?.url ?? (problem?.platform === 'LeetCode' && problem.platform_id ? `https://leetcode.com/problems/${problem.platform_id}/` : null);
+const flagship = problem ? FLAGSHIP_PROBLEMS[problem.id] : undefined;
+
+function entryUrl(entry: { kind: string; slug: string; title: string } | undefined): string | null {
+  if (!entry) return null;
+  if (entry.kind === 'topic') return (topicLessonMap() as Map<string, string>).get(entry.slug) ?? null;
+  if (entry.kind === 'algorithm') return (algLessonMap() as Map<string, string>).get(entry.slug) ?? null;
+  if (entry.kind === 'problem') return `/problems/${cleanTitleSlug(entry.title)}`;
+  if (entry.kind === 'case') return `/cases/${cleanTitleSlug(entry.title)}`;
+  return null;
+}
 ---
 
-<BaseLayout title={problem.title} description={`${problem.title} — ${problem.platform ?? 'DSA Universe'} problem with progressive hint ladder and honest verification badges.`}>
-  <nav class="breadcrumbs" aria-label="Breadcrumb">
-    <a href="/">Home</a><span class="sep">/</span>
-    <a href="/problems">Problems</a><span class="sep">/</span>
-    <span aria-current="page">{problem.id}</span>
-  </nav>
+{redirectHtml ? (
+  <Fragment set:html={redirectHtml} />
+) : (
+  <BaseLayout title={problem.title} description={`${problem.title} — ${problem.platform ?? 'DSA Universe'} problem with a progressive hint ladder, ordered solution approaches and an interactive studio.`}>
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="/">Home</a><span class="sep">/</span>
+      <a href="/problems">Problems</a><span class="sep">/</span>
+      <span aria-current="page">{problem.title}</span>
+    </nav>
 
-  <header class="page-head">
-    <p class="eyebrow">{problem.platform ?? problem.source_platform ?? 'Original challenge'}{problem.platform_id ? ` · #${problem.platform_id}` : ''}</p>
-    <h1>{problem.title}</h1>
-    <div style="display:flex;gap:.5rem;flex-wrap:wrap;align-items:center;margin-top:.5rem">
-      <code class="badge">{problem.id}</code>
-      <Badges
-        verification={problem.code_verification_status ?? 'not_applicable'}
-        extra={[
-          { text: `judge: ${verdict.replaceAll('_', ' ')}`, cls: verdict.includes('unverified') ? 'warn' : 'ok', title: 'External judge verdict — this package never fabricates AC verdicts' },
-        ]}
-      />
-      <BookmarkButton client:load route={`/problems/${problem.id}`} title={problem.title} kind="problem" />
-      {url && <a class="chip" href={url} rel="noopener" target="_blank">Open problem ↗</a>}
-      <a class="chip" href={`/problems/${problem.id}/solutions`}>Compare solutions →</a>
-    </div>
-  </header>
+    <header class="page-head">
+      <p class="eyebrow">{problem.platform ?? problem.source_platform ?? 'Original challenge'}{problem.platform_id ? ` · #${problem.platform_id}` : ''}</p>
+      <h1>{problem.title}</h1>
+      <div style="display:flex;gap:.5rem;flex-wrap:wrap;align-items:center;margin-top:.5rem">
+        <BookmarkButton client:load route={`/problems/${cleanTitleSlug(problem.title)}`} title={problem.title} kind="problem" />
+        {url && <a class="chip" href={url} rel="noopener" target="_blank">Open problem ↗</a>}
+        <a class="chip" href={`/problems/${cleanTitleSlug(problem.title)}/solutions`}>Compare solutions →</a>
+      </div>
+    </header>
 
-  <div class="rail">
-    <div>
-      {flagship && (
-        <section class="panel studio-section" aria-label="Interactive studio">
-          <div class="section-title" style="margin-top:0">
-            <h2>Interactive studio</h2>
-            <span class="badge accent" title="Playable step-through canvas on this page">Interactive Studio</span>
-          </div>
-          <p class="studio-summary">
-            {flagship.summary}
-            {url && (
-              <> <a href={url} rel="noopener" target="_blank">Read the canonical statement ↗</a></>
-            )}
-            <span class="meta"> (original paraphrase — this page never copies platform text.)</span>
-          </p>
-          {flagship.engine === 'rainWater' && (
-            <RainWaterStudio client:visible approaches={problem.solution_approaches ?? []} />
-          )}
-          {flagship.engine === 'median' && (
-            <MedianStudio client:visible approaches={problem.solution_approaches ?? []} />
-          )}
-          {flagship.engine === 'firstMissing' && (
-            <FirstMissingPositiveStudio client:visible approaches={problem.solution_approaches ?? []} />
-          )}
-        </section>
-      )}
-
-      <section class="panel" aria-label="Independent challenge">
-        <h2>Independent challenge mode</h2>
-        <p class="meta" style="color:var(--ink-secondary);font-size:.92rem;margin:.2rem 0 .8rem">
-          Work the problem yourself first — reveal approaches one tier at a time. Nothing
-          auto-reveals the full solution.
-        </p>
-        <HintLadder client:visible approaches={problem.solution_approaches ?? []} problemId={problem.id} />
-      </section>
-
-      {problem.test_case && (
-        <div class="callout ok" style="margin-top:1.4rem">
-          <h3>verified_executed</h3>
-          <p class="meta" style="margin:.3rem 0 0">
-            Backed by local test <code>{problem.test_case}</code> in the V10 verification harness
-            (<code>web/../DSA_UNIVERSE/12_QUALITY_AND_VERIFICATION/code_verification/</code>, 77/77 passing).
-            {' '}<a href={`/source/12_QUALITY_AND_VERIFICATION/code_verification/test_v7_to_v10_expansion.py`}>Read the test →</a>
-          </p>
-        </div>
-      )}
-
-      {statementDoc && (
-        <section style="margin-top:2rem">
-          <div class="section-title" style="margin-top:0"><h2>Statement & worked solution (source document)</h2></div>
-          <article class="doc">
-            {statementDoc.sections.slice(0, 10).map((sec) => (
-              <section id={sec.id ?? undefined} class={`sec-${sec.kind}`} set:html={sec.html} />
-            ))}
-          </article>
-          <p class="meta" style="color:var(--ink-secondary)">
-            Rendered from <a href={`/source/${problem.file}`}>{problem.file}</a> — the shared
-            worked-problems compendium for this package version.
-          </p>
-        </section>
-      )}
-      {!statementDoc && solutionDoc && (
-        <p class="meta" style="color:var(--ink-secondary)">
-          Full worked solution lives in <a href={`/source/${problem.solution_path}`}>{solutionDoc.title}</a>.
-        </p>
-      )}
-      {!statementDoc && !solutionDoc && (
-        <div class="callout">
-          <p class="meta" style="margin:0">
-            Registry-level record: the canonical statement lives on the linked platform; this
-            package preserves the mapping, difficulty axes and ordered approach ladder without
-            copying content it does not own.
-          </p>
-        </div>
-      )}
-    </div>
-
-    <aside>
-      <section class="panel" aria-label="Difficulty axes">
-        <h2>Difficulty axes</h2>
-        <div class="axes">
-          {axes.map(([k, v]) => (
-            <div class="row">
-              <span>{k}</span>
-              <span class="bar"><i style={`width:${(v / 5) * 100}%`}></i></span>
-              <span class="badge accent">{v}/5</span>
+    <div class="rail">
+      <div>
+        {flagship && (
+          <section class="panel studio-section" aria-label="Interactive studio">
+            <div class="section-title" style="margin-top:0">
+              <h2>Interactive studio</h2>
             </div>
-          ))}
-        </div>
-      </section>
+            <p class="studio-summary">
+              {flagship.summary}
+              {url && (
+                <> <a href={url} rel="noopener" target="_blank">Read the canonical statement ↗</a></>
+              )}
+              <span class="meta"> (original paraphrase — this page never copies platform text.)</span>
+            </p>
+            {flagship.engine === 'rainWater' && (
+              <RainWaterStudio client:visible approaches={problem.solution_approaches ?? []} />
+            )}
+            {flagship.engine === 'median' && (
+              <MedianStudio client:visible approaches={problem.solution_approaches ?? []} />
+            )}
+            {flagship.engine === 'firstMissing' && (
+              <FirstMissingPositiveStudio client:visible approaches={problem.solution_approaches ?? []} />
+            )}
+          </section>
+        )}
 
-      {topicEntries.length > 0 && (
-        <section class="panel">
-          <h2>Canonical topics</h2>
-          <div style="display:flex;flex-wrap:wrap;gap:.4rem">
-            {topicEntries.map((t) => <a class="chip" href={t!.route}>{t!.title}</a>)}
+        <section class="panel" aria-label="Independent challenge">
+          <h2>Independent challenge mode</h2>
+          <p class="meta" style="color:var(--ink-secondary);font-size:.92rem;margin:.2rem 0 .8rem">
+            Work the problem yourself first — reveal approaches one tier at a time. Nothing
+            auto-reveals the full solution.
+          </p>
+          <HintLadder client:visible approaches={problem.solution_approaches ?? []} problemSlug={cleanTitleSlug(problem.title)} />
+        </section>
+
+        {problem.test_case && (
+          <div class="callout ok" style="margin-top:1.4rem">
+            <h3>Worked and executed locally</h3>
+            <p class="meta" style="margin:.3rem 0 0">
+              This problem ships with a local test (<code>{problem.test_case}</code>) that runs
+              in the repository's verification harness — the solution shown here is executed,
+              not just reviewed.
+            </p>
+          </div>
+        )}
+
+        {statementDoc && (
+          <section style="margin-top:2rem">
+            <div class="section-title" style="margin-top:0"><h2>Statement & worked solution</h2></div>
+            <article class="doc">
+              {statementDoc.sections.slice(0, 10).map((sec) => (
+                <section id={sec.id ?? undefined} class={`sec-${sec.kind}`} set:html={sec.html} />
+              ))}
+            </article>
+          </section>
+        )}
+        {!statementDoc && solutionDoc && (
+          <p class="meta" style="color:var(--ink-secondary)">
+            The full worked solution is included with this problem's approaches below and on the
+            solutions page.
+          </p>
+        )}
+        {!statementDoc && !solutionDoc && (
+          <div class="callout">
+            <p class="meta" style="margin:0">
+              The canonical statement lives on the linked platform; this page preserves the
+              mapping, difficulty axes and ordered approach ladder without copying content it
+              does not own.
+            </p>
+          </div>
+        )}
+      </div>
+
+      <aside>
+        <section class="panel" aria-label="Difficulty axes">
+          <h2>Difficulty axes</h2>
+          <div class="axes">
+            {axes.map(([k, v]) => (
+              <div class="row">
+                <span>{k}</span>
+                <span class="bar"><i style={`width:${(v / 5) * 100}%`}></i></span>
+                <span class="badge accent">{v}/5</span>
+              </div>
+            ))}
           </div>
         </section>
-      )}
 
-      {sources.length > 0 && (
-        <section class="panel">
-          <h2>Sources</h2>
-          <ul style="list-style:none;margin:0;padding:0;font-size:.85rem">
-            {sources.map((s) => (
-              <li style="margin:.4rem 0">{s.url ? <a href={s.url} rel="noopener" target="_blank">{s.title}</a> : s.title}</li>
-            ))}
-          </ul>
-        </section>
-      )}
-    </aside>
-  </div>
-</BaseLayout>
+        {topicEntries.length > 0 && (
+          <section class="panel">
+            <h2>Where this lives in the book</h2>
+            <div style="display:flex;flex-wrap:wrap;gap:.4rem">
+              {topicEntries.map((t) => {
+                const href = entryUrl(t!);
+                return href ? <a class="chip" href={href}>{t!.title}</a> : <span class="chip">{t!.title}</span>;
+              })}
+            </div>
+          </section>
+        )}
+
+        {sources.length > 0 && (
+          <section class="panel">
+            <h2>Further Reading</h2>
+            <ul style="list-style:none;margin:0;padding:0;font-size:.85rem">
+              {sources.map((s) => (
+                <li style="margin:.4rem 0">
+                  {s.url ? <a href={s.url} rel="noopener" target="_blank">{s.title}</a> : s.title}
+                  {s.author || s.year ? <span class="meta"> — {s.author ?? ''}{s.author && s.year ? ', ' : ''}{s.year ?? ''}</span> : null}
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+      </aside>
+    </div>
+  </BaseLayout>
+
+)}

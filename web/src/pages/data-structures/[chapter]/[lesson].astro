@@ -1,0 +1,19 @@
+---
+import BookLesson from '../../../components/BookLesson.astro';
+// @ts-ignore — plain JS manifest shared with astro.config.mjs
+import { PILLARS } from '../../../lib/book.mjs';
+
+export function getStaticPaths() {
+  const pillar = (PILLARS as Array<Record<string, any>>).find((p) => p.id === 'data-structures')!;
+  return pillar.chapters.flatMap((ch: any) =>
+    ch.lessons.map((l: any) => ({
+      params: { chapter: String(ch.n), lesson: l.slug },
+      props: { lesson: { ...l, chapterN: ch.n, pillar: 'data-structures' } },
+    }))
+  );
+}
+
+const { lesson } = Astro.props;
+---
+
+<BookLesson lesson={lesson} />

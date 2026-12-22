@@ -24,7 +24,7 @@ Binary search does not require an array at all — only a **monotonic boolean pr
 
 ### 4. Reference Implementation (Reviewed / Unexecuted)
 ```python
-# Evidence Tier: educational_simplification | Status: reviewed_unexecuted
+# Reviewed worked example
 def lower_bound(arr: list[int], target: int) -> int:
     '''Returns smallest index i in [0, len(arr)] with arr[i] >= target.'''
     lo, hi = 0, len(arr)  # half-open [lo, hi)

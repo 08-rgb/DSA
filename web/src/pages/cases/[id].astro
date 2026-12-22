@@ -3,16 +3,32 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import DocArticle from '../../components/DocArticle.astro';
 import Toc from '../../components/Toc.astro';
 import { R, sourceById } from '../../lib/registry';
-import { humanStatus } from '../../lib/status';
 import { getDoc } from '../../lib/docs';
+import { cleanTitleSlug } from '../../lib/routes';
 import type { CaseRecord } from '../../lib/types';
 
 export function getStaticPaths() {
-  return R.cases.map((c) => ({ params: { id: c.id }, props: { caseRec: c } }));
+  return [
+    ...R.cases.map((c) => ({ params: { id: cleanTitleSlug(c.title) }, props: { caseRec: c } })),
+    // Legacy CASE-… URLs fold to the clean slug.
+    ...R.cases.map((c) => ({
+      params: { id: c.id },
+      props: { redirectTo: `/cases/${cleanTitleSlug(c.title)}` },
+    })),
+  ];
 }
 
-const { caseRec } = Astro.props as { caseRec: CaseRecord };
-const doc = getDoc(caseRec.content_path);
+const { caseRec, redirectTo } = Astro.props as { caseRec?: CaseRecord; redirectTo?: string };
+
+const redirectHtml = redirectTo
+  ? `<!doctype html><html lang="en"><head><meta charset="utf-8">`
+    + `<title>Redirecting…</title><meta name="robots" content="noindex">`
+    + `<meta http-equiv="refresh" content="0;url=${redirectTo}">`
+    + `<link rel="canonical" href="${redirectTo}"></head>`
+    + `<body><a href="${redirectTo}">Continue to the case study →</a></body></html>`
+  : null;
+
+const doc = caseRec ? getDoc(caseRec.content_path) : null;
 
 /** Registry titles carry literal `backticks` — render them as <code> (escape first). */
 const mdCode = (t: string) =>
@@ -21,15 +37,44 @@ const mdCode = (t: string) =>
     .replace(/</g, '&lt;')
     .replace(/>/g, '&gt;')
     .replace(/`([^`]+)`/g, '<code>$1</code>');
+const plainTitle = (caseRec?.title ?? '').replace(/`[^`]*`/g, '');
 
-// The compendium is a numbered list of one-line dossiers. Extract ONLY this
-// case's <li> so the route renders the requested dossier instead of the whole
-// master list. Falls back to the full document if extraction ever misses.
+// The compendium is a list of one-line dossiers (bullet lists in some files,
+// evidence tables in others). Extract ONLY this case's row so the route shows
+// the requested dossier — no boilerplate intro, and every URL in the text
+// becomes a clean link (a trailing sentence period never enters the href).
 const rawHtml = doc ? doc.sections.map((s) => s.html).join('\n') : '';
-const introHtml = (rawHtml.match(/<p>[\s\S]*?<\/p>/) ?? [''])[0];
 const liBodies = rawHtml.split(/<li>/).slice(1).map((c) => c.split('</li>')[0] ?? c);
-const hit = liBodies.find((b) => b.includes(caseRec.id)) ?? '';
-const dossierHtml = hit ? `${introHtml}<ol><li>${hit}</li></ol>` : rawHtml;
+const trBodies = rawHtml.split(/<tr>/).slice(1).map((c) => c.split('</tr>')[0] ?? c);
+const candidates = [...liBodies, ...trBodies];
+const norm = (t: string) => t.toLowerCase().replace(/[^a-z0-9]/g, '');
+// Score each candidate by how many distinctive title words (≥5 letters) it
+// contains; the id always wins outright.
+function pickDossier(): string {
+  if (!caseRec) return '';
+  const idHit = candidates.find((b) => b.includes(caseRec.id));
+  if (idHit) return idHit;
+  const words = [...new Set(plainTitle.toLowerCase().match(/[a-z]{5,}/g) ?? [])];
+  let best = '';
+  let bestScore = 0;
+  for (const b of candidates) {
+    const nb = norm(b);
+    const score = words.filter((w) => nb.includes(w)).length;
+    if (score > bestScore) { bestScore = score; best = b; }
+  }
+  return bestScore > 0 ? best : '';
+}
+const hit = pickDossier();
+const linkify = (t: string) =>
+  t
+    .replace(/https?:\/\/[^\s<"'()]+/g, (u) => {
+      const clean = u.replace(/[.,;:]+$/, '');
+      return `<a href="${clean}" rel="noopener" target="_blank">${clean}</a>${u.slice(clean.length)}`;
+    })
+    .replaceAll('verified_implementation', 'verified against the real system')
+    .replaceAll('educational_simplification', 'teaching simplification')
+    .replaceAll('documented_decision', 'documented decision');
+const dossierHtml = hit ? `<ol><li>${linkify(hit)}</li></ol>` : rawHtml;
 
 const slicedDoc = doc
   ? {
@@ -39,82 +84,87 @@ const slicedDoc = doc
     }
   : doc;
 
-// Sidebar sources: registry source_ids plus every URL literally present in the
+// Further reading: registry source_ids plus every URL literally present in the
 // dossier text (the compendium cites its primary sources inline).
-const idSources = (caseRec.source_ids ?? []).map((s) => sourceById(s)).filter(Boolean);
-const extractedUrls = [...new Set(hit.match(/https?:\/\/[^\s<)"']+/g) ?? [])];
-const idUrls = new Set(idSources.map((s) => s!.url).filter(Boolean));
+const idSources = (caseRec?.source_ids ?? []).map((s) => sourceById(s)).filter(Boolean);
+// Strip trailing sentence punctuation — the compendium writes URLs inline as
+// “(https://…/quicklist.c).” and a trailing period must never enter the href.
+const extractedUrls = [...new Set(
+  (hit.match(/https?:\/\/[^\s<)"']+/g) ?? []).map((u) => u.replace(/[.,;:]+$/, ''))
+)];
+const idUrls = new Set(idSources.map((s) => s!.url).filter((u): u is string => Boolean(u && /^https?:\/\//.test(u))));
 const extraUrls = extractedUrls.filter((u) => !idUrls.has(u));
-const sourceCount = idSources.length + extraUrls.length;
 
-// Prev / next dossier — both directions return to the /engineering index.
-const idx = R.cases.findIndex((c) => c.id === caseRec.id);
+// Prev / next dossier.
+const idx = R.cases.findIndex((c) => c.id === caseRec?.id);
 const prev = idx > 0 ? R.cases[idx - 1]! : null;
 const next = idx >= 0 && idx < R.cases.length - 1 ? R.cases[idx + 1]! : null;
+const prevHref = prev ? `/cases/${cleanTitleSlug(prev.title)}` : null;
+const nextHref = next ? `/cases/${cleanTitleSlug(next.title)}` : null;
+const prevLabel = prev ? prev.title.replace(/`[^`]*`/g, '') : '';
+const nextLabel = next ? next.title.replace(/`[^`]*`/g, '') : '';
 ---
 
-<BaseLayout title={mdCode(caseRec.title).replace(/<[^>]+>/g, '')} description={`Engineering case: ${caseRec.title.replace(/`[^`]*`/g, '')} — evidence tier ${caseRec.evidence_status}.`}>
-  <nav class="breadcrumbs" aria-label="Breadcrumb">
-    <a href="/">Home</a><span class="sep">/</span>
-    <a href="/engineering">Engineering</a><span class="sep">/</span>
-    <span aria-current="page">{caseRec.id}</span>
-  </nav>
+{redirectHtml ? (
+  <Fragment set:html={redirectHtml} />
+) : (
+  <BaseLayout title={plainTitle} description={`${plainTitle} — a real-world engineering case study from the DSA Universe encyclopedia.`}>
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="/">Home</a><span class="sep">/</span>
+      <a href="/cases">Case studies</a><span class="sep">/</span>
+      <span aria-current="page">{plainTitle}</span>
+    </nav>
 
-  <header class="page-head">
-    <p class="eyebrow">Engineering case · {humanStatus(caseRec.evidence_status)}</p>
-    <h1 set:html={mdCode(caseRec.title)} />
-    <div style="display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.5rem">
-      <code class="badge">{caseRec.id}</code>
-      <span class="badge ok" title={`Evidence tier — canonical: ${caseRec.evidence_status}`} data-status={caseRec.evidence_status}>{humanStatus(caseRec.evidence_status)}</span>
-      {idSources.map((s) => (
-        s!.url
-          ? <a class="chip" href={s!.url} rel="noopener" target="_blank">Primary source ↗</a>
-          : <span class="chip" style="cursor:default">{s!.title}</span>
-      ))}
-      {extraUrls.map((u) => (
-        <a class="chip" href={u} rel="noopener" target="_blank">Primary source ↗</a>
-      ))}
-    </div>
-  </header>
+    <header class="page-head">
+      <p class="eyebrow">Case study</p>
+      <h1 set:html={mdCode(caseRec.title)} />
+      <div style="display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.5rem">
+        {idSources.map((s) => (
+          s!.url && /^https?:\/\//.test(s!.url)
+            ? <a class="chip" href={s!.url} rel="noopener" target="_blank">Primary source ↗</a>
+            : <span class="chip" style="cursor:default">{s!.title}</span>
+        ))}
+        {extraUrls.map((u) => (
+          <a class="chip" href={u} rel="noopener" target="_blank">Primary source ↗</a>
+        ))}
+      </div>
+    </header>
 
-  <div class="rail">
-    <div>
-      {slicedDoc ? <DocArticle doc={slicedDoc} /> : <div class="callout warn">Content file missing.</div>}
-    </div>
-    <aside>
-      {slicedDoc && slicedDoc.headings.length > 0 && <Toc headings={slicedDoc.headings} title="Case contents" />}
-      <section class="panel">
-        <h2>Case facts</h2>
-        <dl class="fact-list">
-          <dt>Evidence</dt><dd>{caseRec.evidence_status}</dd>
-          <dt>Sources</dt><dd>{sourceCount}</dd>
-          <dt>Document</dt><dd><a href={`/source/${caseRec.content_path}`}>view source doc</a></dd>
-        </dl>
-        {sourceCount > 0 && (
-          <ul class="meta" style="margin:.5rem 0 0;padding-left:1.1rem;color:var(--ink-secondary)">
-            {idSources.filter((s) => s!.url).map((s) => (
-              <li style="overflow-wrap:anywhere"><a href={s!.url} rel="noopener" target="_blank">{s!.title}</a></li>
-            ))}
-            {extraUrls.map((u) => (
-              <li style="overflow-wrap:anywhere"><a href={u} rel="noopener" target="_blank">{u.replace(/^https?:\/\//, '')}</a></li>
-            ))}
-          </ul>
+    <div class="rail">
+      <div>
+        {slicedDoc ? <DocArticle doc={slicedDoc} /> : <div class="callout warn">This case is being prepared.</div>}
+      </div>
+      <aside>
+        {slicedDoc && slicedDoc.headings.length > 0 && <Toc headings={slicedDoc.headings} title="Case contents" />}
+        {(idSources.length > 0 || extraUrls.length > 0) && (
+          <section class="panel">
+            <h2>Further Reading</h2>
+            <ul class="lesson-reading-list" style="font-size:.85rem">
+              {idSources.filter((s) => s!.url && /^https?:\/\//.test(s!.url)).map((s) => (
+                <li style="overflow-wrap:anywhere"><a href={s!.url} rel="noopener" target="_blank">{s!.title}</a></li>
+              ))}
+              {extraUrls.map((u) => (
+                <li style="overflow-wrap:anywhere"><a href={u} rel="noopener" target="_blank">{u.replace(/^https?:\/\//, '')}</a></li>
+              ))}
+            </ul>
+          </section>
         )}
-      </section>
-    </aside>
-  </div>
+      </aside>
+    </div>
 
-  <nav class="page-nav" aria-label="Case navigation" style="margin-top:1.6rem">
-    <div>
-      {prev
-        ? <a class="btn" href={`/cases/${prev.id}`}>← {prev.id}</a>
-        : <span class="meta">First dossier</span>}
-    </div>
-    <div><a class="btn primary" href="/engineering">Back to Engineering</a></div>
-    <div>
-      {next
-        ? <a class="btn" href={`/cases/${next.id}`}>{next.id} →</a>
-        : <span class="meta">Last dossier</span>}
-    </div>
-  </nav>
-</BaseLayout>
+    <nav class="page-nav" aria-label="Case navigation" style="margin-top:1.6rem">
+      <div>
+        {prevHref
+          ? <a class="btn" href={prevHref}>← {prevLabel}</a>
+          : <span class="meta">First dossier</span>}
+      </div>
+      <div><a class="btn primary" href="/cases">All case studies</a></div>
+      <div>
+        {nextHref
+          ? <a class="btn" href={nextHref}>{nextLabel} →</a>
+          : <span class="meta">Last dossier</span>}
+      </div>
+    </nav>
+  </BaseLayout>
+
+)}

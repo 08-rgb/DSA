@@ -1,0 +1,39 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { R } from '../../lib/registry';
+import { cleanTitleSlug } from '../../lib/routes';
+
+// Precomputed in frontmatter: backtick regexes inside template expressions
+// break the esbuild parse of .astro files.
+const caseCards = R.cases.map((c) => ({
+  href: `/cases/${cleanTitleSlug(c.title)}`,
+  html: c.title
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/`([^`]+)`/g, '<code>$1</code>'),
+}));
+---
+
+<BaseLayout
+  title="Case studies"
+  description="Real-world engineering case studies — Linux, Redis, PostgreSQL, compilers and AI systems — woven into the book's lessons."
+>
+  <header class="page-head">
+    <p class="eyebrow">Practice</p>
+    <h1>{R.cases.length} case studies</h1>
+    <p class="lede">
+      Short dossiers on how the ideas in the books show up in real systems — the payoff
+      at the end of the relevant lessons, with primary sources linked inline.
+    </p>
+  </header>
+
+  <div class="card-grid">
+    {caseCards.map((c) => (
+      <a class="card" href={c.href}>
+        <span class="meta">Case study</span>
+        <h3 set:html={c.html} />
+      </a>
+    ))}
+  </div>
+</BaseLayout>

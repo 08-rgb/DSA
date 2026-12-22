@@ -20,7 +20,7 @@ A **linked list** stores elements in heap-allocated nodes connected by explicit 
 ## Reference Implementation (Reviewed / Unexecuted)
 
 ```python
-# Evidence Tier: educational_simplification | Status: reviewed_unexecuted
+# Reviewed worked example
 class Node:
     __slots__ = ("val", "next")
     def __init__(self, val, nxt=None):

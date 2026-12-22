@@ -6,13 +6,26 @@ import { FLAGSHIP_PROBLEMS } from '../../../lib/studios';
 import rainWaterSrc from '../../../engines/rainWater.ts?raw';
 import medianSrc from '../../../engines/medianPartition.ts?raw';
 import fmpSrc from '../../../engines/firstMissingPositive.ts?raw';
+import { cleanTitleSlug } from '../../../lib/routes';
+// @ts-ignore — plain JS manifest shared with astro.config.mjs
+import { topicLessonMap, algLessonMap } from '../../../lib/book.mjs';
 import type { ProblemRecord } from '../../../lib/types';
 
 export function getStaticPaths() {
-  return R.problems.map((p) => ({ params: { id: p.id }, props: { problem: p } }));
+  return R.problems.map((p) => ({ params: { id: cleanTitleSlug(p.title) }, props: { problem: p } }));
 }
 
 const { problem } = Astro.props as { problem: ProblemRecord };
+
+/** Cross-links resolve to the book route an entity now lives on. */
+function entryHref(entry: { kind: string; slug: string; title: string } | undefined | null): string | null {
+  if (!entry) return null;
+  if (entry.kind === 'topic') return (topicLessonMap() as Map<string, string>).get(entry.slug) ?? null;
+  if (entry.kind === 'algorithm') return (algLessonMap() as Map<string, string>).get(entry.slug) ?? null;
+  if (entry.kind === 'problem') return `/problems/${cleanTitleSlug(entry.title)}`;
+  if (entry.kind === 'case') return `/cases/${cleanTitleSlug(entry.title)}`;
+  return null;
+}
 
 /** Extract one exported function by brace balance (falls back to full source). */
 function cutFunction(src: string, name: string): string | null {
@@ -60,7 +73,7 @@ const topics = (problem.topics ?? []).map((t) => lookup(t)).filter(Boolean);
   <nav class="breadcrumbs" aria-label="Breadcrumb">
     <a href="/">Home</a><span class="sep">/</span>
     <a href="/problems">Problems</a><span class="sep">/</span>
-    <a href={`/problems/${problem.id}`}>{problem.id}</a><span class="sep">/</span>
+    <a href={`/problems/${cleanTitleSlug(problem.title)}`}>{problem.title}</a><span class="sep">/</span>
     <span aria-current="page">solutions</span>
   </nav>
 
@@ -141,8 +154,7 @@ const topics = (problem.topics ?? []).map((t) => lookup(t)).filter(Boolean);
               <h2>Reference implementation</h2>
             </div>
             <p class="meta" style="color:var(--ink-secondary);margin:.2rem 0 .6rem">
-              <span class="badge" data-status="verified_executed">Verified Code</span>
-              executed locally by <code>web/tests/flagship-problems.test.ts</code> (edge cases +
+              Executed locally by the repository's test suite (edge cases +
               naive-vs-optimal equivalence) — this is test evidence, <strong>not</strong> an
               external judge verdict.
             </p>
@@ -171,11 +183,8 @@ const topics = (problem.topics ?? []).map((t) => lookup(t)).filter(Boolean);
       {doc && (
         <section style="margin-top:2rem">
           <div class="section-title" style="margin-top:0">
-            <h2>Synchronized source document</h2>
+            <h2>Worked solution</h2>
           </div>
-          <p class="meta" style="color:var(--ink-secondary)">
-            Full worked reasoning: <a href={`/source/${problem.solution_path ?? problem.file}`}>{doc.title}</a>
-          </p>
           <article class="doc">
             {doc.sections.slice(0, 8).map((sec) => (
               <section id={sec.id ?? undefined} class={`sec-${sec.kind}`} set:html={sec.html} />
@@ -189,25 +198,26 @@ const topics = (problem.topics ?? []).map((t) => lookup(t)).filter(Boolean);
       <section class="panel">
         <h2>Problem</h2>
         <div class="btn-row">
-          <a class="btn" href={`/problems/${problem.id}`}>Back to challenge</a>
+          <a class="btn" href={`/problems/${cleanTitleSlug(problem.title)}`}>Back to challenge</a>
         </div>
         <dl class="fact-list" style="margin-top:.8rem">
-          <dt>Id</dt><dd><code>{problem.id}</code></dd>
           <dt>Platform</dt><dd>{problem.platform ?? problem.source_platform ?? 'Original'}</dd>
-          <dt>Verification</dt><dd><code>{problem.code_verification_status ?? 'registry_record'}</code></dd>
         </dl>
       </section>
       {topics.length > 0 && (
         <section class="panel">
           <h2>Topics</h2>
           <div style="display:flex;flex-wrap:wrap;gap:.4rem">
-            {topics.map((t) => <a class="chip" href={t!.route}>{t!.title}</a>)}
+            {topics.map((t) => {
+              const href = entryHref(t);
+              return href ? <a class="chip" href={href}>{t!.title}</a> : <span class="chip">{t!.title}</span>;
+            })}
           </div>
         </section>
       )}
       {sources.length > 0 && (
         <section class="panel">
-          <h2>Sources</h2>
+          <h2>Further Reading</h2>
           <ul style="list-style:none;margin:0;padding:0;font-size:.85rem">
             {sources.map((s) => <li style="margin:.4rem 0">{s.url ? <a href={s.url} rel="noopener" target="_blank">{s.title}</a> : s.title}</li>)}
           </ul>

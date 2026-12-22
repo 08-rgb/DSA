@@ -7,6 +7,9 @@
  */
 import MiniSearch from 'minisearch';
 import type { Registries } from './types';
+import { cleanTitleSlug } from './routes';
+// @ts-ignore — plain JS manifest shared with astro.config.mjs
+import { topicLessonMap, algLessonMap } from './book.mjs';
 
 export interface SearchDoc {
   id: string;
@@ -21,30 +24,26 @@ export type SearchIndex = MiniSearch<SearchDoc>;
 
 function buildDocs(R: Registries): SearchDoc[] {
   const docs: SearchDoc[] = [];
+  const tm = topicLessonMap() as Map<string, string>;
+  const am = algLessonMap() as Map<string, string>;
   const push = (id: string, kind: string, title: string, sub: string, route: string, extra: string[] = []) => {
+    if (!route) return;
     docs.push({ id, kind, title, sub, route, terms: [title, ...extra].join(' ') });
   };
+  // Only learner-facing entities are indexed: topics and algorithms map to
+  // their book lessons, problems and case studies to their clean-slug pages.
+  // Archive entities (sources, people, organizations) have no reader pages.
   for (const t of R.topics) {
-    push(t.id, 'topic', t.title, t.domain, `/topics/${t.slug}`, [...(t.aliases ?? []), t.domain, t.id]);
+    push(t.id, 'topic', t.title, t.domain, tm.get(t.slug) ?? '', [...(t.aliases ?? []), t.domain]);
   }
   for (const a of R.algorithms) {
-    push(a.id, 'algorithm', a.title, a.family, `/algorithms/${a.slug}`, [...(a.aliases ?? []), a.family, a.time_worst, a.id]);
+    push(a.id, 'algorithm', a.title, a.family, am.get(a.slug) ?? '', [...(a.aliases ?? []), a.family, a.time_worst]);
   }
   for (const p of R.problems) {
-    push(p.id, 'problem', p.title, p.platform ?? p.source_platform ?? 'Problem', `/problems/${p.id}`, [p.id, ...(p.topics ?? [])]);
-  }
-  for (const s of R.sources) {
-    push(s.id, 'paper', s.title, `${s.year ?? ''} ${s.venue ?? s.type}`.trim(), '/papers', [s.id, ...(s.authors ?? [])]);
+    push(p.id, 'problem', p.title, p.platform ?? p.source_platform ?? 'Problem', `/problems/${cleanTitleSlug(p.title)}`, p.topics ?? []);
   }
   for (const c of R.cases) {
-    push(c.id, 'case', c.title, 'Engineering case', `/cases/${c.id}`, [c.id]);
-  }
-  for (const p of R.people) {
-    push(p.id, 'person', p.name, 'Contributor', '/people', [p.id, ...(p.documented_contributions ?? []).join(' ')]);
-  }
-  for (const o of R.organizations) {
-    const name = String(o.name ?? o.title ?? o.id);
-    push(o.id, 'org', name, 'Organization', '/organizations', [o.id]);
+    push(c.id, 'case', c.title, 'Case study', `/cases/${cleanTitleSlug(c.title)}`, []);
   }
   return docs;
 }

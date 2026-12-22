@@ -303,6 +303,11 @@ function plainText(inlineToken) {
     .join('') ?? '';
 }
 
+/** Canonical-id tokens that must never reach the reader UI. */
+const READER_ID_RE = /(?<![\w-])(?:DS|ALG|PROB|CASE|STORY|ANAL|MATH|PATH|VIZ)-[A-Z0-9]+(?:-[A-Z0-9]+)*(?![\w-])/g;
+const READER_ID_ONE = "(?:DS|ALG|PROB|CASE|STORY|ANAL|MATH|PATH|VIZ)-[A-Z0-9]+(?:-[A-Z0-9]+)*";
+const READER_ID_LIST = new RegExp("^[\\s,]*(?:" + READER_ID_ONE + ")(?:\\s*,\\s*(?:" + READER_ID_ONE + "))*[\\s,]*$");
+
 function extractHeadings(md, src) {
   const tokens = md.parse(src, {});
   const headings = [];
@@ -310,7 +315,9 @@ function extractHeadings(md, src) {
     const t = tokens[i];
     if (t.type === 'heading_open' && (t.tag === 'h2' || t.tag === 'h3')) {
       const inline = tokens[i + 1];
-      const text = inline && inline.type === 'inline' ? plainText(inline) : '';
+      const text = inline && inline.type === 'inline'
+        ? plainText(inline).replace(READER_ID_RE, '').replace(/\s*\(\s*\)/g, '').replace(/\s{2,}/g, ' ').trim()
+        : '';
       headings.push({ id: t.attrGet('id'), text, level: Number(t.tag[1]) });
     }
   }
@@ -353,6 +360,48 @@ const rendererCache = new Map();
  * (compiled-JSON provenance — never rendered to readers). sha256 is always
  * over the untouched raw source so manifests/validators keep passing.
  */
+/**
+ * Reader-facing HTML sanitizer: canonical ids, status tokens and provenance
+ * captions are internal bookkeeping — strip them from rendered section HTML
+ * (and fold status words to plain language). `<pre>` blocks are never touched.
+ */
+export function sanitizeReaderHtml(html) {
+  return String(html)
+    .split(/(<pre[\s\S]*?<\/pre>)/)
+    .map((part, i) => {
+      if (i % 2 === 1) return part;
+      let s = part;
+      // Inline registry-id chips and evidence/status captions from content markup.
+      s = s.replace(/<span class="card-id">[\s\S]*?<\/span>/g, '');
+      s = s.replace(/<span class="meta">Evidence Tier:[\s\S]*?<\/span>/g, '');
+      // Status tokens in prose (including inside <code>) → plain language.
+      s = s.replace(/<code>verified_executed<\/code>/g, 'locally executed');
+      s = s.replace(/\bverified_executed\b/g, 'locally executed');
+      s = s.replace(/\breviewed_unexecuted\b/g, 'reviewed, not executed');
+      s = s.replace(/\bverification_pending\b/g, 'verification pending');
+      s = s.replace(/\bpartially_verified\b/g, 'partially verified');
+      // <code> spans that hold nothing but an id list → drop the span.
+      s = s.replace(/<code>([^<]*)<\/code>/g, (m, inner) =>
+        READER_ID_LIST.test(inner) ? '' : m);
+      // Parenthetical id groups: (ALG-X, MATH-Y)
+      s = s.replace(
+        new RegExp("\\s*\\((?:\\s*" + READER_ID_ONE + ")(?:\\s*,\\s*" + READER_ID_ONE + ")*\\s*\\)", 'g'),
+        '');
+      // Labeled strongs left empty by the id drops ("Units:" + only punctuation
+      // follows) → drop the label but never the text after it.
+      s = s.replace(/<strong>[^<]*?:<\/strong>(?=\s*(?:[.,;:]|<strong>|<\/p>|<em>|<br|$))/g, '');
+      // Bare id tokens (prose, headings, attributes).
+      s = s.replace(READER_ID_RE, '');
+      // Dangling punctuation left behind.
+      s = s.replace(/([:;>])\s*,\s*(?=[.,;)])/g, '$1')
+        .replace(/\s*\/\s*(?=[)])/g, '')
+        .replace(/,\s*(?=[.,;])/g, '')
+        .replace(/\s+([.,;])/g, '$1');
+      return s;
+    })
+    .join('');
+}
+
 export function compileDoc(absPath) {
   const rel = relArchive(absPath);
   const raw = fs.readFileSync(absPath, 'utf8');
@@ -366,7 +415,8 @@ export function compileDoc(absPath) {
 
   // Strip internal builder spec from reader-facing output; freedom sections
   // are carried aside for freedomHtml (JSON provenance, never rendered).
-  const { body, freedom, stats } = stripBuilderSpecs(raw);
+  const { body: rawBody, freedom, stats } = stripBuilderSpecs(raw);
+  let body = rawBody;
 
   // Install a link-rewrite rule bound to this document's location.
   if (!md.__dsaLinkRule) {
@@ -384,6 +434,19 @@ export function compileDoc(absPath) {
     });
     md.__dsaLinkRule = true;
   }
+
+  // Reader-facing cleanup: drop the V1–V10 registry header lines that opened
+  // every content unit (`**Canonical ID:** … | **Code Verification:** …`) —
+  // canonical ids and status tokens are internal bookkeeping, not prose.
+  body = body
+    .split('\n')
+    .filter(
+      (line) =>
+        !/^\*\*Canonical IDs?(?:\(s\))?:\*\*/.test(line) &&
+        !/^-\s+\*\*Evidence Tier:\*\*/.test(line) &&
+        !/Every case study below carries an explicit evidence tier/.test(line),
+    )
+    .join('\n');
 
   const env = { currentRel: rel };
   const headings = extractHeadings(md, body);
@@ -425,8 +488,12 @@ export function compileDoc(absPath) {
     const first = chunk[0];
     const isH2 = first && first.type === 'heading_open' && first.tag === 'h2';
     const headingId = isH2 ? first.attrGet('id') : 'overview';
-    const headingText = isH2 && chunk[1] && chunk[1].type === 'inline' ? plainText(chunk[1]) : '';
+    const headingText = isH2 && chunk[1] && chunk[1].type === 'inline' ? plainText(chunk[1]).replace(READER_ID_RE, '').replace(/\s*\(\s*\)/g, '').trim() : '';
     let html = md.renderer.render(chunk, md.options, env);
+    // Zero /source/ links in the reader UI: unfold archive links to their text.
+    html = html.replace(/<a href="\/source\/[^"]*">([\s\S]*?)<\/a>/g, '$1');
+    // Zero internal ids / status tokens in the reader UI.
+    html = sanitizeReaderHtml(html);
     // WCAG 2.2 AA: scrollable content must be keyboard-reachable — wrap every
     // table in a focusable scroll region (preserves <table> semantics).
     html = html

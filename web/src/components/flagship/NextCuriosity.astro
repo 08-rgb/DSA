@@ -6,11 +6,20 @@
  * this is the navigation contract between flagships.
  */
 import type { Bridge } from '../../lib/flagship';
+// @ts-ignore — plain JS manifest shared with astro.config.mjs
+import { topicLessonMap, algLessonMap } from '../../lib/book.mjs';
 
 interface Props {
   bridge: Bridge;
 }
 const { bridge } = Astro.props;
+
+/** Bridge links are authored as legacy topic URLs — resolve to the lesson. */
+const nextHref = bridge.nextHref.startsWith('/topics/')
+  ? ((topicLessonMap() as Map<string, string>).get(bridge.nextHref.slice(8)) ?? '/')
+  : bridge.nextHref.startsWith('/algorithms/')
+    ? ((algLessonMap() as Map<string, string>).get(bridge.nextHref.slice(12)) ?? '/')
+    : bridge.nextHref;
 ---
 
 <section class="curiosity-bridge" data-curiosity aria-label="Next curiosity">
@@ -23,7 +32,7 @@ const { bridge } = Astro.props;
     <li><strong>Hidden assumption:</strong> {bridge.assumption}</li>
     <li><strong>New constraint:</strong> {bridge.constraint}</li>
   </ol>
-  <a class="story-cta" href={bridge.nextHref} data-next-topic>
+  <a class="story-cta" href={nextHref} data-next-topic>
     Continue to <strong>{bridge.nextTitle}</strong> →
   </a>
   {bridge.futureDoor && <p class="meta future-door">Future door: {bridge.futureDoor}</p>}

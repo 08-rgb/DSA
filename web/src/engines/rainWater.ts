@@ -1,5 +1,5 @@
 /**
- * Trapping Rain Water (PROB-LC-0042) — four progressive approaches as
+ * Trapping Rain Water — four progressive approaches as
  * deterministic step traces for the interactive studio. Pure, DOM-free.
  *
  * Every approach computes the SAME per-column water definition:

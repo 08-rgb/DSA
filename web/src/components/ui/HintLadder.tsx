@@ -6,10 +6,10 @@ import { useState } from 'react';
  */
 export default function HintLadder({
   approaches,
-  problemId,
+  problemSlug,
 }: {
   approaches: string[];
-  problemId: string;
+  problemSlug?: string;
 }) {
   const [revealed, setRevealed] = useState(0);
   const [confirming, setConfirming] = useState(false);
@@ -75,7 +75,7 @@ export default function HintLadder({
           </>
         )}
         {revealed >= approaches.length && (
-          <a className="btn primary" href={`/problems/${problemId}/solutions`}>
+          <a className="btn primary" href={`/problems/${problemSlug ?? ''}/solutions`}>
             Compare all approaches →
           </a>
         )}

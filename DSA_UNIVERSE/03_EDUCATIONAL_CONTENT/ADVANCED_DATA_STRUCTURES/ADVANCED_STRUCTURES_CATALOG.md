@@ -3,8 +3,17 @@
 **Canonical ID(s):** `DS-SKIPLIST-001, DS-BLOOM-001, DS-PERSISTENT-001` | **Route:** `/topics/advanced-structures`  
 **Chapter Accent Override:** Light `#0284C7` / Dark `#38BDF8` (inherits all base tokens from `11_STRUCTURED_DATA/design-tokens.json`)
 
-## Educational Specification
-Skip Lists (Pugh 1990, $O(\log n)$ expected, used in Redis `zskiplist` & RocksDB memtables); Bloom Filters (Bloom 1970, zero false negatives, tunable false positives $p \approx (1 - e^{-kn/m})^k$), Cuckoo & Quotient Filters; Streaming Sketches (Count-Min Sketch, HyperLogLog cardinality estimation in $O(\log \log n)$ bits); Persistent Data Structures (path-copying persistent segment trees, fat nodes); Succinct Rank/Select & Wavelet Trees; van Emde Boas ($O(\log \log U)$) & Fusion Trees; Lock-Free CAS Structures & CRDTs.
+## Skip Lists
+
+Skip Lists (Pugh 1990, $O(\log n)$ expected, used in Redis `zskiplist` & RocksDB memtables).
+
+## Bloom & Quotient Filters
+
+Bloom Filters (Bloom 1970, zero false negatives, tunable false positives $p \approx (1 - e^{-kn/m})^k$), Cuckoo & Quotient Filters.
+
+## Streaming Sketches, Persistent & Succinct Structures
+
+Streaming Sketches (Count-Min Sketch, HyperLogLog cardinality estimation in $O(\log \log n)$ bits); Persistent Data Structures (path-copying persistent segment trees, fat nodes); Succinct Rank/Select & Wavelet Trees; van Emde Boas ($O(\log \log U)$) & Fusion Trees; Lock-Free CAS Structures & CRDTs.
 
 ## Website Presentation, Visual & Interaction Specification
 - **Page Layout:** Editorial 68ch primary reading column with sticky prerequisite pill bar, Reading Mode Switcher (`Discovery` | `Reference` | `Engineering` | `Research`), inline KaTeX derivations, and canonical backlink drawer.

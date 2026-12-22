@@ -1,5 +1,5 @@
 /**
- * First Missing Positive (PROB-LC-0041) — hash-set baseline vs. optimal
+ * First Missing Positive — hash-set baseline vs. optimal
  * in-place cyclic placement, as deterministic step traces. Pure, DOM-free.
  *
  * The cyclic-placement invariant the studio highlights:

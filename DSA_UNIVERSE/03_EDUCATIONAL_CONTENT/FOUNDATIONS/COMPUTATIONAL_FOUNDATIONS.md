@@ -3,12 +3,25 @@
 **Canonical IDs:** `TOP-MEMORY-HIERARCHY-001`, `MATH-ASYMPTOTIC-001` | **Route:** `/topics/foundations`  
 **Chapter Accent Override:** `--accent-foundations` (`#334155` light / `#94A3B8` dark — Slate Blueprint)
 
-## Educational Specification
-- **Opening Mystery:** Why can a theoretically $O(n)$ algorithm run 15x faster than another $O(n)$ algorithm on identical hardware? Because modern CPUs do not execute on an idealized flat-RAM tape — they execute through a steep latency pyramid: Registers (~0.3 ns) → L1 Cache (~1 ns, 32–64 KB) → L2 (~4 ns) → L3 (~15 ns) → Main DRAM (~60–100 ns) → NVMe SSD (~20–100 µs).
-- **Data Representation:** Two's complement signed integers, IEEE-754 floating-point (sign, exponent, mantissa, catastrophic cancellation, `0.1 + 0.2 != 0.3`), UTF-8 variable-width Unicode encoding vs. fixed-width code points.
-- **Memory Management:** Stack frames (LIFO, deterministic lifetime) vs. Heap allocation (`malloc`/free, fragmentation, ownership/borrowing in Rust, tracing Garbage Collection vs. Reference Counting in CPython).
-- **Asymptotic & Amortized Analysis:** Formal definitions of $O, \Omega, \Theta, o, \omega$; worst/average/best case; Aggregate, Accounting, and Potential methods ($\hat{c}_i = c_i + \Phi(D_i) - \Phi(D_{i-1})$).
-- **Computational Models:** RAM, Word-RAM ($w = \Omega(\log n)$ bit words), External-Memory / I/O Model (block size $B$, memory $M$), Cache-Oblivious Model, Cell-Probe Lower Bounds, PRAM.
+## Opening Mystery
+
+Why can a theoretically $O(n)$ algorithm run 15x faster than another $O(n)$ algorithm on identical hardware? Because modern CPUs do not execute on an idealized flat-RAM tape — they execute through a steep latency pyramid: Registers (~0.3 ns) → L1 Cache (~1 ns, 32–64 KB) → L2 (~4 ns) → L3 (~15 ns) → Main DRAM (~60–100 ns) → NVMe SSD (~20–100 µs).
+
+## Data Representation
+
+Two's complement signed integers, IEEE-754 floating-point (sign, exponent, mantissa, catastrophic cancellation, `0.1 + 0.2 != 0.3`), UTF-8 variable-width Unicode encoding vs. fixed-width code points.
+
+## Memory Management
+
+Stack frames (LIFO, deterministic lifetime) vs. Heap allocation (`malloc`/free, fragmentation, ownership/borrowing in Rust, tracing Garbage Collection vs. Reference Counting in CPython).
+
+## Asymptotic & Amortized Analysis
+
+Formal definitions of $O, \Omega, \Theta, o, \omega$; worst/average/best case; Aggregate, Accounting, and Potential methods ($\hat{c}_i = c_i + \Phi(D_i) - \Phi(D_{i-1})$).
+
+## Computational Models
+
+RAM, Word-RAM ($w = \Omega(\log n)$ bit words), External-Memory / I/O Model (block size $B$, memory $M$), Cache-Oblivious Model, Cell-Probe Lower Bounds, PRAM.
 
 ## Website Presentation, Visual & Interaction Specification
 - **Layout:** Interactive **Latency Pyramid Explorer** at top (log-scale bar comparison with real human-time analogies: 1 ns = 1 second, 100 ns DRAM = 1.6 minutes, 100 µs SSD = 1.1 days), followed by Complexity Growth Curve Lab (`VIZ-COMPLEXITY-001`) and IEEE-754 Bit Inspector.

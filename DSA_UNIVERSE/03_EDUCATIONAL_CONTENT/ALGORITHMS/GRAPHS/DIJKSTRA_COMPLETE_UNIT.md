@@ -28,7 +28,7 @@ Construct 3-node graph: $A \to B$ (weight `2`), $A \to C$ (weight `5`), $C \to B
 
 ### 5. Reference Implementation (Reviewed / Unexecuted)
 ```python
-# Evidence Tier: educational_simplification | Status: reviewed_unexecuted
+# Reviewed worked example
 import heapq
 
 def dijkstra(adj: dict[int, list[tuple[int, int]]], src: int) -> dict[int, int]:

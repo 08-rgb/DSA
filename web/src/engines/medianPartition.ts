@@ -1,5 +1,5 @@
 /**
- * Median of Two Sorted Arrays (PROB-LC-0004) — merge baseline vs. binary
+ * Median of Two Sorted Arrays — merge baseline vs. binary
  * search on partition, as deterministic step traces. Pure, DOM-free.
  *
  * The partition invariant the studio highlights:

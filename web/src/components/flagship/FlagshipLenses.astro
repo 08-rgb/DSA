@@ -80,7 +80,6 @@ const { refLens, engLens, resLens } = Astro.props;
             data-code-panel
           >
             <p class="tab-note">
-              <span class="badge" data-status={c.statusKey}>{c.status}</span>
               <span class="meta">{c.note}</span>
             </p>
             <pre tabindex="0" role="region" aria-label={`${c.lang} implementation`}><code class="language-{c.lang === 'TypeScript' ? 'ts' : c.lang === 'Go' ? 'go' : 'rust'}">{c.code}</code></pre>
@@ -114,9 +113,7 @@ const { refLens, engLens, resLens } = Astro.props;
         <ul class="case-list">
           {engLens.cases.map((c) => (
             <li>
-              <span class="card-id">{c.id}</span>
               <strong>{c.title}</strong>
-              <span class="badge" data-status={c.tier}>{c.tier.replaceAll('_', ' ')}</span>
               <p class="meta">{c.note}</p>
             </li>
           ))}

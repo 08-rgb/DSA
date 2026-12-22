@@ -2,6 +2,13 @@ import { useEffect, useMemo, useState } from 'react';
 import { loadSearchIndex, runQuery, type SearchDoc, type SearchIndex } from '../../lib/search';
 
 /** Full-page faceted search (/search?q=…) — same index as the palette. */
+const KIND_LABEL: Record<string, string> = {
+  topic: 'Topic',
+  algorithm: 'Algorithm',
+  problem: 'Problem',
+  case: 'Case study',
+};
+
 export default function FullSearch({ initialQuery = '' }: { initialQuery?: string }) {
   const [index, setIndex] = useState<SearchIndex | null>(null);
   const [query, setQuery] = useState(initialQuery);
@@ -15,8 +22,13 @@ export default function FullSearch({ initialQuery = '' }: { initialQuery?: strin
     });
   }, []);
 
+  // The static build cannot see the query string, so read ?q= on mount —
+  // this is what makes /search?q=array populate the input and run on load.
   useEffect(() => {
-    const onPop = () => setQuery(new URLSearchParams(window.location.search).get('q') ?? '');
+    const fromUrl = () => new URLSearchParams(window.location.search).get('q') ?? '';
+    const initial = fromUrl();
+    if (initial) setQuery(initial);
+    const onPop = () => setQuery(fromUrl());
     window.addEventListener('popstate', onPop);
     return () => window.removeEventListener('popstate', onPop);
   }, []);
@@ -46,7 +58,7 @@ export default function FullSearch({ initialQuery = '' }: { initialQuery?: strin
           type="search"
           value={query}
           onChange={(e) => setQuery(e.target.value)}
-          placeholder="Search titles, aliases, ids, authors, families…"
+          placeholder="Search titles, aliases, topics, families…"
           aria-label="Search query"
           autoFocus
           style={{ maxWidth: '480px' }}
@@ -79,8 +91,8 @@ export default function FullSearch({ initialQuery = '' }: { initialQuery?: strin
         ))}
         {!loading && query.trim() && results.length === 0 && (
           <p className="meta" style={{ color: 'var(--ink-secondary)' }}>
-            No matches — try an alias (e.g. “bisection”), a canonical id (DS-ARRAY-001), or a
-            domain name.
+            No matches — try an alias (e.g. “bisection”), a topic name, or a domain
+            like “Graphs”.
           </p>
         )}
       </div>

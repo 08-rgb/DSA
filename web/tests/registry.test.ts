@@ -32,7 +32,10 @@ describe('DSA Universe registry validation', () => {
       const doc = JSON.parse(fs.readFileSync(f, 'utf8'));
       const blob = (doc.html ?? '') + (doc.freedomHtml ?? '') + (doc.sections ?? []).map((s: { html: string }) => s.html).join('');
       errors += (blob.match(/katex-error/g) ?? []).length;
-      expect(doc.sections?.length ?? 0).toBeGreaterThan(0);
+      // Every doc must render ≥1 section UNLESS it is a pure internal-spec
+      // document whose entire body was stripped at compile time (e.g.
+      // ARRAY_PAGE_DESIGN.md — sources stay intact, nothing reader-facing).
+      expect((doc.sections?.length ?? 0) > 0 || (doc.stripped?.specSections ?? 0) > 0).toBe(true);
     }
     expect(errors).toBe(0);
   });

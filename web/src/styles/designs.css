@@ -147,3 +147,92 @@
   background: linear-gradient(135deg, #6366f1, #818cf8);
   border-color: #818cf8;
 }
+
+/* ============================================================================
+   Phase 2 — personality depth: Hybrid drafting grid, Playful sketchbook,
+   Sleek technical density. All three keep the shared structure and the
+   WCAG-verified token contrasts above.
+   ========================================================================== */
+
+/* ---------- Hybrid: warm archival paper + drafting-grid lab cards --------- */
+[data-design='hybrid'] .lab-card .thumb-frame {
+  background-image:
+    linear-gradient(color-mix(in srgb, var(--ink-secondary) 9%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in srgb, var(--ink-secondary) 9%, transparent) 1px, transparent 1px);
+  background-size: 14px 14px;
+}
+[data-design='hybrid'] .band {
+  border: 1px solid var(--border-subtle);
+}
+[data-design='hybrid'] .thumb-frame {
+  border-radius: var(--radius-card);
+}
+
+/* ---------- Playful: sketchbook — offset print shadows + margin doodles --- */
+[data-design='playful'] .card--link:hover,
+[data-design='playful'] .card--link:focus-visible {
+  transform: translate(-2px, -2px);
+  box-shadow: 5px 5px 0 color-mix(in srgb, var(--focus-ring) 24%, transparent);
+}
+[data-design='playful'] .band {
+  border: 1.5px dashed color-mix(in srgb, var(--focus-ring) 38%, var(--border-subtle));
+  border-radius: calc(var(--radius-card) + 8px);
+}
+[data-design='playful'] .section-title h2::after {
+  content: ' ✳';
+  color: var(--focus-ring);
+  font-size: 0.55em;
+  vertical-align: super;
+}
+[data-design='playful'] .story-card:nth-child(odd) .thumb-frame {
+  transform: rotate(-0.6deg);
+}
+[data-design='playful'] .story-card:nth-child(even) .thumb-frame {
+  transform: rotate(0.5deg);
+}
+/* Stick-figure mascot cameo (inline, currentColor → adapts light/dark). */
+.mascot {
+  display: none;
+}
+[data-design='playful'] .mascot {
+  display: inline-block;
+  width: 52px;
+  flex: none;
+  align-self: center;
+  color: var(--ink-primary);
+}
+[data-design='playful'] .mascot svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* ---------- Sleek: high-contrast technical lab — tight + mono ------------ */
+[data-design='sleek'] .section-title h2 {
+  font-family: var(--font-mono);
+  font-size: 1.06rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+[data-design='sleek'] .card-id,
+[data-design='sleek'] .phase-meta {
+  font-family: var(--font-mono);
+}
+[data-design='sleek'] .band {
+  border: 1px solid var(--border-subtle);
+  border-radius: 6px;
+  padding-block: clamp(1.1rem, 2.4vw, 2rem);
+}
+[data-design='sleek'] .thumb-frame,
+[data-design='sleek'] .roadmap {
+  border-radius: 6px;
+}
+[data-design='sleek'] .atlas-icon {
+  width: 46px;
+}
+[data-design='sleek'] .card--link:hover,
+[data-design='sleek'] .card--link:focus-visible {
+  transform: translateY(-1px);
+  border-color: var(--focus-ring);
+  box-shadow: var(--shadow-card), 0 4px 14px rgb(0 0 0 / 0.06);
+}

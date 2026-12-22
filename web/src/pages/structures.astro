@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { R, counts } from '../lib/registry';
+import { humanStatus } from '../lib/status';
 
 const DS_DOMAINS = new Set(['Data Structures', 'Advanced Data Structures', 'Trees', 'Graphs']);
 const structures = R.topics.filter((t) => DS_DOMAINS.has(t.domain));
@@ -38,7 +39,7 @@ const structures = R.topics.filter((t) => DS_DOMAINS.has(t.domain));
             </td>
             <td>{t.domain}</td>
             <td><span class="badge accent">M{t.maturity_level}/8</span></td>
-            <td><span class={`badge ${t.code_verification_status === 'verified_executed' ? 'ok' : t.code_verification_status === 'verification_pending' ? 'warn' : ''}`}>{t.code_verification_status}</span></td>
+            <td><span class={`badge ${t.code_verification_status === 'verified_executed' ? 'ok' : t.code_verification_status === 'verification_pending' ? 'warn' : ''}`} title={`Canonical status: ${t.code_verification_status}`} data-status={t.code_verification_status}>{humanStatus(t.code_verification_status)}</span></td>
             <td class="meta">{t.status.replaceAll('_', ' ')}</td>
             <td><a class="chip" href={`/topics/${t.slug}`}>open →</a></td>
           </tr>

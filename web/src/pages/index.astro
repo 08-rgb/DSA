@@ -1,12 +1,92 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { R, counts, DOMAINS, domainAccent, flagshipTopics } from '../lib/registry';
+import { R, counts, domainAccent, flagshipTopics, FLAGSHIP_MATCHES } from '../lib/registry';
 import Badges from '../components/Badges.astro';
+import Thumb from '../components/Thumb.astro';
 
-const flagship = flagshipTopics();
+const flagshipAll = flagshipTopics();
+const WANT = ['Arrays & Memory', 'Linked Lists', 'Recursion', 'Dynamic Programming', 'Segment Trees', 'LLM Infrastructure'];
+const flagship = WANT.map((label) => {
+  const m = FLAGSHIP_MATCHES.find((f) => f.label === label);
+  const hit = m ? flagshipAll.find((t) => m.match(t)) : undefined;
+  return hit ? { label, topic: hit, thumb: { 'Arrays & Memory': 'arrays', 'Linked Lists': 'linked-list', Recursion: 'recursion', 'Dynamic Programming': 'dp', 'Segment Trees': 'segment-tree', 'LLM Infrastructure': 'paged' }[label]! } : null;
+}).filter(Boolean) as Array<{ label: string; topic: (typeof flagshipAll)[number]; thumb: string }>;
+
+/** Curiosity entry stories — editorial hooks with mini vignettes. */
+const stories = [
+  {
+    id: 'STORY-PHOTO-001',
+    title: '10,000 Photos in a Trunk',
+    hook: 'How do you jump straight to photo #4,812 without flipping 4,811 pages?',
+    href: '/topics/arrays',
+    cta: 'Open the Arrays lesson →',
+    thumb: 'trunk',
+    accent: '--accent-arrays',
+    kicker: 'Story · Arrays',
+  },
+  {
+    title: 'The Negative-Edge Trap',
+    hook: 'Can one negative edge — with NO negative cycle — break shortest paths?',
+    href: '/algorithms/dijkstra',
+    cta: 'Run the Dijkstra failure lab →',
+    thumb: 'negedge',
+    accent: '--accent-graphs',
+    kicker: 'Story · Graphs',
+  },
+  {
+    title: 'Why 64K Context OOMs',
+    hook: 'The weights fit easily. So why did your GPU run out of memory?',
+    href: '/topics/flash-attention',
+    cta: 'Follow the attention stack →',
+    thumb: 'oom',
+    accent: '--accent-ai',
+    kicker: 'Story · LLM systems',
+  },
+];
+
+/** 12 balanced atlas clusters covering all 22 registry domains (no topic lost). */
+const ATLAS: Array<{ name: string; icon: string; hook: string; domains: string[] }> = [
+  { name: 'Mathematics', icon: 'icon-math', hook: 'Proofs, invariants and the models behind every bound.', domains: ['Mathematics'] },
+  { name: 'Algorithms & Paradigms', icon: 'icon-algo', hook: 'Divide, conquer, greed and dynamic programming — with honest complexity.', domains: ['Algorithms', 'Advanced Algorithms', 'Design Paradigms'] },
+  { name: 'Data Structures', icon: 'icon-ds', hook: 'Arrays to tries: how layout shapes speed.', domains: ['Data Structures', 'Advanced Data Structures'] },
+  { name: 'Trees & Graphs', icon: 'icon-tree', hook: 'Traversals, shortest paths and decomposition.', domains: ['Trees', 'Graphs'] },
+  { name: 'Systems & OS', icon: 'icon-systems', hook: 'Schedulers, memory, networks and compilers — the machine under the code.', domains: ['Systems', 'Operating Systems', 'Compilers', 'Networking'] },
+  { name: 'Databases & Distributed', icon: 'icon-db', hook: 'Indexes, transactions, replication and consensus.', domains: ['Databases', 'Distributed Computing'] },
+  { name: 'AI & Machine Learning', icon: 'icon-ai', hook: 'From linear models to deep networks — the algorithms behind learning.', domains: ['AI', 'Deep Learning'] },
+  { name: 'Large Language Models', icon: 'icon-llm', hook: 'Attention, KV caches and the inference stack.', domains: ['Large Language Models'] },
+  { name: 'Scientific & Quantum', icon: 'icon-sci', hook: 'Numerical methods, transforms and quantum primitives.', domains: ['Scientific Computing', 'Quantum Computing'] },
+  { name: 'Research Frontier', icon: 'icon-frontier', hook: 'Open problems and emerging techniques.', domains: ['Research Frontier'] },
+  { name: 'Specialized', icon: 'icon-special', hook: 'Niche structures and curated deep dives.', domains: ['Specialized'] },
+  { name: 'Foundations', icon: 'icon-found', hook: 'First principles: how computation actually runs.', domains: ['Foundations'] },
+].map((c) => {
+  const topics = R.topics.filter((t) => c.domains.includes(t.domain));
+  const avg = topics.length ? topics.reduce((a, t) => a + t.maturity_level, 0) / topics.length : 0;
+  return {
+    ...c,
+    count: topics.length,
+    avg,
+    accent: domainAccent(c.domains[0]!),
+    href: `/explore?domain=${encodeURIComponent(c.domains.join(','))}`,
+  };
+});
+
 const curiosityProblems = R.problems.slice(0, 3);
 const frontier = R.topics.filter((t) => t.domain === 'Research Frontier' || t.domain === 'Specialized').slice(0, 3);
-const phases = R.researchProgress.slice(0, 10);
+
+/** Editorial status strip: per-phase maturity depth, honest policy, raw IDs collapsed. */
+const byPhase = new Map<string, typeof R.researchProgress>();
+for (const u of R.researchProgress) {
+  const p = String(u.phase ?? '?');
+  if (!byPhase.has(p)) byPhase.set(p, []);
+  byPhase.get(p)!.push(u);
+}
+const phaseRows = [...byPhase.entries()]
+  .sort((a, b) => a[0].localeCompare(b[0]))
+  .map(([phase, units]) => {
+    const avg = units.reduce((a, u) => a + Number(u.maturity_level ?? 0), 0) / Math.max(1, units.length);
+    return { phase, n: units.length, avg, pct: Math.round((avg / 8) * 100) };
+  });
+const phases = R.researchProgress.slice(0, 40);
 ---
 
 <BaseLayout>
@@ -35,8 +115,8 @@ const phases = R.researchProgress.slice(0, 10);
         <div role="listitem"><strong>100</strong><span>tests passing</span></div>
       </div>
     </div>
-    <div class="hero-art" aria-hidden="true">
-      <svg viewBox="0 0 480 330" role="img" aria-label="Knowledge graph preview">
+    <div class="hero-art">
+      <svg viewBox="0 0 480 330" role="group" aria-label="Interactive prerequisite knowledge graph — pick a node to jump in">
         <defs>
           <radialGradient id="glow" cx="50%" cy="40%" r="70%">
             <stop offset="0%" stop-color="#161B22"/>
@@ -48,89 +128,128 @@ const phases = R.researchProgress.slice(0, 10);
           <path d="M240 70 L120 150 M240 70 L360 150 M120 150 L90 250 M120 150 L210 245 M360 150 L290 245 M360 150 L400 255 M210 245 L290 245"/>
         </g>
         <g font-family="system-ui,sans-serif" font-size="11" text-anchor="middle">
-          <g><circle cx="240" cy="70" r="26" fill="#1D4ED8"/><text x="240" y="74" fill="#fff" font-weight="700">CPU</text></g>
-          <g><circle cx="120" cy="150" r="26" fill="#0D9488"/><text x="120" y="154" fill="#fff" font-weight="700">Array</text></g>
-          <g><circle cx="360" cy="150" r="26" fill="#7C3AED"/><text x="360" y="154" fill="#fff" font-weight="700">Search</text></g>
-          <g><circle cx="90" cy="250" r="23" fill="#16A34A"/><text x="90" y="254" fill="#fff" font-weight="700">Tree</text></g>
-          <g><circle cx="210" cy="245" r="23" fill="#059669"/><text x="210" y="249" fill="#fff" font-weight="700">Graph</text></g>
-          <g><circle cx="290" cy="245" r="23" fill="#DB2777"/><text x="290" y="249" fill="#fff" font-weight="700">DP</text></g>
-          <g><circle cx="400" cy="255" r="23" fill="#4F46E5"/><text x="400" y="259" fill="#fff" font-weight="700">LLM</text></g>
+          <a href="/topics/foundations" class="dag-node"><title>CPU &amp; memory foundations — open the lesson</title><circle cx="240" cy="70" r="26" fill="#1D4ED8"/><text x="240" y="74" fill="#fff" font-weight="700">CPU</text></a>
+          <a href="/topics/arrays" class="dag-node"><title>Arrays — open the lesson</title><circle cx="120" cy="150" r="26" fill="#0D9488"/><text x="120" y="154" fill="#fff" font-weight="700">Array</text></a>
+          <a href="/explore?domain=Algorithms" class="dag-node"><title>Algorithms — browse the atlas entry</title><circle cx="360" cy="150" r="26" fill="#7C3AED"/><text x="360" y="154" fill="#fff" font-weight="700">Search</text></a>
+          <a href="/explore?domain=Trees" class="dag-node"><title>Trees — browse the atlas entry</title><circle cx="90" cy="250" r="23" fill="#16A34A"/><text x="90" y="254" fill="#fff" font-weight="700">Tree</text></a>
+          <a href="/explore?domain=Graphs" class="dag-node"><title>Graphs — browse the atlas entry</title><circle cx="210" cy="245" r="23" fill="#059669"/><text x="210" y="249" fill="#fff" font-weight="700">Graph</text></a>
+          <a href="/explore?domain=Design+Paradigms" class="dag-node"><title>Dynamic programming — browse the atlas entry</title><circle cx="290" cy="245" r="23" fill="#DB2777"/><text x="290" y="249" fill="#fff" font-weight="700">DP</text></a>
+          <a href="/topics/paged-attention" class="dag-node"><title>PagedAttention — open the lesson</title><circle cx="400" cy="255" r="23" fill="#4F46E5"/><text x="400" y="259" fill="#fff" font-weight="700">LLM</text></a>
         </g>
         <text x="240" y="315" fill="#9CA3AF" font-size="11" text-anchor="middle" font-family="system-ui,sans-serif">
-          prerequisite DAG · {R.prerequisites.length} edges · knowledge cycles allowed elsewhere
+          prerequisite DAG · {R.prerequisites.length} edges · click a node to jump in
         </text>
       </svg>
     </div>
   </section>
 
+  <section class="band">
+    <div class="section-title" style="margin-top:0">
+      <h2>Curiosity, first</h2>
+      <a href="/problems">All worked problems →</a>
+    </div>
+    <div class="story-grid">
+      {stories.map((s) => (
+        <a class="card story-card" href={s.href} style={`--accent: var(${s.accent}); border-left:3px solid var(${s.accent})`}>
+          <span class="meta">{s.kicker}</span>
+          <div class="story-vignette"><Thumb kind={s.thumb} accent={s.accent} /></div>
+          <h3>{s.title}</h3>
+          <p class="story-hook">“{s.hook}”</p>
+          <span class="story-cta">{s.cta}</span>
+        </a>
+      ))}
+    </div>
+    <div class="card-grid compact" style="margin-top:1.2rem">
+      {curiosityProblems.map((p) => (
+        <a class="card card--link" href={`/problems/${p.id}`}>
+          <span class="meta">{p.platform ?? p.source_platform ?? 'Original challenge'}</span>
+          <h3 style="font-size:1rem">{p.title}</h3>
+          <p class="meta" style="margin:.3rem 0 0">{p.solution_approaches.length} progressive approaches</p>
+        </a>
+      ))}
+      {frontier.map((t) => (
+        <a class="card card--link" href={`/topics/${t.slug}`}>
+          <span class="meta">Research frontier</span>
+          <h3 style="font-size:1rem">{t.title}</h3>
+          <p class="meta" style="margin:.3rem 0 0">{t.status?.replaceAll('_', ' ')}</p>
+        </a>
+      ))}
+    </div>
+  </section>
+
   <div class="section-title">
     <h2>The domain atlas</h2>
+    <span class="mascot" aria-hidden="true">
+      <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="26" cy="14" r="8"></circle>
+        <path d="M26 22 v22"></path>
+        <path d="M26 30 L12 38"></path>
+        <path d="M26 30 L44 24"></path>
+        <path d="M26 44 L16 58"></path>
+        <path d="M26 44 L36 58"></path>
+        <circle cx="47" cy="23" r="3" fill="var(--focus-ring)" stroke="none"></circle>
+      </svg>
+    </span>
     <a href="/explore">Browse all {counts.topics} topics →</a>
   </div>
-  <div class="card-grid">
-    {DOMAINS.map((d) => {
-      const n = R.topics.filter((t) => t.domain === d).length;
-      return (
-        <a class="card" href={`/explore?domain=${encodeURIComponent(d)}`} style={`border-top:3px solid var(${domainAccent(d)})`}>
-          <span class="meta">{n} topic{n === 1 ? '' : 's'}</span>
-          <h3>{d}</h3>
+  <div class="card-grid atlas-grid">
+    {ATLAS.map((c) => (
+      <a class="card card--link atlas-card" href={c.href}>
+        <span class="atlas-icon" style={`color:var(${c.accent})`} aria-hidden="true"><Thumb kind={c.icon} /></span>
+        <h3>{c.name}</h3>
+        <p class="card-sum">{c.hook}</p>
+        <div class="atlas-foot">
+          <span class="meta">{c.count} topic{c.count === 1 ? '' : 's'}</span>
+          <span class="depth-bar" role="img" aria-label={`Average maturity ${c.avg.toFixed(1)} of 8`} title={`Average maturity ${c.avg.toFixed(1)}/8 across this cluster`}>
+            <span style={`width:${Math.max(4, Math.round((c.avg / 8) * 100))}%`}></span>
+          </span>
+        </div>
+      </a>
+    ))}
+  </div>
+
+  <section class="band">
+    <div class="section-title" style="margin-top:0">
+      <h2>Flagship lessons</h2>
+      <a href="/paths">Follow a learning path →</a>
+    </div>
+    <div class="card-grid flagship-grid">
+      {flagship.map(({ label, topic, thumb }) => (
+        <a class="card card--link flagship-card" href={`/topics/${topic.slug}`}>
+          <div class="thumb-frame"><Thumb kind={thumb} accent={domainAccent(topic.domain)} title={`${label} — mini diagram`} /></div>
+          <span class="meta">{label}</span>
+          <h3>{topic.title}</h3>
+          <div style="margin-top:.5rem"><Badges maturity={topic.maturity_level} verification={topic.code_verification_status} /></div>
         </a>
-      );
-    })}
-  </div>
-
-  <div class="section-title">
-    <h2>Flagship lessons</h2>
-    <a href="/paths">Follow a learning path →</a>
-  </div>
-  <div class="card-grid">
-    {flagship.map((t) => (
-      <a class="card" href={`/topics/${t.slug}`}>
-        <span class="meta">{t.domain}</span>
-        <h3>{t.title}</h3>
-        <div style="margin-top:.5rem"><Badges maturity={t.maturity_level} verification={t.code_verification_status} /></div>
-      </a>
-    ))}
-  </div>
-
-  <div class="section-title">
-    <h2>Curiosity cards</h2>
-    <a href="/problems">All worked problems →</a>
-  </div>
-  <div class="card-grid">
-    {curiosityProblems.map((p) => (
-      <a class="card" href={`/problems/${p.id}`}>
-        <span class="meta">{p.platform ?? p.source_platform ?? 'Original challenge'}</span>
-        <h3>{p.title}</h3>
-        <p class="meta">{p.solution_approaches.length} progressive approaches · {p.code_verification_status ?? 'registry record'}</p>
-      </a>
-    ))}
-    {frontier.map((t) => (
-      <a class="card" href={`/topics/${t.slug}`}>
-        <span class="meta">Research frontier</span>
-        <h3>{t.title}</h3>
-        <p class="meta">{t.status?.replaceAll('_', ' ')}</p>
-      </a>
-    ))}
-  </div>
+      ))}
+    </div>
+  </section>
 
   <div class="section-title">
     <h2>How this encyclopedia gets made</h2>
     <a href="/source/00_START_HERE/PROGRESS_MANIFEST.md">Full manifest →</a>
   </div>
-  <div class="panel">
-    <ul style="list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:.6rem;">
-      {phases.map((u) => (
-        <li style="display:flex;gap:.5rem;align-items:baseline;flex-wrap:wrap;font-size:.9rem;min-width:0;">
-          <span class="badge ok" style="flex:0 0 auto">Phase {String(u.phase ?? '?')}</span>
-          <span style="min-width:0;overflow-wrap:anywhere">{String(u.id ?? '')}</span>
-          <span class="badge" style="flex:0 0 auto" title="Content maturity level">M{String(u.maturity_level ?? '?')}</span>
-        </li>
-      ))}
-    </ul>
-    <p class="meta" style="margin:.9rem 0 0;color:var(--ink-secondary);font-size:.85rem;">
-      Content maturity levels 0–8 and <code>verified_executed</code> vs <code>reviewed_unexecuted</code>
-      are shown on every page — never a benchmark or judge verdict we did not run ourselves.
+  <div class="panel manifest-strip">
+    {phaseRows.map((r) => (
+      <div class="phase-row">
+        <span class="phase-name">Phase {r.phase}</span>
+        <span class="depth-bar wide" role="img" aria-label={`Average maturity ${r.avg.toFixed(1)} of 8 across ${r.n} records`}>
+          <span style={`width:${Math.max(4, r.pct)}%`}></span>
+        </span>
+        <span class="meta phase-meta">{r.n} records · M{r.avg.toFixed(1)}</span>
+      </div>
+    ))}
+    <p class="evidence-policy">
+      Content maturity levels 0–8 and <code>Verified Code</code> vs <code>Reviewed Code</code>
+      appear on every page — never a benchmark or judge verdict we did not run ourselves.
     </p>
+    <details class="raw-ids">
+      <summary>Raw record IDs in this phase plan ({phases.length})</summary>
+      <ul>
+        {phases.map((u) => (
+          <li><span class="badge ok">Phase {String(u.phase ?? '?')}</span> <code>{String(u.id ?? '')}</code> <span class="badge" title="Content maturity level">M{String(u.maturity_level ?? '?')}</span></li>
+        ))}
+      </ul>
+    </details>
   </div>
 </BaseLayout>

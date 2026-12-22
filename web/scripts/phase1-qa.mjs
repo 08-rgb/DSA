@@ -5,7 +5,7 @@
  * mobile spot. Usage: node scripts/phase1-qa.mjs  (server must be on :4321)
  */
 import { createRequire } from 'node:module';
-import { readFileSync } from 'node:fs';
+import { readFileSync, existsSync } from 'node:fs';
 const require = createRequire(import.meta.url);
 const { chromium } = require('playwright-core');
 const sparticuz = require('@sparticuz/chromium').default;
@@ -24,6 +24,15 @@ const rec = (route, check, ok, detail = '') => {
 const regs = JSON.parse(readFileSync(new URL('../src/generated/registries.json', import.meta.url)));
 const lc0042 = regs.problems.find((p) => p.id === 'PROB-LC-0042');
 const approaches = lc0042?.solution_approaches ?? [];
+
+// Phase 2: freedom prose is hidden from reader pages but MUST stay in the
+// compiled doc JSON (source/provenance fidelity).
+{
+  const t = regs.topics.find((x) => x.slug === 'paged-attention');
+  const jp = new URL(`../src/generated/docs/${String(t?.contentFile ?? '').replace(/\.md$/, '')}.json`, import.meta.url);
+  const ok = existsSync(jp) && readFileSync(jp, 'utf8').includes('Creative and Implementation Freedom');
+  rec('/compiled-json', 'freedomHtml retained in compiled doc JSON', ok, jp.pathname.split('/').slice(-2).join('/'));
+}
 
 const browser = await chromium.launch({
   executablePath: await sparticuz.executablePath(),
@@ -127,18 +136,45 @@ async function checkHome(page) {
     `rows=${JSON.stringify(groups)}`);
 
   const manifest = await page.evaluate(() => {
-    const badges = [...document.querySelectorAll('.panel li .badge')].map((b) => b.getBoundingClientRect());
+    const bars = [...document.querySelectorAll('.manifest-strip .depth-bar')].map((b) => b.getBoundingClientRect());
     let overlap = 0;
-    for (let i = 0; i < badges.length; i++)
-      for (let j = i + 1; j < badges.length; j++) {
-        const a = badges[i], b = badges[j];
+    for (let i = 0; i < bars.length; i++)
+      for (let j = i + 1; j < bars.length; j++) {
+        const a = bars[i], b = bars[j];
         if (a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom) overlap++;
       }
-    const liOverflow = [...document.querySelectorAll('.panel li')].filter((li) => li.scrollWidth > li.clientWidth + 1).length;
-    return { overlap, liOverflow, badges: badges.length };
+    const details = document.querySelector('.raw-ids');
+    return {
+      bars: bars.length, overlap,
+      detailsPresent: !!details, detailsClosed: details ? !details.open : false,
+      phaseRows: document.querySelectorAll('.phase-row').length,
+      policy: (document.querySelector('.evidence-policy')?.textContent ?? '').length,
+    };
   });
-  rec('/', 'manifest Phase/M badges do not collide', manifest.overlap === 0 && manifest.liOverflow === 0,
+  rec('/', 'manifest editorial strip: phase bars + honest policy + collapsed raw IDs',
+    manifest.phaseRows >= 4 && manifest.bars >= 4 && manifest.overlap === 0 &&
+    manifest.detailsPresent && manifest.detailsClosed && manifest.policy > 40,
     JSON.stringify(manifest));
+
+  const p2 = await page.evaluate(() => ({
+    stories: document.querySelectorAll('.story-grid .story-card').length,
+    atlas: document.querySelectorAll('.atlas-grid .atlas-card').length,
+    flagship: document.querySelectorAll('.flagship-grid .flagship-card').length,
+    dagLinks: document.querySelectorAll('.hero-art a.dag-node').length,
+    freedom: document.body.textContent.includes('Creative and Implementation Freedom'),
+    snake: [...document.querySelectorAll('.badge, .chip')]
+      .filter((el) => /_[a-z]/.test(el.textContent || ''))
+      .map((el) => (el.textContent || '').trim()).slice(0, 6),
+    atlasBars: document.querySelectorAll('.atlas-card .depth-bar').length,
+    flagshipThumbs: document.querySelectorAll('.flagship-card .thumb').length,
+  }));
+  rec('/', 'Phase-2 grids: 3 stories / 12 atlas / 6 flagship, no orphan slots',
+    p2.stories === 3 && p2.atlas === 12 && p2.flagship === 6 &&
+    p2.atlasBars === 12 && p2.flagshipThumbs === 6,
+    JSON.stringify(p2));
+  rec('/', 'hero DAG interactive (7 node links), freedom hidden, pills humanized',
+    p2.dagLinks === 7 && !p2.freedom && p2.snake.length === 0,
+    JSON.stringify({ dagLinks: p2.dagLinks, freedom: p2.freedom, snake: p2.snake }));
 }
 
 async function checkHome1440(page) {
@@ -157,6 +193,22 @@ async function checkLabsIndex(page) {
   const href = await page.evaluate(() =>
     [...document.querySelectorAll('a')].find((a) => a.textContent.includes('PagedAttention'))?.getAttribute('href'));
   rec('/labs', 'paged card links to /topics/paged-attention', href === '/topics/paged-attention', String(href));
+  const p2 = await page.evaluate(() => ({
+    cards: document.querySelectorAll('.lab-grid .lab-card').length,
+    steps: [...document.querySelectorAll('.lab-card .badge')].filter((b) => /\d+ steps/.test(b.textContent)).length,
+    thumbs: document.querySelectorAll('.lab-grid .thumb').length,
+    roadmap: document.querySelector('.roadmap'),
+    roadmapItems: document.querySelectorAll('.roadmap-group li').length,
+    snake: [...document.querySelectorAll('.badge, .chip')]
+      .filter((el) => /_[a-z]/.test(el.textContent || ''))
+      .map((el) => (el.textContent || '').trim()).slice(0, 6),
+  }));
+  rec('/labs', 'showcase: 9 lab cards with SVG thumbs + honest step badges',
+    p2.cards === 9 && p2.thumbs === 9 && p2.steps === 9 && p2.snake.length === 0,
+    JSON.stringify(p2));
+  rec('/labs', 'roadmap collapsed by default with 33 speced labs grouped by domain',
+    !!p2.roadmap && !p2.roadmap.open && p2.roadmapItems === 33,
+    JSON.stringify({ open: p2.roadmap?.open, items: p2.roadmapItems }));
 }
 
 async function checkArrayMemory(page) {
@@ -288,9 +340,13 @@ async function checkTopicsContent(route, page) {
       banned, routeLine,
       eqCount: eqs.length, inlineBad, eqnCount: eqnEls.length, eqnBad, eqScroll,
       katexDisplay: katexDisplay.length, centered,
-      hasFreedom: document.body.textContent.includes('Creative and Implementation Freedom'),
+      freedomHidden: !document.body.textContent.includes('Creative and Implementation Freedom'),
       hasCitations: /Bahdanau|Vaswani|arXiv/.test(text),
       hasEq: text.includes('sqrt') || document.querySelectorAll('.katex').length > 0,
+      snakePills: [...document.querySelectorAll('.badge, .chip')]
+        .filter((el) => /_[a-z]/.test(el.textContent || ''))
+        .map((el) => (el.textContent || '').trim()).slice(0, 6),
+      dataStatus: document.querySelectorAll('[data-status]').length,
     };
   });
   rec(route, 'no raw spec dumps (PART/Route/Accent)', res.banned.length === 0 && !res.routeLine,
@@ -299,8 +355,10 @@ async function checkTopicsContent(route, page) {
     JSON.stringify({ inlineBad: res.inlineBad, scroll: res.eqScroll }));
   rec(route, `display math block+centered (${res.katexDisplay} eqn)`, res.eqnBad === 0 && res.centered === res.katexDisplay,
     JSON.stringify({ eqnBad: res.eqnBad, centered: res.centered, eqnCount: res.eqnCount }));
-  rec(route, 'freedom section + citations preserved', res.hasFreedom && res.hasCitations && res.hasEq,
-    JSON.stringify({ freedom: res.hasFreedom, citations: res.hasCitations, eq: res.hasEq }));
+  rec(route, 'freedom hidden from reader; citations + eq preserved', res.freedomHidden && res.hasCitations && res.hasEq,
+    JSON.stringify({ freedomHidden: res.freedomHidden, citations: res.hasCitations, eq: res.hasEq }));
+  rec(route, 'humanized pills (no raw snake_case) + canonical data-status', res.snakePills.length === 0 && res.dataStatus > 0,
+    JSON.stringify({ snake: res.snakePills, dataStatus: res.dataStatus }));
 }
 
 async function checkLabIsland(route, page) {
@@ -477,7 +535,7 @@ async function checkProblem(page) {
 async function checkArraysBadge(page) {
   const res = await page.evaluate(() => {
     const badge = [...document.querySelectorAll('.badge, .rail .badge, aside .badge')]
-      .find((b) => b.textContent.trim() === 'partially_verified');
+      .find((b) => b.getAttribute('data-status') === 'partially_verified');
     if (!badge) return { found: false };
     const range = document.createRange();
     range.selectNodeContents(badge);
@@ -486,10 +544,12 @@ async function checkArraysBadge(page) {
       lines: range.getClientRects().length,
       ws: getComputedStyle(badge).whiteSpace,
       text: badge.textContent.trim(),
+      status: badge.getAttribute('data-status'),
     };
   });
-  rec('/topics/arrays', 'partially_verified badge single-line, unsplit',
-    res.found && res.lines === 1 && res.ws === 'nowrap' && res.text === 'partially_verified', JSON.stringify(res));
+  rec('/topics/arrays', 'partially_verified badge humanized ("In Review"), single-line + canonical data-status',
+    res.found && res.lines === 1 && res.ws === 'nowrap' && res.text === 'In Review' && res.status === 'partially_verified',
+    JSON.stringify(res));
 }
 
 /* ---------------- run ---------------- */

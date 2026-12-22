@@ -37,10 +37,7 @@ const { doc, showAnchors = true } = Astro.props;
       });
     </script>
   )}
-  {doc.freedomHtml && (
-    <details class="freedom">
-      <summary>Creative &amp; Implementation Freedom policy (preserved from the source document)</summary>
-      <div set:html={doc.freedomHtml} />
-    </details>
-  )}
+  {/* The Creative & Implementation Freedom appendix stays in the compiled
+      doc (freedomHtml) and source markdown for validators — it is builder
+      meta-instruction and is intentionally never rendered to readers. */}
 </article>

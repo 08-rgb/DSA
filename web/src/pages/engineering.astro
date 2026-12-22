@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { R, counts, sourceById } from '../lib/registry';
+import { humanStatus } from '../lib/status';
 
 const evidenceTiers = [...new Set(R.cases.map((c) => c.evidence_status))].sort();
 
@@ -26,21 +27,23 @@ const mdCode = (t: string) =>
 
   <div class="filters" role="group" aria-label="Evidence tiers">
     <span class="chip active" style="cursor:default">All tiers</span>
-    {evidenceTiers.map((t) => <span class="chip" style="cursor:default">{t}</span>)}
+    {evidenceTiers.map((t) => (
+      <span class="chip" style="cursor:default" title={`Canonical tier: ${t}`} data-status={t}>{humanStatus(t)}</span>
+    ))}
   </div>
 
   <div class="card-grid">
     {R.cases.map((c) => {
       const src = sourceById(c.source_ids?.[0] ?? '');
       return (
-        <a class="card" href={`/cases/${c.id}`}>
-          <span class="meta"><code>{c.id}</code></span>
+        <a class="card card--link" href={`/cases/${c.id}`} style="border-left:3px solid var(--accent-systems)">
           <h3 style="font-size:1.02rem" set:html={mdCode(c.title)} />
           <p class="meta" style="display:flex;gap:.4rem;flex-wrap:wrap;margin-top:.5rem">
-            <span class={`badge ${c.evidence_status === 'inherited' ? '' : 'ok'}`} title="Evidence tier">{c.evidence_status}</span>
+            <span class={`badge ${c.evidence_status === 'inherited' ? '' : 'ok'}`} title={`Evidence tier — canonical: ${c.evidence_status}`} data-status={c.evidence_status}>{humanStatus(c.evidence_status)}</span>
             {src && <span class="badge" title="Primary source">{src.year ?? src.type}</span>}
           </p>
           <p class="meta" style="margin:.5rem 0 0">Open the case dossier →</p>
+          <span class="card-id"><code>{c.id}</code></span>
         </a>
       );
     })}

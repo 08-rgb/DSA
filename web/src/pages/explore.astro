@@ -1,7 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Explorer from '../components/ui/Explorer';
-import { R, counts } from '../lib/registry';
+import { R, counts, domainAccent } from '../lib/registry';
 
 const items = [
   ...R.topics.map((t) => ({
@@ -13,6 +13,8 @@ const items = [
     maturity: t.maturity_level,
     verification: t.code_verification_status,
     status: t.status,
+    summary: t.aliases[0] ?? '',
+    accent: domainAccent(t.domain),
   })),
   ...R.algorithms.map((a) => ({
     id: a.id,
@@ -23,6 +25,8 @@ const items = [
     maturity: 5,
     verification: 'reviewed_unexecuted',
     status: a.status,
+    summary: a.aliases[0] ?? '',
+    accent: domainAccent(a.family),
   })),
 ];
 ---

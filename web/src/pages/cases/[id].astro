@@ -3,6 +3,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import DocArticle from '../../components/DocArticle.astro';
 import Toc from '../../components/Toc.astro';
 import { R, sourceById } from '../../lib/registry';
+import { humanStatus } from '../../lib/status';
 import { getDoc } from '../../lib/docs';
 import type { CaseRecord } from '../../lib/types';
 
@@ -60,11 +61,11 @@ const next = idx >= 0 && idx < R.cases.length - 1 ? R.cases[idx + 1]! : null;
   </nav>
 
   <header class="page-head">
-    <p class="eyebrow">Engineering case · {caseRec.evidence_status}</p>
+    <p class="eyebrow">Engineering case · {humanStatus(caseRec.evidence_status)}</p>
     <h1 set:html={mdCode(caseRec.title)} />
     <div style="display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.5rem">
       <code class="badge">{caseRec.id}</code>
-      <span class="badge ok" title="Evidence tier">{caseRec.evidence_status}</span>
+      <span class="badge ok" title={`Evidence tier — canonical: ${caseRec.evidence_status}`} data-status={caseRec.evidence_status}>{humanStatus(caseRec.evidence_status)}</span>
       {idSources.map((s) => (
         s!.url
           ? <a class="chip" href={s!.url} rel="noopener" target="_blank">Primary source ↗</a>

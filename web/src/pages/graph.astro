@@ -1,7 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import KnowledgeGraph from '../components/graph/KnowledgeGraph';
-import { counts } from '../lib/registry';
 ---
 
 <BaseLayout title="Knowledge Graph Explorer" description="Interactive ego-centric graph of all canonical topics, algorithms, prerequisite paths and relationships.">
@@ -10,8 +9,9 @@ import { counts } from '../lib/registry';
     <h1>Every concept, connected</h1>
     <p class="lede">
       Click any node to see how ideas connect — trace prerequisites upward, follow
-      conceptual links sideways. {counts.prerequisites} prerequisite edges define the safe
-      learning order; {counts.relationships} relationships map the messier reality.
+      conceptual links sideways, or trace the shortest learning path between any two
+      concepts. The counts under the canvas are computed live from the exact edges
+      rendered there, never from raw registry totals.
     </p>
   </header>
   <KnowledgeGraph client:visible />

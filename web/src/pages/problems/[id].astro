@@ -3,7 +3,11 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import Badges from '../../components/Badges.astro';
 import BookmarkButton from '../../components/ui/BookmarkButton';
 import HintLadder from '../../components/ui/HintLadder';
+import RainWaterStudio from '../../components/studios/RainWaterStudio';
+import MedianStudio from '../../components/studios/MedianStudio';
+import FirstMissingPositiveStudio from '../../components/studios/FirstMissingPositiveStudio';
 import { R, lookup, sourcesFor } from '../../lib/registry';
+import { FLAGSHIP_PROBLEMS } from '../../lib/studios';
 import { getDoc } from '../../lib/docs';
 import type { ProblemRecord } from '../../lib/types';
 
@@ -20,6 +24,7 @@ const solutionDoc = problem.solution_path ? getDoc(problem.solution_path) : null
 const verified = problem.code_verification_status === 'verified_executed';
 const verdict = problem.external_judge_verdict ?? problem.judge_status ?? 'registry_record';
 const url = problem.url ?? (problem.platform === 'LeetCode' && problem.platform_id ? `https://leetcode.com/problems/${problem.platform_id}/` : null);
+const flagship = FLAGSHIP_PROBLEMS[problem.id];
 ---
 
 <BaseLayout title={problem.title} description={`${problem.title} — ${problem.platform ?? 'DSA Universe'} problem with progressive hint ladder and honest verification badges.`}>
@@ -48,6 +53,31 @@ const url = problem.url ?? (problem.platform === 'LeetCode' && problem.platform_
 
   <div class="rail">
     <div>
+      {flagship && (
+        <section class="panel studio-section" aria-label="Interactive studio">
+          <div class="section-title" style="margin-top:0">
+            <h2>Interactive studio</h2>
+            <span class="badge accent" title="Playable step-through canvas on this page">Interactive Studio</span>
+          </div>
+          <p class="studio-summary">
+            {flagship.summary}
+            {url && (
+              <> <a href={url} rel="noopener" target="_blank">Read the canonical statement ↗</a></>
+            )}
+            <span class="meta"> (original paraphrase — this page never copies platform text.)</span>
+          </p>
+          {flagship.engine === 'rainWater' && (
+            <RainWaterStudio client:visible approaches={problem.solution_approaches ?? []} />
+          )}
+          {flagship.engine === 'median' && (
+            <MedianStudio client:visible approaches={problem.solution_approaches ?? []} />
+          )}
+          {flagship.engine === 'firstMissing' && (
+            <FirstMissingPositiveStudio client:visible approaches={problem.solution_approaches ?? []} />
+          )}
+        </section>
+      )}
+
       <section class="panel" aria-label="Independent challenge">
         <h2>Independent challenge mode</h2>
         <p class="meta" style="color:var(--ink-secondary);font-size:.92rem;margin:.2rem 0 .8rem">

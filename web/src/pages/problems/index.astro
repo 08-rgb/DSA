@@ -2,6 +2,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { R, counts, lookup } from '../../lib/registry';
 import { humanStatus } from '../../lib/status';
+import { isFlagshipProblem } from '../../lib/studios';
 
 const platforms = [...new Set(R.problems.map((p) => p.platform ?? p.source_platform ?? 'Original'))].sort();
 ---
@@ -34,7 +35,12 @@ const platforms = [...new Set(R.problems.map((p) => p.platform ?? p.source_platf
       const topicTitles = (p.topics ?? []).map((t) => lookup(t)?.title).filter(Boolean).slice(0, 2);
       return (
         <a class="card" href={`/problems/${p.id}`}>
-          <span class="meta">{p.platform ?? p.source_platform ?? 'DSA Universe original'}{p.platform_id ? ` #${p.platform_id}` : ''}</span>
+          <span class="meta">
+            {p.platform ?? p.source_platform ?? 'DSA Universe original'}{p.platform_id ? ` #${p.platform_id}` : ''}
+            {isFlagshipProblem(p.id) && (
+              <span class="badge accent studio-badge" title="Playable step-through canvas on the problem page">Interactive Studio</span>
+            )}
+          </span>
           <h3>{p.title}</h3>
           <p class="meta" style="display:flex;gap:.4rem;flex-wrap:wrap;margin-top:.5rem">
             <span class="badge accent" title="Average of the four difficulty axes">{avg.toFixed(1)} / 5</span>

@@ -1,6 +1,8 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { R, counts, domainAccent, flagshipTopics, FLAGSHIP_MATCHES } from '../lib/registry';
+import { ATLAS_CLUSTERS } from '../lib/atlas';
+import { isFlagshipProblem } from '../lib/studios';
 import Badges from '../components/Badges.astro';
 import Thumb from '../components/Thumb.astro';
 
@@ -44,31 +46,9 @@ const stories = [
   },
 ];
 
-/** 12 balanced atlas clusters covering all 22 registry domains (no topic lost). */
-const ATLAS: Array<{ name: string; icon: string; hook: string; domains: string[] }> = [
-  { name: 'Mathematics', icon: 'icon-math', hook: 'Proofs, invariants and the models behind every bound.', domains: ['Mathematics'] },
-  { name: 'Algorithms & Paradigms', icon: 'icon-algo', hook: 'Divide, conquer, greed and dynamic programming — with honest complexity.', domains: ['Algorithms', 'Advanced Algorithms', 'Design Paradigms'] },
-  { name: 'Data Structures', icon: 'icon-ds', hook: 'Arrays to tries: how layout shapes speed.', domains: ['Data Structures', 'Advanced Data Structures'] },
-  { name: 'Trees & Graphs', icon: 'icon-tree', hook: 'Traversals, shortest paths and decomposition.', domains: ['Trees', 'Graphs'] },
-  { name: 'Systems & OS', icon: 'icon-systems', hook: 'Schedulers, memory, networks and compilers — the machine under the code.', domains: ['Systems', 'Operating Systems', 'Compilers', 'Networking'] },
-  { name: 'Databases & Distributed', icon: 'icon-db', hook: 'Indexes, transactions, replication and consensus.', domains: ['Databases', 'Distributed Computing'] },
-  { name: 'AI & Machine Learning', icon: 'icon-ai', hook: 'From linear models to deep networks — the algorithms behind learning.', domains: ['AI', 'Deep Learning'] },
-  { name: 'Large Language Models', icon: 'icon-llm', hook: 'Attention, KV caches and the inference stack.', domains: ['Large Language Models'] },
-  { name: 'Scientific & Quantum', icon: 'icon-sci', hook: 'Numerical methods, transforms and quantum primitives.', domains: ['Scientific Computing', 'Quantum Computing'] },
-  { name: 'Research Frontier', icon: 'icon-frontier', hook: 'Open problems and emerging techniques.', domains: ['Research Frontier'] },
-  { name: 'Specialized', icon: 'icon-special', hook: 'Niche structures and curated deep dives.', domains: ['Specialized'] },
-  { name: 'Foundations', icon: 'icon-found', hook: 'First principles: how computation actually runs.', domains: ['Foundations'] },
-].map((c) => {
-  const topics = R.topics.filter((t) => c.domains.includes(t.domain));
-  const avg = topics.length ? topics.reduce((a, t) => a + t.maturity_level, 0) / topics.length : 0;
-  return {
-    ...c,
-    count: topics.length,
-    avg,
-    accent: domainAccent(c.domains[0]!),
-    href: `/explore?domain=${encodeURIComponent(c.domains.join(','))}`,
-  };
-});
+/** 12 balanced atlas clusters — shared single source with the knowledge-graph
+ *  domain legend (lib/atlas.ts) so homepage and /graph can never disagree. */
+const ATLAS = ATLAS_CLUSTERS;
 
 const curiosityProblems = R.problems.slice(0, 3);
 const frontier = R.topics.filter((t) => t.domain === 'Research Frontier' || t.domain === 'Specialized').slice(0, 3);
@@ -162,7 +142,12 @@ const phases = R.researchProgress.slice(0, 40);
     <div class="card-grid compact" style="margin-top:1.2rem">
       {curiosityProblems.map((p) => (
         <a class="card card--link" href={`/problems/${p.id}`}>
-          <span class="meta">{p.platform ?? p.source_platform ?? 'Original challenge'}</span>
+          <span class="meta">
+            {p.platform ?? p.source_platform ?? 'Original challenge'}
+            {isFlagshipProblem(p.id) && (
+              <span class="badge accent studio-badge" title="Playable step-through canvas">Interactive Studio</span>
+            )}
+          </span>
           <h3 style="font-size:1rem">{p.title}</h3>
           <p class="meta" style="margin:.3rem 0 0">{p.solution_approaches.length} progressive approaches</p>
         </a>

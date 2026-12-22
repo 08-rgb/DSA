@@ -35,6 +35,42 @@ const SHOTS = [
   { path: '/topics/arrays', name: 'arrays-mobile-discovery', design: 'hybrid', theme: 'light', w: 390, h: 844 },
   { path: '/topics/paged-attention', name: 'paged-discovery', design: 'hybrid', theme: 'light' },
   { path: '/topics/dynamic-programming', name: 'dp-discovery', design: 'hybrid', theme: 'light' },
+  // Phase-4: knowledge graph rest / selected / traced / dark, plus the
+  // trapping-rain-water studio mid-step (desktop) and on mobile.
+  { path: '/graph', name: 'graph-default', design: 'hybrid', theme: 'light' },
+  {
+    path: '/graph', name: 'graph-selected', design: 'hybrid', theme: 'light',
+    act: async (page) => {
+      await page.click('.graph-svg [data-node-id]');
+      await page.waitForTimeout(350);
+    },
+  },
+  {
+    path: '/graph', name: 'graph-traced', design: 'hybrid', theme: 'light',
+    act: async (page) => {
+      await page.click('[data-trace-run]');
+      await page.waitForTimeout(350);
+    },
+  },
+  { path: '/graph', name: 'graph-dark', design: 'hybrid', theme: 'dark' },
+  {
+    path: '/problems/PROB-LC-0042', name: 'rain-midstep', design: 'hybrid', theme: 'light',
+    act: async (page) => {
+      await page.click('[data-open-studio]');
+      await page.waitForTimeout(250);
+      for (let i = 0; i < 10; i++) await page.click('[data-transport="step"]');
+      await page.waitForTimeout(250);
+    },
+  },
+  {
+    path: '/problems/PROB-LC-0042', name: 'rain-mobile', design: 'hybrid', theme: 'light', w: 390, h: 844,
+    act: async (page) => {
+      await page.click('[data-open-studio]');
+      await page.waitForTimeout(250);
+      for (let i = 0; i < 6; i++) await page.click('[data-transport="step"]');
+      await page.waitForTimeout(250);
+    },
+  },
 ];
 
 /* ---- minimal PNG decode/encode (RGB/RGBA, filters 0–4) ---- */
@@ -122,6 +158,10 @@ for (const s of SHOTS) {
   await page.addStyleTag({ content: '.site-header { position: static !important; } .tabbar { position: absolute !important; }' });
   console.log('  header position:', await page.evaluate(() => getComputedStyle(document.querySelector('.site-header')).position));
   await page.waitForTimeout(300);
+  if (s.act) {
+    await s.act(page);
+    await page.waitForTimeout(200);
+  }
 
   const docH = await page.evaluate(() => document.documentElement.scrollHeight);
   const docW = await page.evaluate(() => document.documentElement.scrollWidth);
